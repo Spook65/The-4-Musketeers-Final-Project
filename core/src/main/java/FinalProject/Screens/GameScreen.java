@@ -1,0 +1,109 @@
+package FinalProject.Screens;
+
+import FinalProject.Managers.*;
+import FinalProject.Player.Player;
+import FinalProject.Player.PlayerInteract;
+import com.badlogic.gdx.Screen;
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.maps.tiled.TiledMap;
+import com.badlogic.gdx.maps.tiled.TmxMapLoader;
+import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
+import com.badlogic.gdx.utils.ScreenUtils;
+import com.badlogic.gdx.utils.viewport.FitViewport;
+import com.badlogic.gdx.utils.viewport.Viewport;
+import FinalProject.Interactables.Interactable;
+
+public class GameScreen implements Screen{
+	private final Viewport viewport;
+	private final SpriteBatch spriteBatch;
+    private final TiledMap tiledMap;
+    private final OrthogonalTiledMapRenderer renderer;
+    private final Player player;
+    private final PlayerInteract playerInteract;
+    private final OrthographicCamera camera;
+    private final CollisionManager collisionManager;
+    private final InteractableManager interactableManager;
+    private float stateTime = 0f;
+
+    public GameScreen() {
+        TextureManager.init();
+        AnimationManager.init();
+        LootTableManager.init();
+
+        spriteBatch = new SpriteBatch();
+        tiledMap = new TmxMapLoader().load("TiledMaps/rural.tmx");
+        renderer = new OrthogonalTiledMapRenderer(tiledMap);
+        interactableManager = new InteractableManager(tiledMap);
+        collisionManager = new CollisionManager(tiledMap);
+        playerInteract = new PlayerInteract(interactableManager.getInteractables());
+
+        // Set Camera up for 2d tile map.
+        camera = new OrthographicCamera();
+        viewport = new FitViewport(1296, 980, camera);
+        camera.position.set(viewport.getWorldWidth() / 2f, viewport.getWorldHeight() / 2f, 0);
+        camera.position.set(0,0,0);
+        camera.zoom = 1f;
+        camera.update();
+
+        player = new Player(50, 50, collisionManager);
+    }
+
+	@Override
+	public void show() {
+	    System.out.println("GameScreen shown");
+	}
+
+	// The render function is basically your while loop.
+    @Override
+    public void render(float delta) {
+        update(delta);
+
+        // Clear screen first
+        ScreenUtils.clear(Color.BLACK);
+
+        // Update camera
+        camera.update();
+
+        // Render tilemap
+        renderer.setView(camera);
+        renderer.render();
+
+        // Render your game objects
+        spriteBatch.setProjectionMatrix(camera.combined);
+        spriteBatch.begin();
+        draw();
+        spriteBatch.end();
+    }
+
+	public void resize(int width, int height) {
+        viewport.update(width, height, true);
+	}
+	public void pause() {
+
+	}
+	public void resume() {
+
+	}
+	public void hide() {
+
+	}
+    public void update(float delta){
+        // delta is a built in function in libgdx which grabs the time in between each execution.
+        // Required to make animations in sync between different computer systems due to hardware speed inconsistency.
+        stateTime += delta;
+        player.update(delta);
+        playerInteract.update(player);
+    }
+	public void draw() {
+        for (Interactable interactable : interactableManager.getInteractables()) {
+            interactable.draw(spriteBatch);
+        }
+        player.draw(spriteBatch);
+	}
+	@Override
+	public void dispose() {
+	    spriteBatch.dispose();
+	}
+}
