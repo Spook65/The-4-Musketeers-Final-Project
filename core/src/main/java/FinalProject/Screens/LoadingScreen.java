@@ -1,24 +1,67 @@
 package FinalProject.Screens;
 
 import FinalProject.Main;
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.GL20;
+import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
+
 
 public class LoadingScreen implements Screen{
 
     private final Main game;
+    private OrthographicCamera camera;
+    private ShapeRenderer shapeRenderer;
+    private SpriteBatch batch;
+    private BitmapFont font;
 
     public LoadingScreen(Main game){
         this.game=game;
     }
 
     @Override
-    public void show(){}
+    public void show(){
+        camera = new OrthographicCamera();
+        camera.setToOrtho(false,Gdx.graphics.getWidth(),Gdx.graphics.getHeight());
+
+        shapeRenderer = new ShapeRenderer();
+        batch = new SpriteBatch();
+        font = new BitmapFont();
+        font.setColor(Color.WHITE);
+        font.getData().setScale(2f);
+    }
 
     @Override
-    public void render(float delta){}
+    public void render(float delta){
+        Gdx.gl.glClearColor(0, 0, 0, 1);
+        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+
+        shapeRenderer.setProjectionMatrix(camera.combined);
+        shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
+
+        float barWidth = Gdx.graphics.getWidth() * 0.6f;
+        float barHeight = 40f;
+        float x = (Gdx.graphics.getWidth() - barWidth) / 2f;
+        float y = (Gdx.graphics.getHeight() - barHeight) / 2f;
+
+        shapeRenderer.setColor(Color.DARK_GRAY);
+        shapeRenderer.rect(x, y, barWidth, barHeight);
+
+        shapeRenderer.end();
+
+        batch.begin();
+        font.draw(batch, "Loading...", x + barWidth / 2f - 60, y + barHeight + 50);
+        batch.end();
+    }
 
     @Override
-    public void resize(int width, int height){}
+    public void resize(int width, int height){
+        camera.setToOrtho(false,width,height);
+    }
 
     @Override
     public void pause(){}
@@ -30,6 +73,10 @@ public class LoadingScreen implements Screen{
     public void hide(){}
 
     @Override
-    public void dispose(){}
+    public void dispose(){
+        shapeRenderer.dispose();
+        batch.dispose();
+        font.dispose();
+    }
 
 }
