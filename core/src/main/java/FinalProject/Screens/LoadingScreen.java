@@ -9,6 +9,9 @@ import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
+import FinalProject.Managers.TextureManager;
+import FinalProject.Managers.AnimationManager;
+
 
 
 public class LoadingScreen implements Screen{
@@ -66,12 +69,32 @@ public class LoadingScreen implements Screen{
     private float progress = 0f;
     private float simulatedSpeed = 0.6f;
 
+    private boolean assetsLoaded = false;
+    private boolean switching = false;
+
     private void update(float delta) {
-        if (progress < 1f) {
+        if (!assetsLoaded) {
             progress += simulatedSpeed * delta;
-            if (progress > 1f) progress = 1f;
+            if (progress >= 1f) {
+                progress = 1f;
+                loadAssets();
+                assetsLoaded = true;
+            }
+        } else if (!switching) {
+            switching = true;
+            Gdx.app.postRunnable(() -> {
+                game.setScreen(new GameScreen());
+                dispose();
+            });
         }
     }
+
+    private void loadAssets() {
+        TextureManager.init();
+        AnimationManager.init();
+        System.out.println("Assets successfully loaded in LoadingScreen.");
+    }
+
 
     @Override
     public void resize(int width, int height){
