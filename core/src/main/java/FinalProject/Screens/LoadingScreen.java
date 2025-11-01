@@ -36,9 +36,11 @@ public class LoadingScreen implements Screen{
     }
 
     @Override
-    public void render(float delta){
+    public void render(float delta) {
         Gdx.gl.glClearColor(0, 0, 0, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+
+        update(delta);
 
         shapeRenderer.setProjectionMatrix(camera.combined);
         shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
@@ -51,11 +53,24 @@ public class LoadingScreen implements Screen{
         shapeRenderer.setColor(Color.DARK_GRAY);
         shapeRenderer.rect(x, y, barWidth, barHeight);
 
+        shapeRenderer.setColor(Color.LIME);
+        shapeRenderer.rect(x, y, barWidth * progress, barHeight);
+
         shapeRenderer.end();
 
         batch.begin();
         font.draw(batch, "Loading...", x + barWidth / 2f - 60, y + barHeight + 50);
         batch.end();
+    }
+
+    private float progress = 0f;
+    private float simulatedSpeed = 0.6f;
+
+    private void update(float delta) {
+        if (progress < 1f) {
+            progress += simulatedSpeed * delta;
+            if (progress > 1f) progress = 1f;
+        }
     }
 
     @Override
