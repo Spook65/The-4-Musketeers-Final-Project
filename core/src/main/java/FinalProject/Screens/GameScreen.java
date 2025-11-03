@@ -38,7 +38,6 @@ public class GameScreen implements Screen{
     public GameScreen(Game game) {
         this.game = game;
 
-        LootTableManager.init();
 
         spriteBatch = new SpriteBatch();
         tiledMap = new TmxMapLoader().load("TiledMaps/rural.tmx");

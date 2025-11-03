@@ -1,6 +1,7 @@
 package FinalProject.Screens;
 
 import FinalProject.Main;
+import FinalProject.Managers.LootTableManager;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.Color;
@@ -92,6 +93,7 @@ public class LoadingScreen implements Screen{
     private void loadAssets() {
         TextureManager.init();
         AnimationManager.init();
+        LootTableManager.init();
         System.out.println("Assets successfully loaded in LoadingScreen.");
     }
 
