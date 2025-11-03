@@ -3,6 +3,7 @@ package FinalProject.Screens;
 import FinalProject.Managers.*;
 import FinalProject.Player.Player;
 import FinalProject.Player.PlayerInteract;
+import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
@@ -16,6 +17,7 @@ import com.badlogic.gdx.utils.viewport.Viewport;
 import FinalProject.Interactables.Interactable;
 
 public class GameScreen implements Screen{
+    private final Game game;
 	private final Viewport viewport;
 	private final SpriteBatch spriteBatch;
     private final TiledMap tiledMap;
@@ -27,7 +29,9 @@ public class GameScreen implements Screen{
     private final InteractableManager interactableManager;
     private float stateTime = 0f;
 
-    public GameScreen() {
+    public GameScreen(Game game) {
+        this.game = game;
+
         TextureManager.init();
         AnimationManager.init();
         LootTableManager.init();

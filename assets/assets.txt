@@ -1637,10 +1637,7 @@ Textures/Pizza.png
 TiledMaps/11_Camping_48x48.png
 TiledMaps/1_Terrains_and_Fences_48x48.png
 TiledMaps/Tileset_15_MV.png
-TiledMaps/Tileset_15_MV.tsx
 TiledMaps/Tileset_18_MV.png
-TiledMaps/Tileset_18_MV.tsx
 TiledMaps/Tileset_4_MV.png
-TiledMaps/Tileset_4_MV.tsx
 TiledMaps/rural.tmx
 particle_effects.png

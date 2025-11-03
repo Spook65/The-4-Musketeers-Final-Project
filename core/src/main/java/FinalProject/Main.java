@@ -9,21 +9,38 @@ import java.util.Stack;
 
 /** {@link com.badlogic.gdx.ApplicationListener} implementation shared by all platforms. */
 public class Main extends Game {
-    private Stack<Screen> screenStack;
-	private GameScreen gameScreen;  // Go to screen
-    private LoadingScreen loadingScreen;
+    private LoadingScreen  loadingScreen;
+    private GameScreen gameScreen;
 
     @Override
     public void create() {
-        screenStack = new Stack<Screen>();
-
-        gameScreen = new GameScreen();
         loadingScreen = new LoadingScreen(this);
-
-        screenStack.push(gameScreen);
-        screenStack.push(loadingScreen);
-        setScreen(screenStack.peek());
+        setScreen(loadingScreen);
 	}
+
+    @Override
+    public void dispose() {
+    }
+
+    public void showMainScreen(){
+        //setScreen(gameScreen);
+    }
+    public void showLoadingScreen(){
+        if (loadingScreen == null){
+            loadingScreen = new LoadingScreen(this);
+        }
+    }
+
+    public void showGameScreen(){
+        if (gameScreen == null){
+            gameScreen = new GameScreen(this);
+        }
+        setScreen(gameScreen);
+    }
+
+    public void returnToMenuScreen(){
+        // TODO
+    }
 }
 
 

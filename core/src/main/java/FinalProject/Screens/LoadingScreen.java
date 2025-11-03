@@ -83,7 +83,7 @@ public class LoadingScreen implements Screen{
         } else if (!switching) {
             switching = true;
             Gdx.app.postRunnable(() -> {
-                game.setScreen(new GameScreen());
+                game.showGameScreen();
                 dispose();
             });
         }
