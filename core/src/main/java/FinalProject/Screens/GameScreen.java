@@ -3,7 +3,10 @@ package FinalProject.Screens;
 import FinalProject.Managers.*;
 import FinalProject.Player.Player;
 import FinalProject.Player.PlayerInteract;
+import FinalProject.Player.PlayerStats;
+import FinalProject.Player.PlayerStatsIO;
 import com.badlogic.gdx.Game;
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
@@ -32,8 +35,6 @@ public class GameScreen implements Screen{
     public GameScreen(Game game) {
         this.game = game;
 
-        TextureManager.init();
-        AnimationManager.init();
         LootTableManager.init();
 
         spriteBatch = new SpriteBatch();
