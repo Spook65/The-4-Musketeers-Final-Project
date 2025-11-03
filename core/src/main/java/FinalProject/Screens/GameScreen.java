@@ -7,6 +7,8 @@ import FinalProject.Player.PlayerStats;
 import FinalProject.Player.PlayerStatsIO;
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
+import FinalProject.Player.UserInputs;
+import FinalProject.Player.InventoryUI;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
@@ -30,6 +32,7 @@ public class GameScreen implements Screen{
     private final OrthographicCamera camera;
     private final CollisionManager collisionManager;
     private final InteractableManager interactableManager;
+    private final InventoryUI inventoryUI;
     private float stateTime = 0f;
 
     public GameScreen(Game game) {
@@ -53,6 +56,8 @@ public class GameScreen implements Screen{
         camera.update();
 
         player = new Player(50, 50, collisionManager);
+        
+        inventoryUI = new InventoryUI(player.getInventory(), TextureManager.get("ui"));
     }
 
 	@Override
@@ -100,6 +105,17 @@ public class GameScreen implements Screen{
         stateTime += delta;
         player.update(delta);
         playerInteract.update(player);
+        
+        if (UserInputs.isInventoryTogglePressed()) {
+            System.out.println("I key pressed");
+            inventoryUI.toggle();
+            System.out.println("Inventory visible: " + inventoryUI.isVisible());
+        }
+        
+        if (!inventoryUI.isVisible()) {
+            player.update(delta);
+            playerInteract.update(player);
+        }
     }
 	public void draw() {
         for (Interactable interactable : interactableManager.getInteractables()) {
@@ -110,5 +126,6 @@ public class GameScreen implements Screen{
 	@Override
 	public void dispose() {
 	    spriteBatch.dispose();
+        inventoryUI.dispose();
 	}
 }
