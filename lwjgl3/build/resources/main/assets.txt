@@ -1633,6 +1633,7 @@ Character_Generator/Spritesheet_animations_GUIDE.png
 Characters/Amanda.png
 Characters/Premade_Character_48x48_03.png
 Fonts/rainyhearts.ttf
+Textures/Inventory.png
 Textures/Pizza.png
 TiledMaps/11_Camping_48x48.png
 TiledMaps/1_Terrains_and_Fences_48x48.png

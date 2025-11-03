@@ -56,7 +56,7 @@ public class GameScreen implements Screen{
         camera.update();
 
         player = new Player(50, 50, collisionManager);
-        
+
         inventoryUI = new InventoryUI(player.getInventory(), TextureManager.get("ui"));
     }
 
@@ -105,16 +105,11 @@ public class GameScreen implements Screen{
         stateTime += delta;
         player.update(delta);
         playerInteract.update(player);
-        
+
         if (UserInputs.isInventoryTogglePressed()) {
             System.out.println("I key pressed");
             inventoryUI.toggle();
             System.out.println("Inventory visible: " + inventoryUI.isVisible());
-        }
-        
-        if (!inventoryUI.isVisible()) {
-            player.update(delta);
-            playerInteract.update(player);
         }
     }
 	public void draw() {

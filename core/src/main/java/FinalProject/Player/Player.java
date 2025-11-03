@@ -38,7 +38,7 @@ public class Player {
     public Player(float x, float y, CollisionManager collisionManager) {
         this.collisionManager = collisionManager;
         this.collisionRectangle = new Rectangle(x, y, 38, 42); // Soz for the magic numbers.
-        this.inventory = new Inventory(20); 
+        this.inventory = new Inventory(20);
 
         String characterModel = "Amanda";   // Easy way to change characterModel.
         this.idleAnimationUp = AnimationManager.get(characterModel + ".standing.up");
