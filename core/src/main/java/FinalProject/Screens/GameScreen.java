@@ -90,7 +90,7 @@ public class GameScreen implements Screen{
 
 	}
     public void update(float delta){
-        // delta is a built in function in libgdx which grabs the time in between each execution.
+        // delta is a built-in function in libgdx which grabs the time in between each execution.
         // Required to make animations in sync between different computer systems due to hardware speed inconsistency.
         stateTime += delta;
         player.update(delta);
