@@ -16,6 +16,7 @@ public class Player {
     private final CollisionManager collisionManager;
     private final Rectangle collisionRectangle;
     private final Inventory inventory;
+    private final PlayerStats stats;
 
     private Animation<TextureRegion> animation;
     private final Animation<TextureRegion> idleAnimationUp;
@@ -38,6 +39,7 @@ public class Player {
     public Player(float x, float y, CollisionManager collisionManager) {
         this.collisionManager = collisionManager;
         this.collisionRectangle = new Rectangle(x, y, 38, 42); // Soz for the magic numbers.
+        this.stats = PlayerStatsIO.load();
         this.inventory = new Inventory(20);
 
         String characterModel = "Amanda";   // Easy way to change characterModel.
@@ -198,5 +200,8 @@ public class Player {
     }
     public Inventory getInventory() {
         return inventory;
+    }
+    public PlayerStats getStats() {
+        return stats;
     }
 }

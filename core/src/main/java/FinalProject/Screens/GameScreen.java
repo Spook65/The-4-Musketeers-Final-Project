@@ -38,7 +38,6 @@ public class GameScreen implements Screen{
     public GameScreen(Game game) {
         this.game = game;
 
-
         spriteBatch = new SpriteBatch();
         tiledMap = new TmxMapLoader().load("TiledMaps/rural.tmx");
         renderer = new OrthogonalTiledMapRenderer(tiledMap);
@@ -121,5 +120,6 @@ public class GameScreen implements Screen{
 	public void dispose() {
 	    spriteBatch.dispose();
         inventoryUI.dispose();
+        PlayerStatsIO.save(this.player.getStats());
 	}
 }

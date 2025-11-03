@@ -26,6 +26,7 @@ public final class PlayerStatsIO {
         if (!file.exists()) return new PlayerStats();
         try {
             json.setOutputType(JsonWriter.OutputType.json);
+            System.out.println("Last save was found and loaded");
             return json.fromJson(PlayerStats.class, file.readString());
         } catch (Exception e) {
             Gdx.app.error("SaveLoad", "Failed to parse save, using defaults", e);
