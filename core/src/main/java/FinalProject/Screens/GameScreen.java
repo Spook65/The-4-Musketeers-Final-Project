@@ -112,12 +112,15 @@ public class GameScreen implements Screen{
             inventoryUI.toggle();
             System.out.println("Inventory visible: " + inventoryUI.isVisible());
         }
+
+        if (LockPickInteraction.isActive()) {LockPickInteraction.update(delta);};
     }
 	public void draw() {
         for (Interactable interactable : interactableManager.getInteractables()) {
             interactable.draw(spriteBatch);
         }
         player.draw(spriteBatch);
+        LockPickInteraction.draw(spriteBatch);
 	}
 	@Override
 	public void dispose() {

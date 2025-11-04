@@ -3,6 +3,7 @@ package FinalProject.Interactables;
 import FinalProject.Loot.Item;
 import FinalProject.Loot.LootTable;
 import FinalProject.Managers.LootTableManager;
+import FinalProject.Managers.SoundManager;
 import FinalProject.Player.Player;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -83,5 +84,8 @@ public class LootContainer implements Interactable, Pickable {
             batch.draw(texture, rectangle.x, rectangle.y);
         }
     }
-    public void unlock(){this.isLocked = false;}
+    public void unlock(){
+        this.isLocked = false;
+        SoundManager.play("lock_picked");
+    }
 }

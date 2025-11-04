@@ -1,5 +1,6 @@
 package FinalProject.Interactables;
 
+import FinalProject.LockPickInteraction;
 import FinalProject.Managers.SoundManager;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.MathUtils;
@@ -36,7 +37,7 @@ public class Door implements Interactable, Pickable {
     public void interact(Player player) {
         if (isLocked) {
             SoundManager.play("locked_door");
-            player.startLockpick(this);
+            LockPickInteraction.start(player, this);
         } else {
             SoundManager.play("unlocked_door");
         }
@@ -56,6 +57,7 @@ public class Door implements Interactable, Pickable {
         return this.rectangle;
     }
 
-    public void unlock(){this.isLocked = false;}
-
+    public void unlock(){
+        this.isLocked = false;
+        SoundManager.play("lock_picked");}
 }

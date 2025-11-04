@@ -75,11 +75,6 @@ public class Player {
     public void draw(SpriteBatch spriteBatch){
         TextureRegion frame = animation.getKeyFrame(stateTime, true);
         spriteBatch.draw(frame, this.position.x, this.position.y);
-
-        if (currentLockpick != null && currentLockpick.isActive()) {
-            float progress = currentLockpick.getProgress(); // range 0-1
-            UIUtilities.drawPlayerProgressBar(spriteBatch, TextureManager.get("UI-561"), TextureManager.get("UI-575"), position, progress);
-        }
     }
 
 
@@ -190,13 +185,6 @@ public class Player {
 
     }
 
-    public void startLockpick(Door door) {
-        if (currentLockpick == null || !currentLockpick.isActive()) {
-            currentLockpick = new LockPickInteraction(door);
-            currentLockpick.start(this.stats.getDexterity());
-        }
-    }
-
     // Velocity check to change state and animation
     private void updateMovementAnimation(){
         if(this.velocity.y > 0){
@@ -238,6 +226,10 @@ public class Player {
             // Idle left
             this.animation = idleAnimationLeft;
         }
+    }
+
+    public Vector2 getPosition(){
+        return this.position;
     }
 
     public Rectangle getBounds() {

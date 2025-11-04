@@ -3,19 +3,20 @@ package FinalProject;
 import FinalProject.Interactables.Door;
 import FinalProject.Interactables.Pickable;
 import FinalProject.Managers.SoundManager;
+import FinalProject.Managers.TextureManager;
 import FinalProject.Player.Player;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.MathUtils;
 
-public class LockPickInteraction {
-    private final Pickable pickable;
-    private float progress = 0;
-    private float progressMultiplier = 0;
-    private float timer = 0f;
-    private boolean isActive = false;
+public final class LockPickInteraction {
+    private static Player player;
+    private static Pickable pickable;
+    private static float progress;
+    private static float progressMultiplier;
+    private static float timer;
+    private static boolean isActive;
 
-    public LockPickInteraction(Pickable pickable) {
-        this.pickable = pickable;
-    }
+    private static LockPickInteraction lockPickInteraction;
 
     public void reset() {
         progress = 0f;
@@ -23,15 +24,26 @@ public class LockPickInteraction {
         isActive = false;
     }
 
-    public void start(float dexterity) {
-        isActive = true;
-        SoundManager.play("lock_picking");
-        progress = 0f;
-        progressMultiplier =  dexterity / 10 + 1;
+    public static void start(Player player, Pickable pickable) {
+        LockPickInteraction.player = player;
+        LockPickInteraction.pickable = pickable;
         timer = 0f;
+        progress = 0f;
+        isActive = true;
+        progressMultiplier =  player.getStats().getDexterity() / 10 + 1;
+
+        SoundManager.play("lock_picking");
     }
 
-    public void update(float delta) {
+    public static void draw(SpriteBatch spriteBatch) {
+        if (!isActive){
+            return;
+        }
+        float currentProgress = MathUtils.clamp(progress / pickable.getLockLevel(), 0f, 1f);
+        UIUtilities.drawPlayerProgressBar(spriteBatch, TextureManager.get("UI-561"), TextureManager.get("UI-575"), player.getPosition(), currentProgress);
+    }
+
+    public static void update(float delta) {
         if (!isActive) return;
 
         timer += delta;
@@ -47,14 +59,13 @@ public class LockPickInteraction {
         }
     }
 
-    private void finish() {
+    private static void finish() {
         isActive = false;
         SoundManager.stop("lock_picking");
-        SoundManager.play("unlocked_door");
+        pickable.unlock();
         System.out.println("Lock picked!");
     }
 
-    public boolean isActive() { return isActive; }
-    public float getProgress() { return MathUtils.clamp(progress / pickable.getLockLevel(), 0f, 1f); }
+    public static boolean isActive() { return isActive; }
 }
 
