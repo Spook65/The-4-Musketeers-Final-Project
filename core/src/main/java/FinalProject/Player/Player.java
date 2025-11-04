@@ -2,18 +2,11 @@ package FinalProject.Player;
 
 import FinalProject.CharacterState;
 import FinalProject.FootstepSFX;
-import FinalProject.Interactables.Door;
-import FinalProject.LockPickInteraction;
 import FinalProject.Managers.AnimationManager;
 import FinalProject.Managers.CollisionManager;
-import FinalProject.Managers.TextureManager;
-import FinalProject.UIUtilities;
-import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
-import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 
@@ -41,12 +34,13 @@ public class Player {
     private final Vector2 lastDirection;
 
     private CharacterState currentState;
+    private boolean isMoving;
     private float speed = 150f;
     private float stateTime = 0;
 
     public Player(float x, float y, CollisionManager collisionManager) {
         this.collisionManager = collisionManager;
-        this.collisionRectangle = new Rectangle(x, y, 47, 42); // Soz for the magic numbers.
+        this.collisionRectangle = new Rectangle(x+2, y, 44, 42); // Soz for the magic numbers.
         this.stats = PlayerStatsIO.load();
         this.inventory = new Inventory(20);
 
@@ -61,6 +55,7 @@ public class Player {
         this.walkAnimationDown = AnimationManager.get(characterModel + ".walking.down");
 
         this.animation = idleAnimationDown;
+        isMoving = false;
 
         this.position = new Vector2(x, y);
         this.velocity = new Vector2(0f, 0f);
@@ -95,7 +90,7 @@ public class Player {
         if (velocity.isZero()){
             if (this.currentState != CharacterState.IDLE){
                 this.currentState = CharacterState.IDLE;
-                updateIdleAnimation();
+                updateToIdleAnimation();
             }
             return;
         }
@@ -103,15 +98,15 @@ public class Player {
         // Execute code if trying to move
         this.currentState = CharacterState.WALKING;
         this.lastDirection.set(this.velocity.x, this.velocity.y);   //Lets our animation know which way player is facing.
-        updateMovementAnimation(); //Updates which animations to play based on player's velocity.
+        updateToMovementAnimation(); //Updates which animations to play based on player's velocity.
 
         // Move the player
         normalize(velocity);
         move(velocity, speed, delta);
 
         // Play foosteps
-        FootstepSFX.playWalk(speed, delta);
-    }
+        if (isMoving){FootstepSFX.playWalk(speed, delta);}
+        }
 
     public void normalize(Vector2 vector2){
         float length = (float)Math.sqrt(vector2.x * vector2.x + vector2.y * vector2.y);
@@ -153,6 +148,7 @@ public class Player {
         float oldY = position.y;
 
         // Move
+        isMoving = true;
         position.add(movement);
         collisionRectangle.setPosition(position.x, position.y);
 
@@ -161,11 +157,15 @@ public class Player {
             // revert position if collided
             position.set(oldX, oldY);
             collisionRectangle.setPosition(position.x, position.y);
+
+            // No longer moving.
+            isMoving = false;
+            updateToIdleAnimation();
         }
     }
 
     // Velocity check to change state and animation
-    private void updateMovementAnimation(){
+    private void updateToMovementAnimation(){
         if(this.velocity.y > 0){
             // Moving Up
             this.animation = walkAnimationUp;
@@ -185,7 +185,7 @@ public class Player {
         }
     }
 
-    private void updateIdleAnimation(){
+    private void updateToIdleAnimation(){
         // Velocity check to change state and animation
 
         if(this.lastDirection.y > 0){
