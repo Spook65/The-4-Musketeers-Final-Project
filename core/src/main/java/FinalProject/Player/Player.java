@@ -4,9 +4,11 @@ import FinalProject.CharacterState;
 import FinalProject.FootstepSFX;
 import FinalProject.Managers.AnimationManager;
 import FinalProject.Managers.CollisionManager;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 
@@ -43,7 +45,7 @@ public class Player {
 
     public Player(float x, float y, CollisionManager collisionManager) {
         this.collisionManager = collisionManager;
-        this.collisionRectangle = new Rectangle(x, y, 38, 42); // Soz for the magic numbers.
+        this.collisionRectangle = new Rectangle(x, y, 47, 42); // Soz for the magic numbers.
         this.stats = PlayerStatsIO.load();
         this.inventory = new Inventory(20);
 
