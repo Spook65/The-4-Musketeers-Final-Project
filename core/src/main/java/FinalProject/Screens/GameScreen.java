@@ -61,6 +61,7 @@ public class GameScreen implements Screen{
 
         for (Npc npc : npcManager.getNpcs().values()){
             collisionManager.addDynamicCollidable(npc);
+            interactableManager.addInteractable(npc);
         }
 
         inventoryUI = new InventoryUI(player.getInventory(), TextureManager.get("ui"));

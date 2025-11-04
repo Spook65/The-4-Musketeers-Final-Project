@@ -45,6 +45,10 @@ public final class LockPickInteraction {
 
     public static void update(float delta) {
         if (!isActive) return;
+        if (player.isMoving()){
+            LockPickInteraction.stop();
+            return;
+        }
 
         timer += delta;
 
@@ -67,5 +71,10 @@ public final class LockPickInteraction {
     }
 
     public static boolean isActive() { return isActive; }
+
+    public static void stop(){
+        isActive = false;
+        SoundManager.stop("lock_picking");
+    }
 }
 

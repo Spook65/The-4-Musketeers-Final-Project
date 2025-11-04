@@ -51,7 +51,6 @@ public class CollisionManager {
         for (Collidable collidable : dynamicCollidables){
             if (collidable == self){ continue; }
             if (self.getCollisionRectangle().overlaps(collidable.getCollisionRectangle())){
-                System.out.println(self.getCollisionRectangle().overlaps(collidable.getCollisionRectangle()));
                 return true;
             }
         }

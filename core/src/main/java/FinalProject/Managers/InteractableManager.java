@@ -54,6 +54,10 @@ public class InteractableManager {
         System.out.println("Successfully loaded containers in LootContainerManager");
     }
 
+    public void addInteractable(Interactable interactable){
+        interactables.add(interactable);
+    }
+
     public void removeInteractable(Interactable interactable){
         interactables.removeValue(interactable, true);
     }

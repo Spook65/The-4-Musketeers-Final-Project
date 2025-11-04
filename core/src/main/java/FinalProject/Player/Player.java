@@ -56,7 +56,6 @@ public class Player implements Collidable {
         this.walkAnimationDown = AnimationManager.get(characterModel + ".walking.down");
 
         this.animation = idleAnimationDown;
-        isMoving = false;
 
         this.position = new Vector2(x, y);
         this.velocity = new Vector2(0f, 0f);
@@ -111,7 +110,7 @@ public class Player implements Collidable {
         move(velocity, speed, delta);
 
         // Play foosteps
-        if (isMoving){FootstepSFX.playWalk(speed, delta);}
+        if (isMoving) { FootstepSFX.playWalk(speed, delta); }
         }
 
     public void normalize(Vector2 vector2){
@@ -192,8 +191,9 @@ public class Player implements Collidable {
     }
 
     private void updateToIdleAnimation(){
-        // Velocity check to change state and animation
+        isMoving = false;
 
+        // Velocity check to change state and animation
         if(this.lastDirection.y > 0){
             // Idle Up
             this.animation = idleAnimationUp;
@@ -220,9 +220,15 @@ public class Player implements Collidable {
     public Rectangle getBounds() {
         return collisionRectangle;
     }
+
     public Inventory getInventory() {
         return inventory;
     }
+
+    public boolean isMoving(){
+        return isMoving;
+    }
+
     public PlayerStats getStats() {
         return stats;
     }
