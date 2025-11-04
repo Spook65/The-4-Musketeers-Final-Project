@@ -26,6 +26,7 @@ public final class SoundManager {
         sounds.put("damn_son", Gdx.audio.newSound(Gdx.files.internal("sounds/damn_son.mp3")));
         sounds.put("main_menu_soundtrack", Gdx.audio.newSound(Gdx.files.internal("sounds/main_menu_soundtrack.mp3")));
         sounds.put("adventure_soundtrack", Gdx.audio.newSound(Gdx.files.internal("sounds/adventure_soundtrack.mp3")));
+        sounds.put("locked_door", Gdx.audio.newSound(Gdx.files.internal("sounds/locked_door.mp3")));
 
         System.out.println("Successfully loaded sounds in SoundManager!");
     }
