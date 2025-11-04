@@ -1,5 +1,6 @@
 package FinalProject.Screens;
 
+import FinalProject.FootstepSFX;
 import FinalProject.Main;
 import FinalProject.Managers.LootTableManager;
 import FinalProject.Managers.SoundManager;
@@ -99,6 +100,7 @@ public class LoadingScreen implements Screen{
         AnimationManager.init();
         LootTableManager.init();
         SoundManager.init();
+        FootstepSFX.init();
         System.out.println("Assets successfully loaded in LoadingScreen.");
     }
 

@@ -12,7 +12,7 @@ public final class SoundManager {
     public static void init(){
         sounds = new HashMap<>();
 
-        // Loading in all of our footstep sounds.
+        // Load all footsteps sound.
         for (int i = 1; i <= 21; i++){
             String soundName;
             if (i >= 10){
@@ -20,11 +20,9 @@ public final class SoundManager {
             } else {
                 soundName = "Steps_dirt-00" + i;
             }
-            System.out.println(soundName);
-            sounds.put("soundName", Gdx.audio.newSound(Gdx.files.internal("Sounds/Footsteps/Dirt/" + soundName + ".ogg")));
+            sounds.put(soundName, Gdx.audio.newSound(Gdx.files.internal("Sounds/Footsteps/Dirt/" + soundName + ".ogg")));
         }
 
-        sounds.put("steps_dirt-01", Gdx.audio.newSound(Gdx.files.internal("Sounds/Footsteps/Dirt/Steps_dirt-001.ogg")));
         sounds.put("damn_son", Gdx.audio.newSound(Gdx.files.internal("sounds/damn_son.mp3")));
         sounds.put("main_menu_soundtrack", Gdx.audio.newSound(Gdx.files.internal("sounds/main_menu_soundtrack.mp3")));
         sounds.put("adventure_soundtrack", Gdx.audio.newSound(Gdx.files.internal("sounds/adventure_soundtrack.mp3")));
@@ -51,7 +49,7 @@ public final class SoundManager {
         if (sound != null){
             sound.loop();
         } else {
-            System.out.println("Sound " + soundName + "could not be found!");
+            System.out.println("Sound " + soundName + " could not be found!");
         }
     }
 }

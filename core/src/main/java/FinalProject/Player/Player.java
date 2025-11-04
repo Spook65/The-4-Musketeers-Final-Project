@@ -1,6 +1,7 @@
 package FinalProject.Player;
 
 import FinalProject.CharacterState;
+import FinalProject.FootstepSFX;
 import FinalProject.Managers.AnimationManager;
 import FinalProject.Managers.CollisionManager;
 import com.badlogic.gdx.graphics.g2d.Animation;
@@ -35,6 +36,10 @@ public class Player {
     private CharacterState currentState;
     private float speed = 200f;
     private float stateTime = 0;
+
+    // Step timer for our step sounds.
+    private float stepTimer = 0;
+    private static final float BASE_INTERVAL = 55f;
 
     public Player(float x, float y, CollisionManager collisionManager) {
         this.collisionManager = collisionManager;
@@ -99,6 +104,14 @@ public class Player {
         // Move the player
         normalize(velocity);
         move(velocity, speed, delta);
+
+        // Timer to play walking footsteps.
+        stepTimer += delta;
+        float interval = BASE_INTERVAL / speed;
+        if (stepTimer >= interval){
+            stepTimer = 0;
+            FootstepSFX.playWalk();
+        }
     }
 
     public void normalize(Vector2 vector2){
@@ -150,6 +163,10 @@ public class Player {
             position.set(oldX, oldY);
             collisionRectangle.setPosition(position.x, position.y);
         }
+    }
+
+    private void playFootSteps(){
+
     }
 
     // Velocity check to change state and animation
