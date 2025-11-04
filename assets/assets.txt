@@ -1656,9 +1656,11 @@ Sounds/Footsteps/Dirt/Steps_dirt-020.ogg
 Sounds/Footsteps/Dirt/Steps_dirt-021.ogg
 Sounds/adventure_soundtrack.mp3
 Sounds/damn_son.mp3
+Sounds/lock_picking.mp3
 Sounds/locked_door.mp3
 Sounds/main_menu_old.mp3
 Sounds/main_menu_soundtrack.mp3
+Sounds/unlocked_door.mp3
 Textures/Inventory.png
 Textures/Pizza.png
 TiledMaps/11_Camping_48x48.png

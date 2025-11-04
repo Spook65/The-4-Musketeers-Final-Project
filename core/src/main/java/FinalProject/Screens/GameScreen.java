@@ -1,16 +1,14 @@
 package FinalProject.Screens;
 
+import FinalProject.LockPickInteraction;
 import FinalProject.Managers.*;
 import FinalProject.Player.Player;
 import FinalProject.Player.PlayerInteract;
-import FinalProject.Player.PlayerStats;
 import FinalProject.Player.PlayerStatsIO;
 import com.badlogic.gdx.Game;
-import com.badlogic.gdx.Gdx;
 import FinalProject.Player.UserInputs;
 import FinalProject.Player.InventoryUI;
 import com.badlogic.gdx.Screen;
-import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -45,7 +43,6 @@ public class GameScreen implements Screen{
         interactableManager = new InteractableManager(tiledMap);
         collisionManager = new CollisionManager(tiledMap);
         playerInteract = new PlayerInteract(interactableManager.getInteractables());
-
         // Set Camera up for 2d tile map.
         camera = new OrthographicCamera();
         viewport = new FitViewport(1296, 980, camera);

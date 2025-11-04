@@ -1,12 +1,12 @@
 package FinalProject.Player;
 
 public final class PlayerStats {
-    public int level;
-    public float strength;
-    public float dexterity;
-    public float intelligence;
-    public float luck;
-    public float charisma;
+    private int level;
+    private float strength;
+    private float dexterity;
+    private float intelligence;
+    private float luck;
+    private float charisma;
 
     public PlayerStats(){
         level = 1;
@@ -15,5 +15,29 @@ public final class PlayerStats {
         intelligence = 1;
         charisma = 1;
         luck = 1;
+    }
+
+    public int getLevel(){
+        return this.level;
+    }
+
+    public float getStrength(){
+        return this.strength;
+    }
+
+    public float getDexterity(){
+        return this.dexterity;
+    }
+
+    public float getIntelligence(){
+        return this.intelligence;
+    }
+
+    public float getLuck(){
+        return this.luck;
+    }
+
+    public float getCharisma(){
+        return this.charisma;
     }
 }

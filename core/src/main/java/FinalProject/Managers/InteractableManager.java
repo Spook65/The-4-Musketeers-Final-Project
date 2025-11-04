@@ -41,7 +41,6 @@ public class InteractableManager {
         for (MapObject object : layer.getObjects()) {
             // Get the object class (Tiled "Class" field)
             String objClass = object.getProperties().get("type", String.class);
-            System.out.println("Object class: " + objClass);
 
             if ("House_Door".equals(objClass)) {
                 if (object instanceof RectangleMapObject) {

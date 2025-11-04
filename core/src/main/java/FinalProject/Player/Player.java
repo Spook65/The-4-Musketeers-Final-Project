@@ -2,6 +2,8 @@ package FinalProject.Player;
 
 import FinalProject.CharacterState;
 import FinalProject.FootstepSFX;
+import FinalProject.Interactables.Door;
+import FinalProject.LockPickInteraction;
 import FinalProject.Managers.AnimationManager;
 import FinalProject.Managers.CollisionManager;
 import com.badlogic.gdx.graphics.Color;
@@ -20,6 +22,8 @@ public class Player {
     private final Rectangle collisionRectangle;
     private final Inventory inventory;
     private final PlayerStats stats;
+    private LockPickInteraction currentLockpick;
+    private ShapeRenderer shapeRenderer = new ShapeRenderer();
 
     private Animation<TextureRegion> animation;
     private final Animation<TextureRegion> idleAnimationUp;
@@ -69,12 +73,25 @@ public class Player {
     public void draw(SpriteBatch spriteBatch){
         TextureRegion frame = animation.getKeyFrame(stateTime, true);
         spriteBatch.draw(frame, this.position.x, this.position.y);
+
+        if (currentLockpick != null && currentLockpick.isActive()) {
+            float progress = currentLockpick.getProgress(); // e.g., 0–1 range
+            drawLockpickProgress(progress);
+        }
     }
+
 
     public void update(float delta){
         this.stateTime += delta;
         this.velocity.x = 0;
         this.velocity.y = 0;
+
+        // If there is an active lock picking interaction.
+        if (currentLockpick != null){
+            if(currentLockpick.isActive()){
+                currentLockpick.update(delta);
+            }
+        }
 
         if(UserInputs.isUpPressed()){
             this.velocity.y += 1;
@@ -114,6 +131,21 @@ public class Player {
             stepTimer = 0;
             FootstepSFX.playWalk();
         }
+    }
+
+    public void drawLockpickProgress(float progressPercent) {
+        // Start drawing shapes
+        shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
+
+        // Background (gray bar)
+        shapeRenderer.setColor(Color.DARK_GRAY);
+        shapeRenderer.rect(100, 100, 200, 20);
+
+        // Foreground (progress)
+        shapeRenderer.setColor(Color.GREEN);
+        shapeRenderer.rect(100, 100, 200 * progressPercent, 20);
+
+        shapeRenderer.end();
     }
 
     public void normalize(Vector2 vector2){
@@ -169,6 +201,13 @@ public class Player {
 
     private void playFootSteps(){
 
+    }
+
+    public void startLockpick(Door door) {
+        if (currentLockpick == null || !currentLockpick.isActive()) {
+            currentLockpick = new LockPickInteraction(door);
+            currentLockpick.start(this.stats.getDexterity());
+        }
     }
 
     // Velocity check to change state and animation

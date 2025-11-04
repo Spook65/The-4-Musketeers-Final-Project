@@ -2,16 +2,24 @@ package FinalProject.Interactables;
 
 import FinalProject.Managers.SoundManager;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Rectangle;
 import FinalProject.Player.Player;
 
 public class Door implements Interactable {
     private Rectangle rectangle;
     private boolean isLocked;
+    private float lockLevel;
 
     public Door(Rectangle rectangle){
         this.rectangle = rectangle;
-        this.isLocked = true;
+        this.lockLevel = 3f;
+
+        if (Math.random() > 0.75){
+            this.isLocked = false;
+        } else {
+            this.isLocked = true;
+        }
     }
 
     @Override
@@ -28,6 +36,9 @@ public class Door implements Interactable {
     public void interact(Player player) {
         if (isLocked) {
             SoundManager.play("locked_door");
+            player.startLockpick(this);
+        } else {
+            SoundManager.play("unlocked_door");
         }
     }
     @Override
@@ -38,5 +49,23 @@ public class Door implements Interactable {
     @Override
     public Rectangle getRectangle() {
         return this.rectangle;
+    }
+
+    private void lockPick(float delta){
+        Float progress = 0f;
+        Float timer = 0f;
+
+        SoundManager.play("lock_picking");
+
+        while (progress < lockLevel){
+            if (timer > 10){
+                progress += MathUtils.random(0f, 1f);
+            }
+            timer += delta;
+        }
+    }
+
+    public float getLockLevel(){
+        return lockLevel;
     }
 }
