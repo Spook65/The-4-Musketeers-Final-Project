@@ -8,10 +8,13 @@ import com.badlogic.gdx.utils.Array;
 public final class FootstepSFX {
     private static Array<Sound> sounds;
     private static int stepIndex;
+    private static float stepTimer;
+    private static final float BASE_INTERVAL = 54f;
 
     public static void init(){
         sounds = new Array<Sound>();
         stepIndex = 0;
+        stepTimer = 0;
 
         // Putting all of our footstep sounds into  sounds.
         for (int i = 1; i <= 21; i++) {
@@ -28,7 +31,13 @@ public final class FootstepSFX {
         System.out.println("Successfully loaded FootstepSFX.");
     }
 
-    public static void playWalk(){
+    public static void playWalk(float speed, float delta){
+        if (stepTimer < BASE_INTERVAL / speed){
+            stepTimer += delta;
+            return;
+        }
+        stepTimer = 0;
+
         String soundName;
         float volume = MathUtils.random(0.45f, 0.65f); // random volume
         float pitch  = MathUtils.random(0.93f, 1.07f); // random pitch

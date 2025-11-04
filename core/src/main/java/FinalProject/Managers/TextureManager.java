@@ -13,6 +13,7 @@ public class TextureManager {
     public static void init(){
         load("character3", "Characters/Premade_Character_48x48_03.png");
         load("Amanda", "Characters/Amanda.png");
+        load("Mr.Moncler", "Characters/Mr.Moncler.png");
         load("pizza", "Textures/Pizza.png");
 
         load("ui", "Textures/Inventory.png");

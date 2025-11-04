@@ -25,7 +25,6 @@ public class Player {
     private final Rectangle collisionRectangle;
     private final Inventory inventory;
     private final PlayerStats stats;
-    private LockPickInteraction currentLockpick;
 
     private Animation<TextureRegion> animation;
     private final Animation<TextureRegion> idleAnimationUp;
@@ -44,10 +43,6 @@ public class Player {
     private CharacterState currentState;
     private float speed = 150f;
     private float stateTime = 0;
-
-    // Step timer for our step sounds.
-    private float stepTimer = 0;
-    private static final float BASE_INTERVAL = 59f;
 
     public Player(float x, float y, CollisionManager collisionManager) {
         this.collisionManager = collisionManager;
@@ -83,13 +78,6 @@ public class Player {
         this.velocity.x = 0;
         this.velocity.y = 0;
 
-        // If there is an active lock picking interaction.
-        if (currentLockpick != null){
-            if(currentLockpick.isActive()){
-                currentLockpick.update(delta);
-            }
-        }
-
         if(UserInputs.isUpPressed()){
             this.velocity.y += 1;
         }
@@ -121,13 +109,8 @@ public class Player {
         normalize(velocity);
         move(velocity, speed, delta);
 
-        // Timer to play walking footsteps.
-        stepTimer += delta;
-        float interval = BASE_INTERVAL / speed;
-        if (stepTimer >= interval){
-            stepTimer = 0;
-            FootstepSFX.playWalk();
-        }
+        // Play foosteps
+        FootstepSFX.playWalk(speed, delta);
     }
 
     public void normalize(Vector2 vector2){
@@ -179,10 +162,6 @@ public class Player {
             position.set(oldX, oldY);
             collisionRectangle.setPosition(position.x, position.y);
         }
-    }
-
-    private void playFootSteps(){
-
     }
 
     // Velocity check to change state and animation

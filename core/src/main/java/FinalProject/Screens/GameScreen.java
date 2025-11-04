@@ -1,5 +1,7 @@
 package FinalProject.Screens;
 
+import FinalProject.CharacterId;
+import FinalProject.Interactables.Npc;
 import FinalProject.LockPickInteraction;
 import FinalProject.Managers.*;
 import FinalProject.Player.Player;
@@ -15,6 +17,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
+import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
@@ -30,6 +33,7 @@ public class GameScreen implements Screen{
     private final PlayerInteract playerInteract;
     private final OrthographicCamera camera;
     private final CollisionManager collisionManager;
+    private final NpcManager npcManager;
     private final InteractableManager interactableManager;
     private final InventoryUI inventoryUI;
     private float stateTime = 0f;
@@ -42,6 +46,7 @@ public class GameScreen implements Screen{
         renderer = new OrthogonalTiledMapRenderer(tiledMap);
         interactableManager = new InteractableManager(tiledMap);
         collisionManager = new CollisionManager(tiledMap);
+        npcManager = new NpcManager(tiledMap);
         playerInteract = new PlayerInteract(interactableManager.getInteractables());
         // Set Camera up for 2d tile map.
         camera = new OrthographicCamera();
@@ -102,6 +107,7 @@ public class GameScreen implements Screen{
         // Required to make animations in sync between different computer systems due to hardware speed inconsistency.
         stateTime += delta;
         player.update(delta);
+        npcManager.update(delta);
 
         if (UserInputs.isInteractPressed()){
             playerInteract.update(player);
@@ -120,6 +126,7 @@ public class GameScreen implements Screen{
             interactable.draw(spriteBatch);
         }
         player.draw(spriteBatch);
+        npcManager.draw(spriteBatch);
         LockPickInteraction.draw(spriteBatch);
 	}
 	@Override

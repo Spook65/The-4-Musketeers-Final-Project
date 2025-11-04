@@ -1,0 +1,68 @@
+package FinalProject.Interactables;
+
+import FinalProject.Managers.AnimationManager;
+import FinalProject.Player.Player;
+import com.badlogic.gdx.graphics.g2d.Animation;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.math.Vector2;
+
+public class Npc implements Interactable{
+    private String name;
+    private final Rectangle collisionRectangle;
+
+    private final Animation<TextureRegion> currentAnimation;
+    private final Animation<TextureRegion> idleAnimationUp;
+    private final Animation<TextureRegion> idleAnimationRight;
+    private final Animation<TextureRegion> idleAnimationLeft;
+    private final Animation<TextureRegion> idleAnimationDown;
+    private float animationTimer = 0f;
+
+    private Vector2 position = new Vector2();
+
+    public Npc(String name) {
+        this.name = name;
+        this.collisionRectangle = new Rectangle(position.x, position.y, 47, 42);
+
+        idleAnimationUp =  AnimationManager.get(name + ".standing.up");
+        idleAnimationRight =  AnimationManager.get(name + ".standing.right");
+        idleAnimationLeft =  AnimationManager.get(name + ".standing.left");
+        idleAnimationDown =  AnimationManager.get(name + ".standing.down");
+
+        currentAnimation = idleAnimationDown;
+    }
+
+    @Override
+    public boolean canInteract(Player player) {
+        return false;
+    }
+
+    @Override
+    public void interact(Player player) {
+
+    }
+
+    @Override
+    public void draw(SpriteBatch spriteBatch) {
+        TextureRegion frame = currentAnimation.getKeyFrame(animationTimer, true);
+        spriteBatch.draw(frame, position.x, position.y);
+    }
+
+    @Override
+    public Rectangle getRectangle() {
+        return null;
+    }
+
+    public void update(float delta) {
+        animationTimer += delta;
+    }
+
+    public void setPosition(Vector2 position){
+        this.position = position;
+    }
+
+    public String getName(){
+        return this.name;
+    }
+}

@@ -42,6 +42,7 @@ public final class SoundManager {
     public static void play(String soundName){
         Sound sound = sounds.get(soundName);
         if (sound != null){
+            sound.stop();
             sound.play();
         } else{
             System.out.println("Sound " + soundName + "could not be found!");
