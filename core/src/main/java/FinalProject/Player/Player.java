@@ -2,6 +2,7 @@ package FinalProject.Player;
 
 import FinalProject.CharacterState;
 import FinalProject.FootstepSFX;
+import FinalProject.Interactables.Collidable;
 import FinalProject.Managers.AnimationManager;
 import FinalProject.Managers.CollisionManager;
 import com.badlogic.gdx.graphics.g2d.Animation;
@@ -13,7 +14,7 @@ import com.badlogic.gdx.math.Vector2;
 import static java.lang.Math.max;
 import static java.lang.Math.min;
 
-public class Player {
+public class Player implements Collidable {
     private final CollisionManager collisionManager;
     private final Rectangle collisionRectangle;
     private final Inventory inventory;
@@ -60,6 +61,11 @@ public class Player {
         this.position = new Vector2(x, y);
         this.velocity = new Vector2(0f, 0f);
         this.lastDirection = new Vector2(0f,0f);
+    }
+
+    @Override
+    public Rectangle getCollisionRectangle() {
+        return collisionRectangle;
     }
 
     public void draw(SpriteBatch spriteBatch){
@@ -153,7 +159,7 @@ public class Player {
         collisionRectangle.setPosition(position.x, position.y);
 
         // Check collision
-        if (collisionManager.isCollide(collisionRectangle)) {
+        if (collisionManager.isCollide(this)) {
             // revert position if collided
             position.set(oldX, oldY);
             collisionRectangle.setPosition(position.x, position.y);

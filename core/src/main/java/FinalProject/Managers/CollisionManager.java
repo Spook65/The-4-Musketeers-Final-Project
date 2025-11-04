@@ -1,5 +1,6 @@
 package FinalProject.Managers;
 
+import FinalProject.Interactables.Collidable;
 import com.badlogic.gdx.maps.MapLayer;
 import com.badlogic.gdx.maps.MapObject;
 import com.badlogic.gdx.maps.objects.RectangleMapObject;
@@ -9,6 +10,7 @@ import com.badlogic.gdx.utils.Array;
 
 public class CollisionManager {
     private final Array<Rectangle> collisionRectangles = new Array<Rectangle>();
+    private final Array<Collidable> dynamicCollidables = new Array<Collidable>();
 
     public CollisionManager(TiledMap tiledMap){
         MapLayer layer = tiledMap.getLayers().get("Collisions");
@@ -37,12 +39,23 @@ public class CollisionManager {
         collisionRectangles.removeValue(rectangle, true);
     }
 
-    public boolean isCollide(Rectangle bounds){
+    public void addDynamicCollidable(Collidable collidable){dynamicCollidables.add(collidable);}
+
+    public boolean isCollide(Collidable self){
         for (Rectangle rectangle : collisionRectangles){
-            if (bounds.overlaps(rectangle)){
+            if (self.getCollisionRectangle().overlaps(rectangle)){
                 return true;
             }
         }
+
+        for (Collidable collidable : dynamicCollidables){
+            if (collidable == self){ continue; }
+            if (self.getCollisionRectangle().overlaps(collidable.getCollisionRectangle())){
+                System.out.println(self.getCollisionRectangle().overlaps(collidable.getCollisionRectangle()));
+                return true;
+            }
+        }
+
         return false;
     }
 }

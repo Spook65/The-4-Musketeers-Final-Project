@@ -48,4 +48,8 @@ public final class NpcManager {
     public Npc getNpc(String name){
         return npcs.get(name);
     }
+
+    public HashMap<String, Npc> getNpcs(){
+        return this.npcs;
+    }
 }

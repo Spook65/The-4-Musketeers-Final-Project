@@ -45,8 +45,8 @@ public class GameScreen implements Screen{
         tiledMap = new TmxMapLoader().load("TiledMaps/rural.tmx");
         renderer = new OrthogonalTiledMapRenderer(tiledMap);
         interactableManager = new InteractableManager(tiledMap);
-        collisionManager = new CollisionManager(tiledMap);
         npcManager = new NpcManager(tiledMap);
+        collisionManager = new CollisionManager(tiledMap);
         playerInteract = new PlayerInteract(interactableManager.getInteractables());
         // Set Camera up for 2d tile map.
         camera = new OrthographicCamera();
@@ -57,6 +57,11 @@ public class GameScreen implements Screen{
         camera.update();
 
         player = new Player(50, 50, collisionManager);
+        collisionManager.addDynamicCollidable(player);
+
+        for (Npc npc : npcManager.getNpcs().values()){
+            collisionManager.addDynamicCollidable(npc);
+        }
 
         inventoryUI = new InventoryUI(player.getInventory(), TextureManager.get("ui"));
     }
@@ -125,8 +130,8 @@ public class GameScreen implements Screen{
         for (Interactable interactable : interactableManager.getInteractables()) {
             interactable.draw(spriteBatch);
         }
-        player.draw(spriteBatch);
         npcManager.draw(spriteBatch);
+        player.draw(spriteBatch);
         LockPickInteraction.draw(spriteBatch);
 	}
 	@Override

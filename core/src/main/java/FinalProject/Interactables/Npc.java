@@ -8,7 +8,7 @@ import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 
-public class Npc implements Interactable{
+public class Npc implements Interactable, Collidable {
     private String name;
     private final Rectangle collisionRectangle;
 
@@ -23,7 +23,7 @@ public class Npc implements Interactable{
 
     public Npc(String name) {
         this.name = name;
-        this.collisionRectangle = new Rectangle(position.x, position.y, 47, 42);
+        this.collisionRectangle = new Rectangle(position.x, position.y, 47, 84);
 
         idleAnimationUp =  AnimationManager.get(name + ".standing.up");
         idleAnimationRight =  AnimationManager.get(name + ".standing.right");
@@ -55,7 +55,8 @@ public class Npc implements Interactable{
     }
 
     public void update(float delta) {
-        animationTimer += delta;
+        this.animationTimer += delta;
+        this.collisionRectangle.setPosition(position.x, position.y);
     }
 
     public void setPosition(Vector2 position){
@@ -64,5 +65,10 @@ public class Npc implements Interactable{
 
     public String getName(){
         return this.name;
+    }
+
+    @Override
+    public Rectangle getCollisionRectangle() {
+        return this.collisionRectangle;
     }
 }
