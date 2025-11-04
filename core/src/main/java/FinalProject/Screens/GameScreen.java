@@ -105,7 +105,10 @@ public class GameScreen implements Screen{
         // Required to make animations in sync between different computer systems due to hardware speed inconsistency.
         stateTime += delta;
         player.update(delta);
-        playerInteract.update(player);
+
+        if (UserInputs.isInteractPressed()){
+            playerInteract.update(player);
+        }
 
         if (UserInputs.isInventoryTogglePressed()) {
             System.out.println("I key pressed");

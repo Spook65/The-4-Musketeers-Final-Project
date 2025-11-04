@@ -36,12 +36,12 @@ public class Player {
     private final Vector2 lastDirection;
 
     private CharacterState currentState;
-    private float speed = 200f;
+    private float speed = 150f;
     private float stateTime = 0;
 
     // Step timer for our step sounds.
     private float stepTimer = 0;
-    private static final float BASE_INTERVAL = 55f;
+    private static final float BASE_INTERVAL = 59f;
 
     public Player(float x, float y, CollisionManager collisionManager) {
         this.collisionManager = collisionManager;
