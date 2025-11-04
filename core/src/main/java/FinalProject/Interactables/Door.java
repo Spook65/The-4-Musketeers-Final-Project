@@ -6,7 +6,7 @@ import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Rectangle;
 import FinalProject.Player.Player;
 
-public class Door implements Interactable {
+public class Door implements Interactable, Pickable {
     private Rectangle rectangle;
     private boolean isLocked;
     private float lockLevel;
@@ -47,25 +47,15 @@ public class Door implements Interactable {
     }
 
     @Override
+    public float getLockLevel(){
+        return lockLevel;
+    }
+
+    @Override
     public Rectangle getRectangle() {
         return this.rectangle;
     }
 
-    private void lockPick(float delta){
-        Float progress = 0f;
-        Float timer = 0f;
+    public void unlock(){this.isLocked = false;}
 
-        SoundManager.play("lock_picking");
-
-        while (progress < lockLevel){
-            if (timer > 10){
-                progress += MathUtils.random(0f, 1f);
-            }
-            timer += delta;
-        }
-    }
-
-    public float getLockLevel(){
-        return lockLevel;
-    }
 }

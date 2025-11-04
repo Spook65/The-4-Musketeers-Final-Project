@@ -6,7 +6,10 @@ import FinalProject.Interactables.Door;
 import FinalProject.LockPickInteraction;
 import FinalProject.Managers.AnimationManager;
 import FinalProject.Managers.CollisionManager;
+import FinalProject.Managers.TextureManager;
+import FinalProject.UIUtilities;
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
@@ -74,8 +77,8 @@ public class Player {
         spriteBatch.draw(frame, this.position.x, this.position.y);
 
         if (currentLockpick != null && currentLockpick.isActive()) {
-            float progress = currentLockpick.getProgress(); // e.g., 0–1 range
-            drawLockpickProgress(progress);
+            float progress = currentLockpick.getProgress(); // range 0-1
+            UIUtilities.drawPlayerProgressBar(spriteBatch, TextureManager.get("UI-561"), TextureManager.get("UI-575"), position, progress);
         }
     }
 
@@ -130,11 +133,6 @@ public class Player {
             stepTimer = 0;
             FootstepSFX.playWalk();
         }
-    }
-
-    public void drawLockpickProgress(float progressPercent) {
-        // Start drawing shapes
-
     }
 
     public void normalize(Vector2 vector2){

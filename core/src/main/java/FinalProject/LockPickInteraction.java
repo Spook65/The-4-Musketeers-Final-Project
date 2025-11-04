@@ -1,19 +1,20 @@
 package FinalProject;
 
 import FinalProject.Interactables.Door;
+import FinalProject.Interactables.Pickable;
 import FinalProject.Managers.SoundManager;
 import FinalProject.Player.Player;
 import com.badlogic.gdx.math.MathUtils;
 
 public class LockPickInteraction {
-    private final Door door;
+    private final Pickable pickable;
     private float progress = 0;
     private float progressMultiplier = 0;
     private float timer = 0f;
     private boolean isActive = false;
 
-    public LockPickInteraction(Door door) {
-        this.door = door;
+    public LockPickInteraction(Pickable pickable) {
+        this.pickable = pickable;
     }
 
     public void reset() {
@@ -41,7 +42,7 @@ public class LockPickInteraction {
             timer = 0f;
         }
 
-        if (progress >= door.getLockLevel()) {
+        if (progress >= pickable.getLockLevel()) {
             finish();
         }
     }
@@ -54,6 +55,6 @@ public class LockPickInteraction {
     }
 
     public boolean isActive() { return isActive; }
-    public float getProgress() { return MathUtils.clamp(progress / door.getLockLevel(), 0f, 1f); }
+    public float getProgress() { return MathUtils.clamp(progress / pickable.getLockLevel(), 0f, 1f); }
 }
 

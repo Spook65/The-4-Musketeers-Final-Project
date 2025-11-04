@@ -8,16 +8,17 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Rectangle;
 
-public class LootContainer implements Interactable {
+public class LootContainer implements Interactable, Pickable {
     private Rectangle rectangle;
     private LootTable lootTable;
     private ContainerType containerType;
-    private boolean locked;
+    private float lockLevel;
+    private boolean isLocked;
     private boolean opened;
 
     public LootContainer(Rectangle bounds, String containerType){
         this.rectangle = bounds;
-        this.locked = false;
+        this.isLocked = false;
         this.opened = false;
 
         switch (containerType){
@@ -68,6 +69,11 @@ public class LootContainer implements Interactable {
     }
 
     @Override
+    public float getLockLevel(){
+        return lockLevel;
+    }
+
+    @Override
     public Rectangle getRectangle() {
         return rectangle;
     }
@@ -77,4 +83,5 @@ public class LootContainer implements Interactable {
             batch.draw(texture, rectangle.x, rectangle.y);
         }
     }
+    public void unlock(){this.isLocked = false;}
 }
