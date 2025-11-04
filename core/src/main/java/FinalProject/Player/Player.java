@@ -23,7 +23,6 @@ public class Player {
     private final Inventory inventory;
     private final PlayerStats stats;
     private LockPickInteraction currentLockpick;
-    private ShapeRenderer shapeRenderer = new ShapeRenderer();
 
     private Animation<TextureRegion> animation;
     private final Animation<TextureRegion> idleAnimationUp;
@@ -135,17 +134,7 @@ public class Player {
 
     public void drawLockpickProgress(float progressPercent) {
         // Start drawing shapes
-        shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
 
-        // Background (gray bar)
-        shapeRenderer.setColor(Color.DARK_GRAY);
-        shapeRenderer.rect(100, 100, 200, 20);
-
-        // Foreground (progress)
-        shapeRenderer.setColor(Color.GREEN);
-        shapeRenderer.rect(100, 100, 200 * progressPercent, 20);
-
-        shapeRenderer.end();
     }
 
     public void normalize(Vector2 vector2){
