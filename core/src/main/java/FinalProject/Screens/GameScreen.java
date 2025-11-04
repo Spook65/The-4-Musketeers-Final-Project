@@ -10,6 +10,7 @@ import com.badlogic.gdx.Gdx;
 import FinalProject.Player.UserInputs;
 import FinalProject.Player.InventoryUI;
 import com.badlogic.gdx.Screen;
+import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -60,6 +61,8 @@ public class GameScreen implements Screen{
 
 	@Override
 	public void show() {
+        SoundManager.loop("adventure_soundtrack");
+
 	    System.out.println("GameScreen shown");
 	}
 

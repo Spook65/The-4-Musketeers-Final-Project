@@ -2,8 +2,10 @@ package FinalProject.Screens;
 
 import FinalProject.Main;
 import FinalProject.Managers.LootTableManager;
+import FinalProject.Managers.SoundManager;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
+import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
@@ -25,6 +27,9 @@ public class LoadingScreen implements Screen{
 
     public LoadingScreen(Main game){
         this.game=game;
+        loadAssets();
+
+        SoundManager.play("damn_son");
     }
 
     @Override
@@ -68,7 +73,7 @@ public class LoadingScreen implements Screen{
     }
 
     private float progress = 0f;
-    private float simulatedSpeed = 0.6f;
+    private float simulatedSpeed = 0.5f;
 
     private boolean assetsLoaded = false;
     private boolean switching = false;
@@ -78,7 +83,6 @@ public class LoadingScreen implements Screen{
             progress += simulatedSpeed * delta;
             if (progress >= 1f) {
                 progress = 1f;
-                loadAssets();
                 assetsLoaded = true;
             }
         } else if (!switching) {
@@ -94,6 +98,7 @@ public class LoadingScreen implements Screen{
         TextureManager.init();
         AnimationManager.init();
         LootTableManager.init();
+        SoundManager.init();
         System.out.println("Assets successfully loaded in LoadingScreen.");
     }
 
