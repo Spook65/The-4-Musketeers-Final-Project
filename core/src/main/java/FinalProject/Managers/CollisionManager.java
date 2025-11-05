@@ -14,12 +14,16 @@ public class CollisionManager {
 
     public CollisionManager(TiledMap tiledMap){
         MapLayer layer = tiledMap.getLayers().get("Collisions");
+        if (layer == null) return;
+
         for (MapObject object : layer.getObjects()){
             collisionRectangles.add(((RectangleMapObject) object).getRectangle());
         }
 
         // Add interactables bounds here
         MapLayer interactableLayer = tiledMap.getLayers().get("Lootables");
+        if (interactableLayer == null) return;
+
         for (MapObject object : interactableLayer.getObjects()){
             if ("loot_node".equals(object.getProperties().get("type", String.class))){
                 // Ignore all loot_spawn interactable objects. No collision, just interactable.

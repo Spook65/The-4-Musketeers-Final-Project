@@ -4,6 +4,7 @@ import FinalProject.Screens.GameScreen;
 import FinalProject.Screens.LoadingScreen;
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Screen;
+import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 
 import java.util.Stack;
 
@@ -33,7 +34,7 @@ public class Main extends Game {
 
     public void showGameScreen(){
         if (gameScreen == null){
-            gameScreen = new GameScreen(this);
+            gameScreen = new GameScreen(this, new TmxMapLoader().load("TiledMaps/rural.tmx"));
         }
         setScreen(gameScreen);
     }

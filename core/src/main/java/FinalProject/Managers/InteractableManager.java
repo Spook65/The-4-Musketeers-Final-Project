@@ -17,6 +17,8 @@ public class InteractableManager {
 
     public InteractableManager(TiledMap tiledMap){
         MapLayer layer = tiledMap.getLayers().get("Lootables");
+        if (layer == null) return;
+
         for (MapObject object : layer.getObjects()){
             // Filter out the interactable objects in the map by their class name in Tiles.
             if ("common".equals(object.getProperties().get("type",String.class))) {
@@ -37,6 +39,8 @@ public class InteractableManager {
         }
 
         layer = tiledMap.getLayers().get("Doors");
+        if (layer == null) return;
+
         for (MapObject object : layer.getObjects()) {
             // Get the object class (Tiled "Class" field)
             String objClass = object.getProperties().get("type", String.class);

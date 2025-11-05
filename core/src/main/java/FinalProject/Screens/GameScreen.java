@@ -37,25 +37,25 @@ public class GameScreen implements Screen{
     private final InventoryUI inventoryUI;
     private float stateTime = 0f;
 
-    public GameScreen(Game game) {
+    public GameScreen(Game game, TiledMap tiledMap) {
         this.game = game;
 
-        spriteBatch = new SpriteBatch();
-        tiledMap = new TmxMapLoader().load("TiledMaps/rural.tmx");
-        renderer = new OrthogonalTiledMapRenderer(tiledMap);
-        interactableManager = new InteractableManager(tiledMap);
-        npcManager = new NpcManager(tiledMap);
-        collisionManager = new CollisionManager(tiledMap);
-        playerInteract = new PlayerInteract(interactableManager.getInteractables());
+        this.tiledMap = tiledMap;
+        this.spriteBatch = new SpriteBatch();
+        this.renderer = new OrthogonalTiledMapRenderer(tiledMap);
+        this.interactableManager = new InteractableManager(tiledMap);
+        this.npcManager = new NpcManager(tiledMap);
+        this.collisionManager = new CollisionManager(tiledMap);
+        this.playerInteract = new PlayerInteract(interactableManager.getInteractables());
         // Set Camera up for 2d tile map.
-        camera = new OrthographicCamera();
-        viewport = new FitViewport(1280, 960, camera);
-        camera.position.set(viewport.getWorldWidth() / 2f, viewport.getWorldHeight() / 2f, 0);
-        camera.position.set(0,0,0);
-        camera.zoom = 1f;
+        this.camera = new OrthographicCamera();
+        this.viewport = new FitViewport(1280, 960, camera);
+        this.camera.position.set(viewport.getWorldWidth() / 2f, viewport.getWorldHeight() / 2f, 0);
+        this.camera.position.set(0,0,0);
+        this.camera.zoom = 1f;
         camera.update();
 
-        player = new Player(50, 50, collisionManager);
+        this.player = new Player(50, 50, collisionManager);
         collisionManager.addDynamicCollidable(player);
 
         for (Npc npc : npcManager.getNpcs().values()){
@@ -146,4 +146,9 @@ public class GameScreen implements Screen{
         inventoryUI.dispose();
         PlayerStatsIO.save(this.player.getStats());
 	}
+
+    public void changeMap(TiledMap tiledMap){
+        GameScreen gameScreen = new GameScreen(this.game, tiledMap);
+        game.setScreen(gameScreen);
+    }
 }

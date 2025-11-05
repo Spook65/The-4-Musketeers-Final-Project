@@ -16,6 +16,8 @@ public final class NpcManager {
 
     public NpcManager(TiledMap tiledMap){
         MapLayer mapLayer = tiledMap.getLayers().get("Npcs");
+        if (mapLayer == null) return;
+
         for (MapObject object : mapLayer.getObjects()) {
             if (object instanceof RectangleMapObject){
                 RectangleMapObject rectangleMapObject = (RectangleMapObject) object;
