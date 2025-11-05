@@ -1,6 +1,6 @@
 package FinalProject.Managers;
 
-import FinalProject.CharacterId;
+import FinalProject.Enums.CharacterId;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;

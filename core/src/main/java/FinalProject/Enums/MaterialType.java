@@ -1,4 +1,4 @@
-package FinalProject;
+package FinalProject.Enums;
 
 public enum MaterialType {
     SILVER(1.48f),

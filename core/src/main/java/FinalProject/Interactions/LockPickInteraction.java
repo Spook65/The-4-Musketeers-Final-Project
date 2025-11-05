@@ -1,6 +1,6 @@
 package FinalProject.Interactions;
 
-import FinalProject.Interactables.Pickable;
+import FinalProject.Interactables.Pickable.Pickable;
 import FinalProject.Managers.SoundManager;
 import FinalProject.Managers.TextureManager;
 import FinalProject.Player.Player;

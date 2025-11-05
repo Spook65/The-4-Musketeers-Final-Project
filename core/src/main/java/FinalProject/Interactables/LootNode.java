@@ -1,26 +1,27 @@
 package FinalProject.Interactables;
 
+import FinalProject.Enums.ContainerType;
 import FinalProject.Loot.Item;
 import FinalProject.Loot.LootTable;
 import FinalProject.Managers.LootTableManager;
-import FinalProject.Managers.SoundManager;
+import FinalProject.Managers.TextureManager;
 import FinalProject.Player.Player;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Rectangle;
 
-public class LootContainer implements Interactable, Pickable {
-    private Rectangle rectangle;
-    private LootTable lootTable;
-    private ContainerType containerType;
-    private float lockLevel;
-    private boolean isLocked;
-    private boolean opened;
+public class LootNode implements Interactable {
+    Rectangle rectangle;
+    LootTable lootTable;
+    ContainerType containerType;
+    Texture texture;
+    boolean taken;
 
-    public LootContainer(Rectangle bounds, String containerType){
+    public LootNode(Rectangle bounds, String containerType){
         this.rectangle = bounds;
-        this.isLocked = false;
-        this.opened = false;
+        this.taken = false;
+
+        this.texture = TextureManager.get("pizza");
 
         switch (containerType){
             case "common":
@@ -48,44 +49,31 @@ public class LootContainer implements Interactable, Pickable {
         int expandAmount = 15;
         expanded.setSize(expanded.width + expandAmount, expanded.height + expandAmount); // Grow by 15 px each way
         expanded.setCenter(player.getBounds().x + player.getBounds().width / 2,
-            player.getBounds().y + player.getBounds().height / 2);  // Account for rectangle growing not from the center.
+                            player.getBounds().y + player.getBounds().height / 2);  // Account for rectangle growing not from the center.
 
-        return expanded.overlaps(this.rectangle) && !opened;
+        return expanded.overlaps(this.rectangle) && !taken;
     }
 
     @Override
     public void interact(Player player){
-        if (!opened){
-            this.opened = true;
+        if (!taken){
+            this.taken = true;
             Item item = lootTable.rollItem();
+
             System.out.println("Chest opened! Dropping loot from: " + item.getName());
         }
     }
 
     @Override
-    public void draw(SpriteBatch batch) {
-        if (!opened){
-
+    public void draw(SpriteBatch spritebatch){
+        if (!this.taken){
+            // Spawned Loot has not been taken.
+            spritebatch.draw(this.texture, this.rectangle.x, this.rectangle.y);
         }
-    }
-
-    @Override
-    public float getLockLevel(){
-        return lockLevel;
     }
 
     @Override
     public Rectangle getRectangle() {
         return rectangle;
-    }
-
-    public void draw(SpriteBatch batch, Texture texture) {
-        if (!opened) {
-            batch.draw(texture, rectangle.x, rectangle.y);
-        }
-    }
-    public void unlock(){
-        this.isLocked = false;
-        SoundManager.play("lock_picked");
     }
 }

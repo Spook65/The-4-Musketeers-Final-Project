@@ -1,6 +1,6 @@
 package FinalProject.Managers;
 
-import FinalProject.Interactables.Collidable;
+import FinalProject.Interactables.Collidables.Collidable;
 import com.badlogic.gdx.maps.MapLayer;
 import com.badlogic.gdx.maps.MapObject;
 import com.badlogic.gdx.maps.objects.RectangleMapObject;

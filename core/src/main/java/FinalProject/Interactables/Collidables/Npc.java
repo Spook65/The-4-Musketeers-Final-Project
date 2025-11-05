@@ -1,10 +1,9 @@
-package FinalProject.Interactables;
+package FinalProject.Interactables.Collidables;
 
+import FinalProject.Interactables.Interactable;
 import FinalProject.Interactions.DialogueInteraction;
 import FinalProject.Managers.AnimationManager;
-import FinalProject.Managers.SoundManager;
 import FinalProject.Player.Player;
-import FinalProject.UIUtilities;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;

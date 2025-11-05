@@ -1,17 +1,16 @@
 package FinalProject.Managers;
 
-import FinalProject.Interactables.Door;
+import FinalProject.Interactables.Pickable.Door;
 import com.badlogic.gdx.maps.MapLayer;
 import com.badlogic.gdx.maps.MapObject;
 import com.badlogic.gdx.maps.objects.RectangleMapObject;
 import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.math.MathUtils;
-import com.badlogic.gdx.math.Polygon;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.utils.Array;
 import FinalProject.Interactables.Interactable;
-import FinalProject.Interactables.LootContainer;
-import FinalProject.Interactables.SpawnedLootContainer;
+import FinalProject.Interactables.Pickable.LootContainer;
+import FinalProject.Interactables.LootNode;
 
 public class InteractableManager {
     private final Array<Interactable> interactables = new Array<Interactable>();
@@ -31,7 +30,7 @@ public class InteractableManager {
                 float chanceToSpawn = 0.3f;
                 if (MathUtils.random(0f, 1f) < chanceToSpawn){
                     Rectangle rectangle = ((RectangleMapObject) object).getRectangle();
-                    interactables.add(new SpawnedLootContainer(rectangle, "common"));
+                    interactables.add(new LootNode(rectangle, "common"));
                     System.out.println("Spawning loot_node");
                 }
             }

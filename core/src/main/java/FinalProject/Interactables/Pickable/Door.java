@@ -1,5 +1,6 @@
-package FinalProject.Interactables;
+package FinalProject.Interactables.Pickable;
 
+import FinalProject.Interactables.Interactable;
 import FinalProject.Interactions.LockPickInteraction;
 import FinalProject.Managers.SoundManager;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;

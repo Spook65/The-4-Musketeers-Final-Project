@@ -1,4 +1,4 @@
-package FinalProject.Interactables;
+package FinalProject.Interactables.Pickable;
 
 public interface Pickable {
     void unlock();

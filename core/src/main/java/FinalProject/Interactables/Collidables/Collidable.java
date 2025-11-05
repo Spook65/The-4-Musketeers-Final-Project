@@ -1,4 +1,4 @@
-package FinalProject.Interactables;
+package FinalProject.Interactables.Collidables;
 
 import com.badlogic.gdx.math.Rectangle;
 

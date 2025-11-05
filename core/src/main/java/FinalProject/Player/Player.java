@@ -1,8 +1,8 @@
 package FinalProject.Player;
 
-import FinalProject.CharacterState;
+import FinalProject.Enums.CharacterState;
 import FinalProject.FootstepSFX;
-import FinalProject.Interactables.Collidable;
+import FinalProject.Interactables.Collidables.Collidable;
 import FinalProject.Managers.AnimationManager;
 import FinalProject.Managers.CollisionManager;
 import com.badlogic.gdx.graphics.g2d.Animation;

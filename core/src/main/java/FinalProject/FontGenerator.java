@@ -9,6 +9,7 @@ import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator.FreeTypeFont
 public class FontGenerator {
     private static BitmapFont font;
 
+    // I took this off
     public static BitmapFont getFont() {
         if (font == null) {
             // Load your TTF or OTF font
@@ -17,7 +18,7 @@ public class FontGenerator {
 
             // Set generation parameters
             FreeTypeFontParameter parameter = new FreeTypeFontParameter();
-            parameter.size = 30;                  // Font size in pixels
+            parameter.size = 38;                  // Font size in pixels
 
             // Generate the BitmapFont from the TTF
             font = generator.generateFont(parameter);

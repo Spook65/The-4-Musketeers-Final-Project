@@ -45,7 +45,7 @@ public final class UIUtilities {
         spriteBatch.draw(dialogueBox, dialoguePositionX, dialoguePositionY, boxWidth, boxHeight);
 
         float textPadding = 90f;
-        float dialogueTextureBorder = 10;
+        float dialogueTextureBorder = 6;
         float textX = dialoguePositionX + textPadding + dialogueTextureBorder;
         float textY = dialoguePositionY + boxHeight - textPadding;
 

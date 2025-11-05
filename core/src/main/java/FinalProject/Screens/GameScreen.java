@@ -1,6 +1,6 @@
 package FinalProject.Screens;
 
-import FinalProject.Interactables.Npc;
+import FinalProject.Interactables.Collidables.Npc;
 import FinalProject.Interactions.DialogueInteraction;
 import FinalProject.Interactions.LockPickInteraction;
 import FinalProject.Managers.*;

@@ -1,4 +1,4 @@
-package FinalProject.Interactables;
+package FinalProject.Enums;
 
 public enum ContainerType {
     COMMON,

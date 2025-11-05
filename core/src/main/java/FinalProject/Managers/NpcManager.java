@@ -1,6 +1,6 @@
 package FinalProject.Managers;
 
-import FinalProject.Interactables.Npc;
+import FinalProject.Interactables.Collidables.Npc;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.maps.MapLayer;
 import com.badlogic.gdx.maps.MapObject;
