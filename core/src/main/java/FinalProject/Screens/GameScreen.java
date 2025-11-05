@@ -22,6 +22,11 @@ import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import FinalProject.Interactables.Interactable;
 
+import javax.swing.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+
 public class GameScreen implements Screen{
     private final Game game;
 	private final Viewport viewport;
@@ -55,7 +60,7 @@ public class GameScreen implements Screen{
         this.camera.zoom = 1f;
         camera.update();
 
-        this.player = new Player(50, 50, collisionManager);
+        this.player = new Player(npcManager.getPlayerSpawnPosition(), this, collisionManager);
         collisionManager.addDynamicCollidable(player);
 
         for (Npc npc : npcManager.getNpcs().values()){

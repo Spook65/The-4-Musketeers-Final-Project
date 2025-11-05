@@ -4,10 +4,14 @@ import FinalProject.Interactables.Interactable;
 import FinalProject.Interactions.LockPickInteraction;
 import FinalProject.Managers.SoundManager;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.math.Rectangle;
 import FinalProject.Player.Player;
 
-public class Door implements Interactable, Pickable {
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+public class Door implements Interactable, Pickable, ActionListener {
     private Rectangle rectangle;
     private boolean isLocked;
     private float lockLevel;
@@ -21,6 +25,12 @@ public class Door implements Interactable, Pickable {
         } else {
             this.isLocked = true;
         }
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        // This method is called when the button is clicked
+
     }
 
     @Override
@@ -40,6 +50,7 @@ public class Door implements Interactable, Pickable {
             LockPickInteraction.start(player, this);
         } else {
             SoundManager.play("unlocked_door");
+            player.getGameScreen().changeMap(new TmxMapLoader().load("TiledMaps/common_room_1.tmx"));
         }
     }
     @Override

@@ -5,6 +5,7 @@ import FinalProject.FootstepSFX;
 import FinalProject.Interactables.Collidables.Collidable;
 import FinalProject.Managers.AnimationManager;
 import FinalProject.Managers.CollisionManager;
+import FinalProject.Screens.GameScreen;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
@@ -15,6 +16,7 @@ import static java.lang.Math.max;
 import static java.lang.Math.min;
 
 public class Player implements Collidable {
+    private final GameScreen gameScreen;
     private final CollisionManager collisionManager;
     private final Rectangle collisionRectangle;
     private final Inventory inventory;
@@ -39,9 +41,10 @@ public class Player implements Collidable {
     private float speed;
     private float stateTime = 0;
 
-    public Player(float x, float y, CollisionManager collisionManager) {
+    public Player(Vector2 vector2, GameScreen gameScreen, CollisionManager collisionManager) {
+        this.gameScreen = gameScreen;
         this.collisionManager = collisionManager;
-        this.collisionRectangle = new Rectangle(x+2, y, 44, 42); // Soz for the magic numbers.
+        this.collisionRectangle = new Rectangle(vector2.x+2, vector2.y, 44, 42); // Soz for the magic numbers.
 
         this.speed = 115f;
 
@@ -62,7 +65,7 @@ public class Player implements Collidable {
 
         this.animation = idleAnimationDown;
 
-        this.position = new Vector2(x, y);
+        this.position = vector2;
         this.velocity = new Vector2(0f, 0f);
         this.lastDirection = new Vector2(0f,0f);
     }
@@ -225,6 +228,8 @@ public class Player implements Collidable {
     public Rectangle getBounds() {
         return collisionRectangle;
     }
+
+    public GameScreen getGameScreen() { return this.gameScreen; }
 
     public Inventory getInventory() {
         return inventory;

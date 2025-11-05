@@ -10,12 +10,14 @@ import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 
 import java.util.HashMap;
+import java.util.Objects;
 
 public final class NpcManager {
     private final HashMap<String, Npc> npcs = new HashMap<String, Npc>();
+    private Vector2 playerSpawnPosition;
 
     public NpcManager(TiledMap tiledMap){
-        MapLayer mapLayer = tiledMap.getLayers().get("Npcs");
+        MapLayer mapLayer = tiledMap.getLayers().get("Characters");
         if (mapLayer == null) return;
 
         for (MapObject object : mapLayer.getObjects()) {
@@ -23,12 +25,19 @@ public final class NpcManager {
                 RectangleMapObject rectangleMapObject = (RectangleMapObject) object;
                 Rectangle rectangle = rectangleMapObject.getRectangle();
 
+                if (Objects.equals(object.getName(), "Player")){
+                    this.playerSpawnPosition = rectangle.getCenter(new Vector2());
+                    return;
+                }
+
                 Npc npc = new Npc(object.getName());
                 npc.setPosition(rectangle.getCenter(new Vector2()));
 
                 npcs.put(npc.getName(), npc);
             }
         }
+
+        System.out.println("Successfully loaded Npc Manager");
     }
 
     public void draw(SpriteBatch spriteBatch){
@@ -54,4 +63,6 @@ public final class NpcManager {
     public HashMap<String, Npc> getNpcs(){
         return this.npcs;
     }
+
+    public Vector2 getPlayerSpawnPosition() { return this.playerSpawnPosition; }
 }

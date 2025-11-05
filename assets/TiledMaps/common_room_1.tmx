@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="27" height="20" tilewidth="48" tileheight="48" infinite="0" nextlayerid="11" nextobjectid="1">
+<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="27" height="20" tilewidth="48" tileheight="48" infinite="0" nextlayerid="12" nextobjectid="2">
  <tileset firstgid="1" name="Generic_Home_1_preview_48x48" tilewidth="48" tileheight="48" tilecount="182" columns="14">
   <image source="Generic_Home_1_preview_48x48.png" trans="ff00ff" width="672" height="642"/>
  </tileset>
@@ -54,6 +54,9 @@
 3711,3711,3711,3711,3711,3711,3711,3711,3711,3711,3711,3711,3711,3711,3711,3711,2069,2069,2069,2069,2069,2069,2069,2069,3711,3711,3711
 </data>
  </layer>
+ <objectgroup id="11" name="Characters">
+  <object id="1" name="Player" type="Player" x="908.128" y="932.345" width="52.4696" height="20.1806"/>
+ </objectgroup>
  <layer id="7" name="Big Borders" width="27" height="20">
   <data encoding="csv">
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,

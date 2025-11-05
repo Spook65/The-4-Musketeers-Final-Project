@@ -39,7 +39,7 @@ public final class FootstepSFX {
         stepTimer = 0;
 
         String soundName;
-        float volume = MathUtils.random(0.45f, 0.65f); // random volume
+        float volume = MathUtils.random(0.75f, 0.95f); // random volume
         float pitch  = MathUtils.random(0.93f, 1.07f); // random pitch
         float pan    = MathUtils.random(-0.15f, 0.15f); // slight stereo shift
 
