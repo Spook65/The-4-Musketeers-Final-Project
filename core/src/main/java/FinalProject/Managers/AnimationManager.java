@@ -14,7 +14,7 @@ public class AnimationManager {
     public static void init(){
         TextureRegion[] animationFrames;
         String name;
-        float animationFrameDuration = 0.14f;
+        float animationFrameDuration = 0.22f;
         // Parse our sprite sheet in a 48 x 96 section starting at row 2, there are 6 animation frames in that row.
         animationFrames = parseRegion(TextureManager.get("character3"), 48, 96, 2, 0 , 6);
         animations.put("player.walking.right", new Animation<>(animationFrameDuration, animationFrames));

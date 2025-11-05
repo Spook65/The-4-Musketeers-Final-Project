@@ -99,8 +99,8 @@ public class GameScreen implements Screen{
         viewport.update(width, height, true);
 	}
 	public void pause() {
-
-	}
+        System.out.println("Game disposed");
+    }
 	public void resume() {
 
 	}

@@ -36,13 +36,18 @@ public class Player implements Collidable {
 
     private CharacterState currentState;
     private boolean isMoving;
-    private float speed = 150f;
+    private float speed;
     private float stateTime = 0;
 
     public Player(float x, float y, CollisionManager collisionManager) {
         this.collisionManager = collisionManager;
         this.collisionRectangle = new Rectangle(x+2, y, 44, 42); // Soz for the magic numbers.
+
+        this.speed = 100f;
+
         this.stats = PlayerStatsIO.load();
+        updateStats(); // Update player's connected stat to the player class.
+
         this.inventory = new Inventory(20);
 
         String characterModel = "Amanda";   // Easy way to change characterModel.
@@ -68,7 +73,7 @@ public class Player implements Collidable {
     }
 
     public void draw(SpriteBatch spriteBatch){
-        TextureRegion frame = animation.getKeyFrame(stateTime, true);
+        TextureRegion frame = animation.getKeyFrame(stateTime * (stats.getDexterity() / 10f + 1), true);
         spriteBatch.draw(frame, this.position.x, this.position.y);
     }
 
@@ -231,5 +236,9 @@ public class Player implements Collidable {
 
     public PlayerStats getStats() {
         return stats;
+    }
+
+    public void updateStats(){
+        this.speed = this.speed * (stats.getDexterity() / 10f + 1);
     }
 }

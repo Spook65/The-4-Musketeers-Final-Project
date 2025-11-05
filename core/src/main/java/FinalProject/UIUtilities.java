@@ -13,7 +13,7 @@ import com.badlogic.gdx.utils.Align;
 public final class UIUtilities {
     private static final float WINDOW_WIDTH = 1296;
     private static final float WINDOW_HEIGHT = 980;
-    private static BitmapFont font = FontGenerator.getFont(); // or load a custom one
+    private static final BitmapFont font = FontGenerator.getFont(); // or load a custom one
     private UIUtilities(){}
 
     public static void drawPlayerProgressBar(SpriteBatch spriteBatch, Texture emptyBar, Texture fillBar, Vector2 position, float progress) {
@@ -45,7 +45,7 @@ public final class UIUtilities {
         spriteBatch.draw(dialogueBox, dialoguePositionX, dialoguePositionY, boxWidth, boxHeight);
 
         float textPadding = 90f;
-        float dialogueTextureBorder = 6;
+        float dialogueTextureBorder = 4;
         float textX = dialoguePositionX + textPadding + dialogueTextureBorder;
         float textY = dialoguePositionY + boxHeight - textPadding;
 
