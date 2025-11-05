@@ -1,10 +1,19 @@
 package FinalProject;
 
+import FinalProject.Managers.TextureManager;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.utils.Align;
+
 
 public final class UIUtilities {
+    private static final float WINDOW_WIDTH = 1296;
+    private static final float WINDOW_HEIGHT = 980;
+    private static BitmapFont font = FontGenerator.getFont(); // or load a custom one
     private UIUtilities(){}
 
     public static void drawPlayerProgressBar(SpriteBatch spriteBatch, Texture emptyBar, Texture fillBar, Vector2 position, float progress) {
@@ -24,5 +33,28 @@ public final class UIUtilities {
             0, 0,
             (int)(fillBarWidth * progress),
             (int)fillBarHeight);
+    }
+
+    public static void drawDialogueBox(SpriteBatch spriteBatch, String dialogue){
+        Texture dialogueBox = TextureManager.get("UI-526");
+        float dialoguePositionX = WINDOW_WIDTH / 9;
+        float dialoguePositionY = -5;
+        float boxWidth = dialogueBox.getWidth() * 15;
+        float boxHeight = dialogueBox.getHeight() * 6;
+
+        spriteBatch.draw(dialogueBox, dialoguePositionX, dialoguePositionY, boxWidth, boxHeight);
+
+        float textPadding = 90f;
+        float dialogueTextureBorder = 10;
+        float textX = dialoguePositionX + textPadding + dialogueTextureBorder;
+        float textY = dialoguePositionY + boxHeight - textPadding;
+
+        float textAreaWidth = boxWidth - (textPadding * 2f);
+        float textAreaHeight = boxHeight - (textPadding * 2f);
+
+        GlyphLayout layout = new GlyphLayout();
+        layout.setText(font, dialogue, Color.BLACK, textAreaWidth, Align.left, true);
+
+        font.draw(spriteBatch, layout, textX, textY);
     }
 }

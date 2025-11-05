@@ -1,10 +1,10 @@
-package FinalProject;
+package FinalProject.Interactions;
 
-import FinalProject.Interactables.Door;
 import FinalProject.Interactables.Pickable;
 import FinalProject.Managers.SoundManager;
 import FinalProject.Managers.TextureManager;
 import FinalProject.Player.Player;
+import FinalProject.UIUtilities;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.MathUtils;
 

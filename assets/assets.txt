@@ -1633,6 +1633,7 @@ Character_Generator/Spritesheet_animations_GUIDE.png
 Characters/Amanda.png
 Characters/Mr.Moncler.png
 Characters/Premade_Character_48x48_03.png
+Fonts/boldpixels.ttf
 Fonts/rainyhearts.ttf
 Sounds/Footsteps/Dirt/Steps_dirt-001.ogg
 Sounds/Footsteps/Dirt/Steps_dirt-002.ogg

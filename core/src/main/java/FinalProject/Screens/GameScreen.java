@@ -1,8 +1,8 @@
 package FinalProject.Screens;
 
-import FinalProject.CharacterId;
 import FinalProject.Interactables.Npc;
-import FinalProject.LockPickInteraction;
+import FinalProject.Interactions.DialogueInteraction;
+import FinalProject.Interactions.LockPickInteraction;
 import FinalProject.Managers.*;
 import FinalProject.Player.Player;
 import FinalProject.Player.PlayerInteract;
@@ -17,7 +17,6 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
-import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
@@ -114,6 +113,11 @@ public class GameScreen implements Screen{
         stateTime += delta;
         player.update(delta);
         npcManager.update(delta);
+        DialogueInteraction.update(delta);
+
+        if (player.isMoving()){
+            DialogueInteraction.close();
+        }
 
         if (UserInputs.isInteractPressed()){
             playerInteract.update(player);
@@ -134,7 +138,8 @@ public class GameScreen implements Screen{
         npcManager.draw(spriteBatch);
         player.draw(spriteBatch);
         LockPickInteraction.draw(spriteBatch);
-	}
+        DialogueInteraction.draw(spriteBatch);
+    }
 	@Override
 	public void dispose() {
 	    spriteBatch.dispose();
