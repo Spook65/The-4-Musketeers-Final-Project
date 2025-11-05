@@ -17,7 +17,7 @@ public class FontGenerator {
 
             // Set generation parameters
             FreeTypeFontParameter parameter = new FreeTypeFontParameter();
-            parameter.size = 28;                  // Font size in pixels
+            parameter.size = 30;                  // Font size in pixels
 
             // Generate the BitmapFont from the TTF
             font = generator.generateFont(parameter);

@@ -9,72 +9,71 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.MathUtils;
 
 public final class LockPickInteraction {
-    private static Player player;
-    private static Pickable pickable;
-    private static float progress;
-    private static float progressMultiplier;
-    private static float timer;
-    private static boolean isActive;
+    private Player player;
+    private Pickable pickable;
+    private float lockDifficulty;
+    private float progress;
+    private final float progressMultiplier;
+    private float progressPercentage;
+    private float timer;
 
-    private static LockPickInteraction lockPickInteraction;
-
-    public void reset() {
-        progress = 0f;
-        timer = 0f;
-        isActive = false;
-    }
+    private static LockPickInteraction active;
 
     public static void start(Player player, Pickable pickable) {
-        LockPickInteraction.player = player;
-        LockPickInteraction.pickable = pickable;
-        timer = 0f;
-        progress = 0f;
-        isActive = true;
-        progressMultiplier =  player.getStats().getDexterity() / 10 + 1;
+        if (active != null) { return; }
+        active = new LockPickInteraction(player, pickable);
 
         SoundManager.play("lock_picking");
     }
 
+    public static void close(){
+        SoundManager.stop("lock_picking");
+        active = null;
+    }
+
     public static void draw(SpriteBatch spriteBatch) {
-        if (!isActive){
-            return;
-        }
-        float currentProgress = MathUtils.clamp(progress / pickable.getLockLevel(), 0f, 1f);
-        UIUtilities.drawPlayerProgressBar(spriteBatch, TextureManager.get("UI-561"), TextureManager.get("UI-575"), player.getPosition(), currentProgress);
+        if (active == null) return;
+
+        UIUtilities.drawPlayerProgressBar(spriteBatch, TextureManager.get("UI-561"), TextureManager.get("UI-575"), active.player.getPosition(), active.progressPercentage);
     }
 
     public static void update(float delta) {
-        if (!isActive) return;
-        if (player.isMoving()){
-            LockPickInteraction.stop();
-            return;
-        }
+        if (active == null) return;
 
-        timer += delta;
+        active.timer += delta;
 
         // Example: every 1 second, increase progress a bit
-        if (timer >= 1f) {
-            progress += MathUtils.random(0.2f, 0.5f) * progressMultiplier;
-            timer = 0f;
+        if (active.timer >= 1f) {
+            // Reset the timer
+            active.timer = 0f;
+
+            active.progress += MathUtils.random(0.2f, 0.5f) * active.progressMultiplier;
+            active.progressPercentage = MathUtils.clamp(active.progress / active.lockDifficulty, 0f, 1f);
         }
 
-        if (progress >= pickable.getLockLevel()) {
+        if (active.progress >= active.lockDifficulty) {
             finish();
         }
     }
 
     private static void finish() {
-        isActive = false;
         SoundManager.stop("lock_picking");
-        pickable.unlock();
+        active.pickable.unlock();
         System.out.println("Lock picked!");
+
+        active = null;
     }
 
-    public static boolean isActive() { return isActive; }
+    public static boolean isActive() { return active != null; }
 
-    public static void stop(){
-        isActive = false;
-        SoundManager.stop("lock_picking");
+    private LockPickInteraction(Player player, Pickable pickable) {
+        this.player = player;
+        this.pickable = pickable;
+        this.lockDifficulty = pickable.getLockLevel();
+
+        timer = 0f;
+        progress = 0f;
+        progressMultiplier =  player.getStats().getDexterity() / 10 + 1;
     }
 }
 

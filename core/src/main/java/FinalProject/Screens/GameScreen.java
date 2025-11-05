@@ -114,9 +114,11 @@ public class GameScreen implements Screen{
         player.update(delta);
         npcManager.update(delta);
         DialogueInteraction.update(delta);
+        LockPickInteraction.update(delta);
 
         if (player.isMoving()){
             DialogueInteraction.close();
+            LockPickInteraction.close();
         }
 
         if (UserInputs.isInteractPressed()){
@@ -128,8 +130,6 @@ public class GameScreen implements Screen{
             inventoryUI.toggle();
             System.out.println("Inventory visible: " + inventoryUI.isVisible());
         }
-
-        if (LockPickInteraction.isActive()) {LockPickInteraction.update(delta);};
     }
 	public void draw() {
         for (Interactable interactable : interactableManager.getInteractables()) {
