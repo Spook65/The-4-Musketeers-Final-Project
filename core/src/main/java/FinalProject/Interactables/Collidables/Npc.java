@@ -41,7 +41,7 @@ public class Npc implements Interactable, Collidable {
     @Override
     public boolean canInteract(Player player) {
         // Grow player's collision rectangle.
-        float offset = 10;
+        float offset = 18;
         Rectangle expandedRectangle = new Rectangle(player.getPosition().x + offset, player.getPosition().y + offset, 47, 84);
         expandedRectangle.setCenter(player.getBounds().x + player.getBounds().width / 2,
             player.getBounds().y + player.getBounds().height / 2);  // Account for rectangle growing not from the center.

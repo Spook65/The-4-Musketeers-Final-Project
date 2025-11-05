@@ -49,7 +49,7 @@ public class GameScreen implements Screen{
         playerInteract = new PlayerInteract(interactableManager.getInteractables());
         // Set Camera up for 2d tile map.
         camera = new OrthographicCamera();
-        viewport = new FitViewport(1296, 980, camera);
+        viewport = new FitViewport(1280, 960, camera);
         camera.position.set(viewport.getWorldWidth() / 2f, viewport.getWorldHeight() / 2f, 0);
         camera.position.set(0,0,0);
         camera.zoom = 1f;

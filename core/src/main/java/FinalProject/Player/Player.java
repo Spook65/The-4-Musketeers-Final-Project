@@ -43,10 +43,10 @@ public class Player implements Collidable {
         this.collisionManager = collisionManager;
         this.collisionRectangle = new Rectangle(x+2, y, 44, 42); // Soz for the magic numbers.
 
-        this.speed = 100f;
+        this.speed = 115f;
 
         this.stats = PlayerStatsIO.load();
-        updateStats(); // Update player's connected stat to the player class.
+        updateStats(); // Update player's stats to the player class.
 
         this.inventory = new Inventory(20);
 
