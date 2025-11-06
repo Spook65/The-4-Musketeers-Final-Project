@@ -3,7 +3,7 @@ package FinalProject.Interactions;
 import FinalProject.UIUtilities;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
-public final class DialogueInteraction {
+public class DialogueInteraction {
     private final String text;
     private String visibleText = "";
     private float timer = 0f;

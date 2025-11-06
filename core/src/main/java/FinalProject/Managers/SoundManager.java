@@ -6,7 +6,7 @@ import com.badlogic.gdx.audio.Sound;
 import java.io.Serializable;
 import java.util.HashMap;
 
-public final class SoundManager {
+public class SoundManager {
     private static HashMap<String, Sound> sounds;
 
     public static void init(){
@@ -46,6 +46,14 @@ public final class SoundManager {
             sound.play();
         } else{
             System.out.println("Sound " + soundName + "could not be found!");
+        }
+    }
+
+    public static void stop(){
+        for (Sound sound : sounds.values()){
+            if (!sound.equals(sounds.get("damn_son"))){
+                sound.stop();
+            }
         }
     }
 

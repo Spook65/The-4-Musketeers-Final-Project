@@ -73,6 +73,7 @@ public class GameScreen implements Screen{
 
 	@Override
 	public void show() {
+        SoundManager.stop();
         SoundManager.loop("adventure_soundtrack");
 
 	    System.out.println("GameScreen shown");
