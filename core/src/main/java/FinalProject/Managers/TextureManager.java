@@ -1,7 +1,6 @@
 package FinalProject.Managers;
 
 import java.util.HashMap;
-import java.util.logging.FileHandler;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
@@ -53,11 +52,6 @@ public class TextureManager {
                 load(key, path);
             }
         }
-    }
-
-    private static boolean isImageFile(FileHandle file) {
-        String ext = file.extension().toLowerCase();
-        return ext.equals("png") || ext.equals("jpg") || ext.equals("jpeg");
     }
 
 	public static void load(String key, String texturePath) {
