@@ -113,7 +113,7 @@
   <object id="57" name="loot_node" type="loot_node" x="577" y="529" width="46" height="45"/>
   <object id="60" name="loot_node" type="loot_node" x="673" y="530.5" width="46" height="45"/>
  </objectgroup>
- <objectgroup id="10" name="Npcs">
+ <objectgroup id="10" name="Characters">
   <object id="76" name="Mr.Moncler" x="576" y="193.333" width="48" height="45.3333"/>
  </objectgroup>
  <objectgroup id="13" name="Player">
