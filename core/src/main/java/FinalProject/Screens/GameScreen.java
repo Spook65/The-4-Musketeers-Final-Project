@@ -1,5 +1,6 @@
 package FinalProject.Screens;
 
+import FinalProject.Bullet;
 import FinalProject.Interactables.Characters.Npc;
 import FinalProject.Systems.DialogueSystem;
 import FinalProject.Systems.LockPickSystem;
@@ -17,6 +18,8 @@ import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
+import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
@@ -39,6 +42,8 @@ public class GameScreen implements Screen{
     private final InventoryUI inventoryUI;
     private float stateTime = 0f;
 
+    private Array<Bullet> bullets;
+
     public GameScreen(Game game, TiledMap tiledMap) {
         this.game = game;
         this.tiledMap = tiledMap;
@@ -48,6 +53,8 @@ public class GameScreen implements Screen{
         this.npcManager = new NpcManager(tiledMap);
         this.collisionManager = new CollisionManager(tiledMap);
         this.playerInteract = new PlayerInteract(interactableManager.getInteractables());
+        this.bullets = new Array<>();
+
         // Set Camera up for 2d tile map.
         this.camera = new OrthographicCamera();
         this.viewport = new FitViewport(1280, 960, camera);
@@ -119,6 +126,10 @@ public class GameScreen implements Screen{
         DialogueSystem.update(delta);
         LockPickSystem.update(delta);
 
+        for (Bullet bullet : bullets){
+            bullet.update(delta);
+        }
+
         if (player.isMoving()){
             DialogueSystem.close();
             LockPickSystem.close();
@@ -126,6 +137,10 @@ public class GameScreen implements Screen{
 
         if (UserInputs.isInteractPressed()){
             playerInteract.update(player);
+        }
+
+        if (UserInputs.isLeftMouseButtonPressed()){
+            bullets.add(new Bullet(TextureManager.get("pizza"), player.getPosition(), player.getLastDirection(), 1.2f));
         }
 
         if (UserInputs.isInventoryTogglePressed()) {
@@ -142,6 +157,10 @@ public class GameScreen implements Screen{
         player.draw(spriteBatch);
         LockPickSystem.draw(spriteBatch);
         DialogueSystem.draw(spriteBatch);
+
+        for (Bullet bullet : bullets){
+            bullet.draw(spriteBatch);
+        }
     }
 	@Override
 	public void dispose() {

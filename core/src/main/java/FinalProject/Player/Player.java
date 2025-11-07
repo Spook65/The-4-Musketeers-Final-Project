@@ -221,6 +221,10 @@ public class Player implements Character {
         }
     }
 
+    public Vector2 getLastDirection(){
+        return this.lastDirection;
+    }
+
     public Vector2 getPosition(){
         return this.position;
     }

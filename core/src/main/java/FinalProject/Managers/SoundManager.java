@@ -60,6 +60,7 @@ public class SoundManager {
             if (Objects.equals(name, soundName)){
                 Music music = musics.get(name);
                 if (music != null){
+                    music.setLooping(true);
                     music.play();
                 } else {
                     System.out.println("Music " + name + "could not be found!");

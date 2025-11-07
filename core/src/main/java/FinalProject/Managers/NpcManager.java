@@ -17,7 +17,8 @@ public final class NpcManager {
     private final HashMap<String, Npc> npcs = new HashMap<String, Npc>();
     private Vector2 playerSpawnPosition;
 
-    private final String dialogue = "How may I help you on this very fine day sir! " +
+    private final String dialogue = "Hello, my name is Mr.Moncler. " +
+        "How may I help you on this very fine day sir! " +
         "Can't you see there are houses to rob! " +
         "Go make me money! ";
 
