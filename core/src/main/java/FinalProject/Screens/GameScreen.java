@@ -25,6 +25,7 @@ import FinalProject.Interactables.Interactable;
 
 public class GameScreen implements Screen{
     private final Game game;
+    private GameScreen previousGameScreen;
 	private final Viewport viewport;
 	private final SpriteBatch spriteBatch;
     private final TiledMap tiledMap;
@@ -40,7 +41,6 @@ public class GameScreen implements Screen{
 
     public GameScreen(Game game, TiledMap tiledMap) {
         this.game = game;
-
         this.tiledMap = tiledMap;
         this.spriteBatch = new SpriteBatch();
         this.renderer = new OrthogonalTiledMapRenderer(tiledMap);
@@ -69,8 +69,7 @@ public class GameScreen implements Screen{
 
 	@Override
 	public void show() {
-        SoundManager.stop();
-        SoundManager.loop("adventure_soundtrack");
+        SoundManager.play("adventure_soundtrack");
 
         UIUtilities.init(spriteBatch);
 
@@ -151,8 +150,17 @@ public class GameScreen implements Screen{
         PlayerStatsIO.save(this.player.getStats());
 	}
 
-    public void changeMap(TiledMap tiledMap){
+    public void addPreviousMap(GameScreen gameScreen) {
+        this.previousGameScreen = gameScreen;
+    }
+
+    public void changeMap(TiledMap tiledMap, GameScreen prevGameScreen) {
         GameScreen gameScreen = new GameScreen(this.game, tiledMap);
+        gameScreen.addPreviousMap(prevGameScreen);
         game.setScreen(gameScreen);
+    }
+
+    public void backToWorld() {
+        game.setScreen(previousGameScreen);
     }
 }

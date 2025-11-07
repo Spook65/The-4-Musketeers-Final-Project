@@ -43,7 +43,7 @@ public class TextureManager {
 
         if (root.has("buttons")) {
             JsonValue btn = root.get("buttons");
-            String pattern = btn.getString("pattern");  // e.g. "Textures/User_Interface/Buttons/UI-%d.png"
+            String pattern = btn.getString("pattern");  // path looks like "Textures/User_Interface/Buttons/UI-%d.png"
             int from = btn.getInt("from");
             int to = btn.getInt("to");
             for (int i = from; i <= to; i++) {
