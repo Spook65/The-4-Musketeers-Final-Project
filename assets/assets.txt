@@ -2460,5 +2460,6 @@ TiledMaps/Tileset_15_MV.png
 TiledMaps/Tileset_18_MV.png
 TiledMaps/Tileset_4_MV.png
 TiledMaps/common_room_1.tmx
+TiledMaps/common_room_2.tmx
 TiledMaps/rural.tmx
 particle_effects.png

@@ -38,6 +38,7 @@ public class GameScreen implements Screen{
     private final OrthographicCamera camera;
     private final CollisionManager collisionManager;
     private final NpcManager npcManager;
+    private final PlayerSpawnManager playerSpawnManager;
     private final InteractableManager interactableManager;
     private final InventoryUI inventoryUI;
     private float stateTime = 0f;
@@ -51,6 +52,7 @@ public class GameScreen implements Screen{
         this.renderer = new OrthogonalTiledMapRenderer(tiledMap);
         this.interactableManager = new InteractableManager(tiledMap);
         this.npcManager = new NpcManager(tiledMap);
+        this.playerSpawnManager = new PlayerSpawnManager(tiledMap);
         this.collisionManager = new CollisionManager(tiledMap);
         this.playerInteract = new PlayerInteract(interactableManager.getInteractables());
         this.bullets = new Array<>();
@@ -63,7 +65,7 @@ public class GameScreen implements Screen{
         this.camera.zoom = 1f;
         camera.update();
 
-        this.player = new Player(npcManager.getPlayerSpawnPosition(), this, collisionManager);
+        this.player = new Player(playerSpawnManager.getPlayerSpawnPosition(), this, collisionManager);
         collisionManager.addDynamicCollidable(player);
 
         for (Npc npc : npcManager.getNpcs().values()){

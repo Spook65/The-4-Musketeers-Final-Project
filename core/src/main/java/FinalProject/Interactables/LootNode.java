@@ -19,6 +19,8 @@ public class LootNode implements Interactable {
 
     public LootNode(Rectangle bounds, String containerType){
         this.rectangle = bounds;
+        this.rectangle.x = rectangle.x - 8;
+        this.rectangle.y = rectangle.y - 8;
         this.taken = false;
 
         this.texture = TextureManager.get("pizza");

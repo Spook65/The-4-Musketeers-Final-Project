@@ -15,7 +15,6 @@ import java.util.Objects;
 
 public final class NpcManager {
     private final HashMap<String, Npc> npcs = new HashMap<String, Npc>();
-    private Vector2 playerSpawnPosition;
 
     private final String dialogue = "Hello, my name is Mr.Moncler. " +
         "How may I help you on this very fine day sir! " +
@@ -30,11 +29,6 @@ public final class NpcManager {
             if (object instanceof RectangleMapObject){
                 RectangleMapObject rectangleMapObject = (RectangleMapObject) object;
                 Rectangle rectangle = rectangleMapObject.getRectangle();
-
-                if (Objects.equals(object.getName(), "Player")){
-                    this.playerSpawnPosition = rectangle.getCenter(new Vector2());
-                    return;
-                }
 
                 Npc npc = new Npc(object.getName(), new DialogueBehavior(this.dialogue));
                 npc.setPosition(rectangle.getCenter(new Vector2()));
@@ -69,6 +63,4 @@ public final class NpcManager {
     public HashMap<String, Npc> getNpcs(){
         return this.npcs;
     }
-
-    public Vector2 getPlayerSpawnPosition() { return this.playerSpawnPosition; }
 }
