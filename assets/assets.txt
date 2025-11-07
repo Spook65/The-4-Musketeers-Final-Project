@@ -2446,6 +2446,7 @@ Textures/User_Interface/Buttons/UI-99.png
 Textures/User_Interface/Buttons/_Template.png
 TiledMaps/11_Camping_48x48.png
 TiledMaps/12_Kitchen_48x48.png
+TiledMaps/1_Generic_48x48.png
 TiledMaps/1_Terrains_and_Fences_48x48.png
 TiledMaps/2_LivingRoom_48x48.png
 TiledMaps/4_Bedroom_48x48.png
