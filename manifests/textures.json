@@ -1,0 +1,28 @@
+{
+  "textures": {
+    "character3": "Characters/character3.png",
+    "Amanda": "Characters/Amanda.png",
+    "B Han": "Characters/B Han.png",
+    "Bill Kirkland": "Characters/Bill Kirkland.png",
+    "Budah B Withu": "Characters/Budah B Withu.png",
+    "Colonel Chicken": "Characters/Colonel Chicken.png",
+    "Cop": "Characters/Cop.png",
+    "Damian Wayne": "Characters/Damian Wayne.png",
+    "Fardeen Yager": "Characters/Fardeen Yager.png",
+    "Heisenberg": "Characters/Heisenberg.png",
+    "Majin Who": "Characters/Majin Who.png",
+    "Phun Winning": "Characters/Phun Winning.png",
+    "Sprinkly": "Characters/Sprinkly.png",
+    "Sum Ting Wong": "Characters/Sum Ting Wong.png",
+    "YN": "Characters/YN.png",
+    "Mr.Moncler": "Characters/Mr.Moncler.png",
+
+    "pizza": "Textures/Pizza.png",
+    "ui": "Textures/Inventory.png"
+  },
+  "buttons": {
+    "pattern": "Textures/User_Interface/Buttons/UI-%d.png",
+    "from": 1,
+    "to": 763
+  }
+}

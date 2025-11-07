@@ -1631,8 +1631,21 @@ Character_Generator/Smartphones/48x48/Smartphone_48x48_5.png
 Character_Generator/Smartphones/Smartphones_ase/Smartphones.aseprite
 Character_Generator/Spritesheet_animations_GUIDE.png
 Characters/Amanda.png
+Characters/B Han.png
+Characters/Bill Kirkland.png
+Characters/Budah B Withu.png
+Characters/Colonel Chicken.png
+Characters/Cop.png
+Characters/Damian Wayne.png
+Characters/Fardeen Yager.png
+Characters/Heisenberg.png
+Characters/Majin Who.png
 Characters/Mr.Moncler.png
-Characters/Premade_Character_48x48_03.png
+Characters/Phun Winning.png
+Characters/Sprinkly.png
+Characters/Sum Ting Wong.png
+Characters/YN.png
+Characters/character3.png
 Fonts/boldpixels.ttf
 Fonts/rainyhearts.ttf
 Sounds/Footsteps/Dirt/Steps_dirt-001.ogg
