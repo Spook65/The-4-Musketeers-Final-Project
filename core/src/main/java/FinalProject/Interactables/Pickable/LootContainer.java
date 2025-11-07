@@ -10,11 +10,14 @@ import FinalProject.Player.Player;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.utils.Array;
 
 public class LootContainer implements Interactable, Pickable {
     private Rectangle rectangle;
     private LootTable lootTable;
     private ContainerType containerType;
+    private Array<Item> items;
+    private int searchableSpace;
     private float lockLevel;
     private boolean isLocked;
     private boolean opened;
@@ -28,6 +31,7 @@ public class LootContainer implements Interactable, Pickable {
             case "common":
                 this.containerType = ContainerType.COMMON;
                 this.lootTable = LootTableManager.get("commonLootTable");
+                this.searchableSpace = 3;
                 break;
 
             case "rare":
@@ -40,6 +44,10 @@ public class LootContainer implements Interactable, Pickable {
 
             default:
                 break;
+        }
+
+        for (int i = 0; i < searchableSpace; i++){
+            items.add(lootTable.rollItem());
         }
     }
 

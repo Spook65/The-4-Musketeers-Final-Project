@@ -66,4 +66,7 @@ public final class UIUtilities {
 
         font.draw(spriteBatch, layout, textX, textY);
     }
+    public static void drawLootSearchBox(Texture emptyBox, Vector2 boxPosition){
+
+    }
 }

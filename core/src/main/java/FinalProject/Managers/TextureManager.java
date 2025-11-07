@@ -26,10 +26,6 @@ public class TextureManager {
 
     private static void loadFromJson(String manifestPath) {
         FileHandle fh = Gdx.files.internal(manifestPath);
-        FileHandle assetsRoot = Gdx.files.internal(".");
-        for (FileHandle file : assetsRoot.list()) {
-            System.out.println(file.path());
-        }
 
         if (!fh.exists()) {
             throw new IllegalStateException("Manifest not found: " + manifestPath);
