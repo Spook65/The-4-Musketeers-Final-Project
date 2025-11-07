@@ -1,7 +1,7 @@
 package FinalProject.Managers;
 
-import FinalProject.Interactables.Collidables.InteractionBehavior.DialogueBehavior;
-import FinalProject.Interactables.Collidables.Npc;
+import FinalProject.Interactables.Characters.InteractionBehavior.DialogueBehavior;
+import FinalProject.Interactables.Characters.Npc;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.maps.MapLayer;
 import com.badlogic.gdx.maps.MapObject;

@@ -1,6 +1,6 @@
-package FinalProject.Interactables.Collidables.InteractionBehavior;
+package FinalProject.Interactables.Characters.InteractionBehavior;
 
-import FinalProject.Interactables.Collidables.Npc;
+import FinalProject.Interactables.Characters.Npc;
 import FinalProject.Player.Player;
 
 public interface InteractionBehavior {

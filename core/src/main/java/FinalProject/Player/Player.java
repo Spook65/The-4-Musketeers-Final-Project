@@ -2,7 +2,7 @@ package FinalProject.Player;
 
 import FinalProject.Enums.CharacterState;
 import FinalProject.FootstepSFX;
-import FinalProject.Interactables.Collidables.Collidable;
+import FinalProject.Interactables.Characters.Character;
 import FinalProject.Managers.AnimationManager;
 import FinalProject.Managers.CollisionManager;
 import FinalProject.Screens.GameScreen;
@@ -15,7 +15,7 @@ import com.badlogic.gdx.math.Vector2;
 import static java.lang.Math.max;
 import static java.lang.Math.min;
 
-public class Player implements Collidable {
+public class Player implements Character {
     private final GameScreen gameScreen;
     private final CollisionManager collisionManager;
     private final Rectangle collisionRectangle;

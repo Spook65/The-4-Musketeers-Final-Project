@@ -1,7 +1,7 @@
-package FinalProject.Interactables.Collidables;
+package FinalProject.Interactables.Characters;
 
 import FinalProject.Interactables.Interactable;
-import FinalProject.Interactables.Collidables.InteractionBehavior.InteractionBehavior;
+import FinalProject.Interactables.Characters.InteractionBehavior.InteractionBehavior;
 import FinalProject.Managers.AnimationManager;
 import FinalProject.Player.Player;
 import com.badlogic.gdx.graphics.g2d.Animation;
@@ -10,7 +10,7 @@ import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 
-public class Npc implements Interactable, Collidable {
+public class Npc implements Interactable, Character {
     private String name;
     private String dialogue;
     private final Rectangle collisionRectangle;
