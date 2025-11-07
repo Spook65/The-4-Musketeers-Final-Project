@@ -27,7 +27,7 @@ public final class LockPickSystem {
     }
 
     public static void close(){
-        SoundManager.stop("lock_picking");
+        SoundManager.stopAll("lock_picking");
         active = null;
     }
 
@@ -57,7 +57,7 @@ public final class LockPickSystem {
     }
 
     private static void finish() {
-        SoundManager.stop("lock_picking");
+        SoundManager.stopAll("lock_picking");
         active.pickable.unlock();
         System.out.println("Lock picked!");
 
