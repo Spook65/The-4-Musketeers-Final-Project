@@ -13,16 +13,17 @@ import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.utils.Array;
 
 public class LootContainer implements Interactable, Pickable {
-    private Rectangle rectangle;
+    private final Rectangle rectangle;
+    private Array<Item> items;
     private LootTable lootTable;
     private ContainerType containerType;
-    private Array<Item> items;
     private int searchableSpace;
     private float lockLevel;
     private boolean isLocked;
     private boolean opened;
 
     public LootContainer(Rectangle bounds, String containerType){
+        this.items = new Array<>();
         this.rectangle = bounds;
         this.isLocked = false;
         this.opened = false;
@@ -60,15 +61,14 @@ public class LootContainer implements Interactable, Pickable {
         expanded.setCenter(player.getBounds().x + player.getBounds().width / 2,
             player.getBounds().y + player.getBounds().height / 2);  // Account for rectangle growing not from the center.
 
-        return expanded.overlaps(this.rectangle) && !opened;
+        return expanded.overlaps(this.rectangle);
     }
 
     @Override
     public void interact(Player player){
-        if (!opened){
-            this.opened = true;
-            Item item = lootTable.rollItem();
-            System.out.println("Chest opened! Dropping loot from: " + item.getName());
+        this.opened = true;
+        if (items.notEmpty()) {
+            System.out.println("Chest opened! Dropping loot from: " + items.pop().getName());
         }
     }
 
