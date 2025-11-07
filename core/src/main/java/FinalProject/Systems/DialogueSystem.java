@@ -1,0 +1,43 @@
+package FinalProject.Systems;
+
+import FinalProject.UIUtilities;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+
+public final class DialogueSystem {
+    private static boolean open = false;
+    private static String fullText = "";
+    private static String visibleText = "";
+    private static float timer = 0f;
+    private static float charsPerSecond = 40f;
+
+    private DialogueSystem() {}
+
+    public static void start(String text) {
+        fullText = (text != null) ? text : "";
+        visibleText = "";
+        timer = 0f;
+        open = true;
+    }
+
+    public static void close() {
+        open = false;
+    }
+
+    public static boolean isOpen() {
+        return open;
+    }
+
+    public static void update(float delta) {
+        if (!open) return;
+
+        timer += delta;
+        int chars = Math.min(fullText.length(), (int)(timer * charsPerSecond));
+        visibleText = fullText.substring(0, chars);
+    }
+
+    public static void draw(SpriteBatch sb) {
+        if (!open) return;
+        // Assumes your UIUtilities draws the box and text with the *already begun* batch.
+        UIUtilities.drawDialogueBox(visibleText);
+    }
+}

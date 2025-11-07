@@ -4,6 +4,7 @@ import FinalProject.FootstepSFX;
 import FinalProject.Main;
 import FinalProject.Managers.LootTableManager;
 import FinalProject.Managers.SoundManager;
+import FinalProject.UIUtilities;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.audio.Sound;

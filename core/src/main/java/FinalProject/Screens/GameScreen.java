@@ -1,12 +1,13 @@
 package FinalProject.Screens;
 
 import FinalProject.Interactables.Collidables.Npc;
-import FinalProject.Interactions.DialogueInteraction;
-import FinalProject.Interactions.LockPickInteraction;
+import FinalProject.Systems.DialogueSystem;
+import FinalProject.Systems.LockPickSystem;
 import FinalProject.Managers.*;
 import FinalProject.Player.Player;
 import FinalProject.Player.PlayerInteract;
 import FinalProject.Player.PlayerStatsIO;
+import FinalProject.UIUtilities;
 import com.badlogic.gdx.Game;
 import FinalProject.Player.UserInputs;
 import FinalProject.Player.InventoryUI;
@@ -15,16 +16,11 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.maps.tiled.TiledMap;
-import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import FinalProject.Interactables.Interactable;
-
-import javax.swing.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 
 
 public class GameScreen implements Screen{
@@ -76,7 +72,9 @@ public class GameScreen implements Screen{
         SoundManager.stop();
         SoundManager.loop("adventure_soundtrack");
 
-	    System.out.println("GameScreen shown");
+        UIUtilities.init(spriteBatch);
+
+        System.out.println("GameScreen shown");
 	}
 
 	// The render function is basically your while loop.
@@ -119,12 +117,12 @@ public class GameScreen implements Screen{
         stateTime += delta;
         player.update(delta);
         npcManager.update(delta);
-        DialogueInteraction.update(delta);
-        LockPickInteraction.update(delta);
+        DialogueSystem.update(delta);
+        LockPickSystem.update(delta);
 
         if (player.isMoving()){
-            DialogueInteraction.close();
-            LockPickInteraction.close();
+            DialogueSystem.close();
+            LockPickSystem.close();
         }
 
         if (UserInputs.isInteractPressed()){
@@ -143,8 +141,8 @@ public class GameScreen implements Screen{
         }
         npcManager.draw(spriteBatch);
         player.draw(spriteBatch);
-        LockPickInteraction.draw(spriteBatch);
-        DialogueInteraction.draw(spriteBatch);
+        LockPickSystem.draw(spriteBatch);
+        DialogueSystem.draw(spriteBatch);
     }
 	@Override
 	public void dispose() {

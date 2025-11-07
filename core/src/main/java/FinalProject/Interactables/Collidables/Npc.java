@@ -1,7 +1,7 @@
 package FinalProject.Interactables.Collidables;
 
 import FinalProject.Interactables.Interactable;
-import FinalProject.Interactions.DialogueInteraction;
+import FinalProject.Interactables.Collidables.InteractionBehavior.InteractionBehavior;
 import FinalProject.Managers.AnimationManager;
 import FinalProject.Player.Player;
 import com.badlogic.gdx.graphics.g2d.Animation;
@@ -14,6 +14,7 @@ public class Npc implements Interactable, Collidable {
     private String name;
     private String dialogue;
     private final Rectangle collisionRectangle;
+    private final InteractionBehavior behavior;
 
     private final Animation<TextureRegion> currentAnimation;
     private final Animation<TextureRegion> idleAnimationUp;
@@ -24,10 +25,9 @@ public class Npc implements Interactable, Collidable {
 
     private Vector2 position = new Vector2();
 
-    public Npc(String name) {
+    public Npc(String name, InteractionBehavior behavior) {
         this.name = name;
-        this.dialogue = "Hi, my name is " + name + ". It's very nice to meet you on this very bright sunny day." +
-            " How may I assist you with today. Everything is basically done can't you see.";
+        this.behavior = behavior;
         this.collisionRectangle = new Rectangle(position.x, position.y, 47, 84);
 
         idleAnimationUp =  AnimationManager.get(name + ".standing.up");
@@ -51,8 +51,7 @@ public class Npc implements Interactable, Collidable {
 
     @Override
     public void interact(Player player) {
-        DialogueInteraction.start(dialogue);
-        System.out.println("Interacted");
+        behavior.interact(this, player);
         //SoundManager.play("npc_greet");
     }
 

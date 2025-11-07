@@ -1,4 +1,4 @@
-package FinalProject.Interactions;
+package FinalProject.Systems;
 
 import FinalProject.Interactables.Pickable.Pickable;
 import FinalProject.Managers.SoundManager;
@@ -8,7 +8,7 @@ import FinalProject.UIUtilities;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.MathUtils;
 
-public final class LockPickInteraction {
+public final class LockPickSystem {
     private Player player;
     private Pickable pickable;
     private float lockDifficulty;
@@ -17,11 +17,11 @@ public final class LockPickInteraction {
     private float progressPercentage;
     private float timer;
 
-    private static LockPickInteraction active;
+    private static LockPickSystem active;
 
     public static void start(Player player, Pickable pickable) {
         if (active != null) { return; }
-        active = new LockPickInteraction(player, pickable);
+        active = new LockPickSystem(player, pickable);
 
         SoundManager.play("lock_picking");
     }
@@ -34,7 +34,7 @@ public final class LockPickInteraction {
     public static void draw(SpriteBatch spriteBatch) {
         if (active == null) return;
 
-        UIUtilities.drawPlayerProgressBar(spriteBatch, TextureManager.get("UI-561"), TextureManager.get("UI-575"), active.player.getPosition(), active.progressPercentage);
+        UIUtilities.drawPlayerProgressBar(TextureManager.get("UI-561"), TextureManager.get("UI-575"), active.player.getPosition(), active.progressPercentage);
     }
 
     public static void update(float delta) {
@@ -66,7 +66,7 @@ public final class LockPickInteraction {
 
     public static boolean isActive() { return active != null; }
 
-    private LockPickInteraction(Player player, Pickable pickable) {
+    private LockPickSystem(Player player, Pickable pickable) {
         this.player = player;
         this.pickable = pickable;
         this.lockDifficulty = pickable.getLockLevel();

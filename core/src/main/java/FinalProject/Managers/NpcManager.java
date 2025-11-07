@@ -1,5 +1,6 @@
 package FinalProject.Managers;
 
+import FinalProject.Interactables.Collidables.InteractionBehavior.DialogueBehavior;
 import FinalProject.Interactables.Collidables.Npc;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.maps.MapLayer;
@@ -16,6 +17,10 @@ public final class NpcManager {
     private final HashMap<String, Npc> npcs = new HashMap<String, Npc>();
     private Vector2 playerSpawnPosition;
 
+    private final String dialogue = "How may I help you on this very fine day sir! " +
+        "Can't you see there are houses to rob! " +
+        "Go make me money! ";
+
     public NpcManager(TiledMap tiledMap){
         MapLayer mapLayer = tiledMap.getLayers().get("Characters");
         if (mapLayer == null) return;
@@ -30,7 +35,7 @@ public final class NpcManager {
                     return;
                 }
 
-                Npc npc = new Npc(object.getName());
+                Npc npc = new Npc(object.getName(), new DialogueBehavior(this.dialogue));
                 npc.setPosition(rectangle.getCenter(new Vector2()));
 
                 npcs.put(npc.getName(), npc);

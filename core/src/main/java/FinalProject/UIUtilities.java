@@ -14,9 +14,18 @@ public final class UIUtilities {
     private static final float WINDOW_WIDTH = 1296;
     private static final float WINDOW_HEIGHT = 980;
     private static final BitmapFont font = FontGenerator.getFont(); // or load a custom one
-    private UIUtilities(){}
 
-    public static void drawPlayerProgressBar(SpriteBatch spriteBatch, Texture emptyBar, Texture fillBar, Vector2 position, float progress) {
+    private static SpriteBatch spriteBatch;
+
+    private UIUtilities(){} // Prevents instantiation.
+
+    public static void init(SpriteBatch spriteBatch){
+        if (UIUtilities.spriteBatch == null){
+            UIUtilities.spriteBatch = spriteBatch;
+        }
+    }
+
+    public static void drawPlayerProgressBar(Texture emptyBar, Texture fillBar, Vector2 position, float progress) {
         float emptyOffsetX = -12;
         float emptyOffsetY = 65;
         float fillOffsetX = emptyOffsetX + 9.75f;
@@ -35,7 +44,7 @@ public final class UIUtilities {
             (int)fillBarHeight);
     }
 
-    public static void drawDialogueBox(SpriteBatch spriteBatch, String dialogue){
+    public static void drawDialogueBox(String dialogue){
         Texture dialogueBox = TextureManager.get("UI-526");
         float dialoguePositionX = WINDOW_WIDTH / 9;
         float dialoguePositionY = -5;

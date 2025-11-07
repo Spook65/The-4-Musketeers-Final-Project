@@ -1,7 +1,7 @@
 package FinalProject.Interactables.Pickable;
 
 import FinalProject.Interactables.Interactable;
-import FinalProject.Interactions.LockPickInteraction;
+import FinalProject.Systems.LockPickSystem;
 import FinalProject.Managers.SoundManager;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
@@ -47,7 +47,7 @@ public class Door implements Interactable, Pickable, ActionListener {
     public void interact(Player player) {
         if (isLocked) {
             SoundManager.play("locked_door");
-            LockPickInteraction.start(player, this);
+            LockPickSystem.start(player, this);
         } else {
             SoundManager.play("unlocked_door");
             player.getGameScreen().changeMap(new TmxMapLoader().load("TiledMaps/common_room_1.tmx"));
