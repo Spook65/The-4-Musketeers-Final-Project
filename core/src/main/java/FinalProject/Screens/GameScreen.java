@@ -142,7 +142,7 @@ public class GameScreen implements Screen{
         }
 
         if (UserInputs.isLeftMouseButtonPressed()){
-            bullets.add(new Bullet(TextureManager.get("pizza"), player.getPosition(), player.getLastDirection(), 1.2f));
+            bullets.add(new Bullet(TextureManager.get("pizza"), player.getPosition(), player.getLastDirection(), 200f));
         }
 
         if (UserInputs.isInventoryTogglePressed()) {

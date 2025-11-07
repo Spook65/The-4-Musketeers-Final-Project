@@ -2,6 +2,7 @@ package FinalProject;
 
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 
 public class Bullet {
@@ -17,7 +18,7 @@ public class Bullet {
         if (this.direction.isZero()) {
             this.direction = new Vector2(0.5f, 0.5f);
         }
-        this.velocity = velocity;
+        this.velocity = MathUtils.random(velocity * 0.75f, velocity);
     }
 
     public void draw(SpriteBatch spriteBatch){
@@ -25,7 +26,8 @@ public class Bullet {
     }
 
     public void update(float delta){
-        Vector2 moveBullet  = new Vector2(this.direction.x * velocity, this.direction.y * velocity);
+        float velocityNormalized = velocity * delta;
+        Vector2 moveBullet  = new Vector2(this.direction.x * velocityNormalized, this.direction.y * velocityNormalized);
         this.position.add(moveBullet);
     }
 

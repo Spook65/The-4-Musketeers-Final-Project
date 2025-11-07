@@ -9,7 +9,7 @@ public final class FootstepSFX {
     private static Array<Sound> sounds;
     private static int stepIndex;
     private static float stepTimer;
-    private static final float BASE_INTERVAL = 54f;
+    private static final float BASE_INTERVAL = 60f;
 
     public static void init(){
         sounds = new Array<Sound>();

@@ -1,28 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="27" height="20" tilewidth="48" tileheight="48" infinite="0" nextlayerid="8" nextobjectid="1">
  <tileset firstgid="1" name="1_Generic_48x48" tilewidth="48" tileheight="48" tilecount="1248" columns="16">
-  <image source="../../../../Downloads/moderninteriors-win/1_Interiors/48x48/Theme_Sorter_48x48/1_Generic_48x48.png" trans="ff00ff" width="768" height="3744"/>
+  <image source="1_Generic_48x48.png" trans="ff00ff" width="768" height="3744"/>
  </tileset>
  <tileset firstgid="1249" name="2_LivingRoom_48x48" tilewidth="48" tileheight="48" tilecount="720" columns="16">
-  <image source="../../../../Downloads/moderninteriors-win/1_Interiors/48x48/Theme_Sorter_48x48/2_LivingRoom_48x48.png" trans="ff00ff" width="768" height="2160"/>
+  <image source="2_LivingRoom_48x48.png" trans="ff00ff" width="768" height="2160"/>
  </tileset>
  <tileset firstgid="1969" name="4_Bedroom_48x48" tilewidth="48" tileheight="48" tilecount="1712" columns="16">
-  <image source="../../../../Downloads/moderninteriors-win/1_Interiors/48x48/Theme_Sorter_48x48/4_Bedroom_48x48.png" trans="ff00ff" width="768" height="5136"/>
+  <image source="4_Bedroom_48x48.png" trans="ff00ff" width="768" height="5136"/>
  </tileset>
  <tileset firstgid="3681" name="Room_Builder_borders_48x48" tilewidth="48" tileheight="48" tilecount="450" columns="45">
-  <image source="../../../../Downloads/moderninteriors-win/1_Interiors/48x48/Room_Builder_subfiles_48x48/Room_Builder_borders_48x48.png" trans="ff00ff" width="2160" height="480"/>
+  <image source="Room_Builder_borders_48x48.png" trans="ff00ff" width="2160" height="480"/>
  </tileset>
  <tileset firstgid="4131" name="Room_Builder_Floors_48x48" tilewidth="48" tileheight="48" tilecount="600" columns="15">
-  <image source="../../../../Downloads/moderninteriors-win/1_Interiors/48x48/Room_Builder_subfiles_48x48/Room_Builder_Floors_48x48.png" trans="ff00ff" width="720" height="1920"/>
+  <image source="Room_Builder_Floors_48x48.png" trans="ff00ff" width="720" height="1920"/>
  </tileset>
  <tileset firstgid="4731" name="Room_Builder_Floor_Shadows_48x48" tilewidth="48" tileheight="48" tilecount="80" columns="16">
-  <image source="../../../../Downloads/moderninteriors-win/1_Interiors/48x48/Room_Builder_subfiles_48x48/Room_Builder_Floor_Shadows_48x48.png" trans="ff00ff" width="768" height="240"/>
+  <image source="Room_Builder_Floor_Shadows_48x48.png" trans="ff00ff" width="768" height="240"/>
  </tileset>
  <tileset firstgid="4811" name="Room_Builder_Walls_48x48" tilewidth="48" tileheight="48" tilecount="1280" columns="32">
-  <image source="../../../../Downloads/moderninteriors-win/1_Interiors/48x48/Room_Builder_subfiles_48x48/Room_Builder_Walls_48x48.png" trans="ff00ff" width="1536" height="1920"/>
+  <image source="Room_Builder_Walls_48x48.png" trans="ff00ff" width="1536" height="1920"/>
  </tileset>
  <tileset firstgid="6091" name="12_Kitchen_48x48" tilewidth="48" tileheight="48" tilecount="784" columns="16">
-  <image source="../../../../Downloads/moderninteriors-win/1_Interiors/48x48/Theme_Sorter_48x48/12_Kitchen_48x48.png" trans="ff00ff" width="768" height="2352"/>
+  <image source="12_Kitchen_48x48.png" trans="ff00ff" width="768" height="2352"/>
  </tileset>
  <layer id="1" name="Tile Layer 1" width="27" height="20">
   <data encoding="csv">

@@ -76,7 +76,7 @@ public class Player implements Character {
     }
 
     public void draw(SpriteBatch spriteBatch){
-        TextureRegion frame = animation.getKeyFrame(stateTime * (stats.getDexterity() / 10f + 1), true);
+        TextureRegion frame = animation.getKeyFrame(stateTime * (stats.getDexterity() / 5f + 1), true);
         spriteBatch.draw(frame, this.position.x, this.position.y);
     }
 
