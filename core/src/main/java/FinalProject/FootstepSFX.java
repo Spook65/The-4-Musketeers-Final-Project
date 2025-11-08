@@ -11,12 +11,12 @@ public final class FootstepSFX {
     private static float stepTimer;
     private static final float BASE_INTERVAL = 60f;
 
-    public static void init(){
+    public static void init() {
         sounds = new Array<Sound>();
         stepIndex = 0;
         stepTimer = 0;
 
-        // Putting all of our footstep sounds into  sounds.
+        // Putting all of our footstep sounds into sounds.
         for (int i = 1; i <= 21; i++) {
             String soundName;
 
@@ -25,34 +25,42 @@ public final class FootstepSFX {
             } else {
                 soundName = "Steps_dirt-00" + i;
             }
-            sounds.add(SoundManager.get(soundName));
+
+            Sound sound = SoundManager.get(soundName);
+            if (sound != null) {
+                sounds.add(sound);
+            } else {
+                System.out.println("⚠️ Missing footstep sound: " + soundName);
+            }
         }
 
-        System.out.println("Successfully loaded FootstepSFX.");
+        System.out.println("Successfully loaded FootstepSFX (" + sounds.size + " sounds).");
     }
 
-    public static void playWalk(float speed, float delta){
-        if (stepTimer < BASE_INTERVAL / speed){
+    public static void playWalk(float speed, float delta) {
+        if (sounds == null || sounds.isEmpty()) {
+            System.out.println("⚠️ FootstepSFX.playWalk() called before initialization.");
+            return;
+        }
+
+        if (stepTimer < BASE_INTERVAL / speed) {
             stepTimer += delta;
             return;
         }
         stepTimer = 0;
 
-        String soundName;
         float volume = MathUtils.random(0.75f, 0.95f); // random volume
-        float pitch  = MathUtils.random(0.93f, 1.07f); // random pitch
-        float pan    = MathUtils.random(-0.15f, 0.15f); // slight stereo shift
+        float pitch = MathUtils.random(0.93f, 1.07f);  // random pitch
+        float pan = MathUtils.random(-0.15f, 0.15f);   // slight stereo shift
 
-        if (stepIndex >= 10) {
-            soundName = "Steps_dirt-0" + stepIndex;
-        } else {
-            soundName = "Steps_dirt-00" + stepIndex;
+        if (stepIndex < 0 || stepIndex >= sounds.size) {
+            stepIndex = 0;
         }
 
         sounds.get(stepIndex).play(volume, pitch, pan);
 
-        if (stepIndex >= 20){
-            stepIndex = 1;
+        if (stepIndex >= sounds.size - 1) {
+            stepIndex = 0;
         } else {
             stepIndex++;
         }
