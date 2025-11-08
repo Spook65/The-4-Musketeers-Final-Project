@@ -25,12 +25,11 @@ import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import FinalProject.Interactables.Interactable;
 
-
 public class GameScreen implements Screen{
     private final Game game;
     private GameScreen previousGameScreen;
-	private final Viewport viewport;
-	private final SpriteBatch spriteBatch;
+    private final Viewport viewport;
+    private final SpriteBatch spriteBatch;
     private final TiledMap tiledMap;
     private final OrthogonalTiledMapRenderer renderer;
     private final Player player;
@@ -76,16 +75,16 @@ public class GameScreen implements Screen{
         inventoryUI = new InventoryUI(player.getInventory(), TextureManager.get("ui"));
     }
 
-	@Override
-	public void show() {
+    @Override
+    public void show() {
         SoundManager.play("adventure_soundtrack");
 
         UIUtilities.init(spriteBatch);
 
         System.out.println("GameScreen shown");
-	}
+    }
 
-	// The render function is basically your while loop.
+    // The render function is basically your while loop.
     @Override
     public void render(float delta) {
         update(delta);
@@ -107,18 +106,18 @@ public class GameScreen implements Screen{
         spriteBatch.end();
     }
 
-	public void resize(int width, int height) {
+    public void resize(int width, int height) {
         viewport.update(width, height, true);
-	}
-	public void pause() {
+    }
+    public void pause() {
         System.out.println("Game disposed");
     }
-	public void resume() {
+    public void resume() {
 
-	}
-	public void hide() {
+    }
+    public void hide() {
 
-	}
+    }
     public void update(float delta){
         // delta is a built-in function in libgdx which grabs the time in between each execution.
         // Required to make animations in sync between different computer systems due to hardware speed inconsistency.
@@ -151,7 +150,7 @@ public class GameScreen implements Screen{
             System.out.println("Inventory visible: " + inventoryUI.isVisible());
         }
     }
-	public void draw() {
+    public void draw() {
         for (Interactable interactable : interactableManager.getInteractables()) {
             interactable.draw(spriteBatch);
         }
@@ -164,12 +163,12 @@ public class GameScreen implements Screen{
             bullet.draw(spriteBatch);
         }
     }
-	@Override
-	public void dispose() {
-	    spriteBatch.dispose();
+    @Override
+    public void dispose() {
+        spriteBatch.dispose();
         inventoryUI.dispose();
         PlayerStatsIO.save(this.player.getStats());
-	}
+    }
 
     public void addPreviousMap(GameScreen gameScreen) {
         this.previousGameScreen = gameScreen;
