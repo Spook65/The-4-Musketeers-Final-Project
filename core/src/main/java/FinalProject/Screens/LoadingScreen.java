@@ -10,6 +10,8 @@ import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.g2d.GlyphLayout;
+
 
 
 public class LoadingScreen implements Screen {
@@ -37,7 +39,7 @@ public class LoadingScreen implements Screen {
         batch = new SpriteBatch();
 
         font = new BitmapFont();
-        font.getData().setScale(1.4f);
+        font.getData().setScale(2.2f);
 
         bgTexture = new Texture("Loading Screen BG.png");
         barFrameTexture = new Texture("Loading Bar.png");
@@ -62,16 +64,20 @@ public class LoadingScreen implements Screen {
         batch.begin();
         batch.draw(bgTexture, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
 
-        float barWidth = barFrameTexture.getWidth();
-        float barHeight = barFrameTexture.getHeight();
-        float x = (Gdx.graphics.getWidth() - barWidth) / 2f;
-        float y = Gdx.graphics.getHeight() * 0.15f;
+        float barWidth = (float)Gdx.graphics.getWidth() * 0.5f;
+        float barHeight = 80.0f;
+        float x = ((float)Gdx.graphics.getWidth() - barWidth) / 2.0f;
+        float y = ((float)Gdx.graphics.getHeight() - barHeight) / 2.0f;
+
 
         batch.draw(barFrameTexture, x, y);
         batch.draw(barFillTexture, x, y, barWidth * progress, barHeight);
 
         String text = "Loading... " + (int) (progress * 100) + "%";
-        font.draw(batch, text, x + barWidth / 2f - 60, y + barHeight + 40);
+        GlyphLayout layout = new GlyphLayout(font, text);
+        float textWidth = layout.width;
+        font.draw(batch, text, x + barWidth / 2f - (textWidth / 2f), y + barHeight + 100f);
+
         batch.end();
 
         if (finishedLoading && !initializedAssets) {
