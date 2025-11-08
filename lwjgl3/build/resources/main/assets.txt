@@ -1648,6 +1648,9 @@ Characters/YN.png
 Characters/character3.png
 Fonts/boldpixels.ttf
 Fonts/rainyhearts.ttf
+Loading Bar.png
+Loading Fill.png
+Loading Screen BG.png
 Sounds/Footsteps/Dirt/Steps_dirt-001.ogg
 Sounds/Footsteps/Dirt/Steps_dirt-002.ogg
 Sounds/Footsteps/Dirt/Steps_dirt-003.ogg
@@ -2463,4 +2466,5 @@ TiledMaps/Tileset_4_MV.png
 TiledMaps/common_room_1.tmx
 TiledMaps/common_room_2.tmx
 TiledMaps/rural.tmx
+manifests/textures.json
 particle_effects.png

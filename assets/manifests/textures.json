@@ -1,0 +1,14 @@
+{
+  "textures": {
+    "character3": "Character_Generator/0_Premade_Characters/48x48/Premade_Character_48x48_03.png",
+    "Amanda": "Characters/Amanda.png",
+    "Mr.Moncler": "Characters/Mr.Moncler.png",
+    "pizza": "Textures/Pizza.png",
+    "ui": "Textures/Inventory.png"
+  },
+  "buttons": {
+    "pattern": "Textures/User_Interface/Buttons/UI-%d.png",
+    "from": 1,
+    "to": 763
+  }
+}
