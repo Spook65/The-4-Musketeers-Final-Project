@@ -105,7 +105,7 @@ public final class UIUtilities {
         int rows = 1 + items.size / 3;
         for (int r = 0; r < rows; r++) {
             for (int c = 0; c < cols; c++) {
-                if (count >= 0){
+                if (count > 0){
                     count--;
                     float slotX = startX + c * (emptySlotWidth + 10);
                     float slotY = startY - r * (emptySlotHeight + 10);
@@ -119,10 +119,10 @@ public final class UIUtilities {
         int col = revealed % 3;
         int row = revealed / 3;
 
-        if (revealed <= items.size){
+        if (revealed < items.size){
             for (int r = 0; r <= row; r++) {
                 for (int c = 0; c <= col; c++) {
-                    if (count >= 0){
+                    if (count > 0){
                         count--;
                         int slotX = startX + col * (emptySlotWidth + 10);
                         int slotY = startY - row * (emptySlotHeight + 10);
@@ -149,7 +149,6 @@ public final class UIUtilities {
                             0, srcY, texW, srcH,             // source rectangle (cropping top part)
                             false, false
                         );
-                        System.out.println(progress);
                     }
                 }
             }

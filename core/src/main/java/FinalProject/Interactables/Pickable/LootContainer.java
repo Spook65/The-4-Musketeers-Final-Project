@@ -24,12 +24,16 @@ public class LootContainer implements Interactable, Pickable {
     private float lockLevel;
     private boolean isLocked;
     private boolean opened;
+    private boolean searched;
+    private int revealedSpace;
 
     public LootContainer(Rectangle bounds, String containerType){
         this.items = new Array<>();
         this.rectangle = bounds;
         this.isLocked = false;
         this.opened = false;
+        this.searched = false;
+        this.revealedSpace = 0;
 
         switch (containerType){
             case "common":
@@ -70,15 +74,16 @@ public class LootContainer implements Interactable, Pickable {
     @Override
     public void interact(Player player){
         this.opened = true;
-        LootSearchSystem.start(player, items);
+        LootSearchSystem.start(player, this);
         if (items.notEmpty()) {
-            System.out.println("Chest opened! Dropping loot from: " + items.pop().getName());
+
         }
     }
 
     @Override
     public void draw(SpriteBatch batch) {
         if (opened){
+            LootSearchSystem.draw(batch);
         }
     }
 
@@ -99,5 +104,17 @@ public class LootContainer implements Interactable, Pickable {
 
     public Array<Item> getItems(){
         return items;
+    }
+
+    public int getRevealedSpace(){
+        return revealedSpace;
+    }
+
+    public void setSearched(boolean searched){
+        this.searched = searched;
+    }
+
+    public void setRevealedSpace(int revealed) {
+        this.revealedSpace = revealed;
     }
 }
