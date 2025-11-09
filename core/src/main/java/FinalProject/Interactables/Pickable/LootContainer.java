@@ -35,7 +35,7 @@ public class LootContainer implements Interactable, Pickable {
             case "common":
                 this.containerType = ContainerType.COMMON;
                 this.lootTable = LootTableManager.get("commonLootTable");
-                this.searchableSpace = 12;
+                this.searchableSpace = 4;
                 break;
 
             case "rare":

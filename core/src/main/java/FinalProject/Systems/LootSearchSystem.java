@@ -37,11 +37,11 @@ public class LootSearchSystem {
     }
 
     public static void update(float delta) {
-        if (instance == null || revealed >= items.size) return;
+        if (instance == null || revealed > items.size) return;
 
         instance.timer += delta;
         // Example: every 1 second, increase progress a bit
-        if (instance.timer >= 0.25f) {
+        if (instance.timer >= 0.2f) {
             // Reset the timer
             instance.timer = 0f;
 
@@ -51,6 +51,7 @@ public class LootSearchSystem {
                 if (instance.progress >= 1f) {
                     revealed++;
                     instance.progress = 0;
+                    instance.progressPercentage = 0;
                 }
         }
     }

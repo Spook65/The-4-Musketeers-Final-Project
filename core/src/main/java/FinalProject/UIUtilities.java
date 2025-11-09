@@ -87,17 +87,17 @@ public final class UIUtilities {
         boxPosition.x = WINDOW_WIDTH - searchBoxWidth - 15;
         boxPosition.y = WINDOW_HEIGHT - searchBoxHeight - 15;
 
-        float emptySlotWidth = 100;
-        float emptySlotHeight = 100;
+        int emptySlotWidth = 100;
+        int emptySlotHeight = 100;
 
         // Draw box background
         spriteBatch.draw(searchBox, boxPosition.x, boxPosition.y, searchBoxWidth, searchBoxHeight);
 
         // Draw empty slots INSIDE the box
-        float paddingX = 65;
-        float paddingY = 187;
-        float startX = boxPosition.x + paddingX;
-        float startY = boxPosition.y + searchBoxHeight - paddingY;
+        int paddingX = 65;
+        int paddingY = 187;
+        int startX = (int) (boxPosition.x + paddingX);
+        int startY = (int) (boxPosition.y + searchBoxHeight - paddingY);
 
         // Draw rows and columns
         int count = items.size;
@@ -115,31 +115,42 @@ public final class UIUtilities {
         }
 
         count = items.size;
-        cols = revealed % 3;
-        rows = 1 + revealed / 3;
 
-        for (int r = 0; r < rows; r++) {
-            for (int c = 0; c < cols; c++) {
-                if (count >= 0){
-                    count--;
-                    float slotX = startX + c * (emptySlotWidth + 10);
-                    float slotY = startY - r * (emptySlotHeight + 10);
-                    spriteBatch.draw(
-                        questionMarkFill,
-                        slotX, slotY,
-                        emptySlotWidth, emptySlotHeight,
-                        0, 0, (int) questionMarkFill.getWidth(), (int) questionMarkFill.getHeight(),
-                        false, false
-                    );
-                    spriteBatch.draw(
-                        questionMarkEmpty,
-                        slotX, slotY,
-                        (int)(emptySlotWidth * progress), emptySlotHeight,
-                        0, 0, (int) (questionMarkEmpty.getWidth() * progress), questionMarkEmpty.getHeight(),
-                        false, false
-                    );
+        int col = revealed % 3;
+        int row = revealed / 3;
 
-                    System.out.println(progress);
+        if (revealed <= items.size){
+            for (int r = 0; r <= row; r++) {
+                for (int c = 0; c <= col; c++) {
+                    if (count >= 0){
+                        count--;
+                        int slotX = startX + col * (emptySlotWidth + 10);
+                        int slotY = startY - row * (emptySlotHeight + 10);
+                        spriteBatch.draw(
+                            questionMarkEmpty,
+                            slotX, slotY,
+                            emptySlotWidth, emptySlotHeight,
+                            0, 0, questionMarkEmpty.getWidth(), questionMarkEmpty.getHeight(),
+                            false, false
+                        );
+
+                        int texW = questionMarkFill.getWidth();
+                        int texH = questionMarkFill.getHeight();
+
+                        int srcH = Math.round(texH * (1 - progress));
+                        int srcY = Math.round(texH * progress); // crop from the top downward
+
+                        int visibleHeight = Math.round(emptySlotHeight * (1 - progress));
+
+                        spriteBatch.draw(
+                            questionMarkFill,
+                            slotX, slotY,
+                            emptySlotWidth, visibleHeight,   // destination size
+                            0, srcY, texW, srcH,             // source rectangle (cropping top part)
+                            false, false
+                        );
+                        System.out.println(progress);
+                    }
                 }
             }
         }
