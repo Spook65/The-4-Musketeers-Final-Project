@@ -1,6 +1,5 @@
 package FinalProject.Managers;
 
-import java.util.Arrays;
 import java.util.HashMap;
 
 import com.badlogic.gdx.Gdx;
@@ -13,14 +12,10 @@ public class TextureManager {
     // This is a unique class. Only one of this class will exist at all times and
     // can be accessed from anywhere in our project by calling TextureManager.
     // You can think of it as a global Class.
-	private static final HashMap<String, Texture> textureMap = new HashMap<>();
+    private static final HashMap<String, Texture> textureMap = new HashMap<>();
 
     public static void init(){
-        // If you need to load a texture, please use the json.
         loadFromJson("manifests/textures.json");
-
-        load("ui", "Textures/Inventory.png");
-
         System.out.println("Successfully loaded textures in TextureManager");
     }
 
@@ -33,44 +28,35 @@ public class TextureManager {
 
         JsonReader reader = new JsonReader();
         JsonValue root = reader.parse(fh);
+        var assetManager = AssetLoader.getManager();
 
         if (root.has("textures")) {
             JsonValue textures = root.get("textures");
             for (JsonValue entry : textures) {
                 String key = entry.name();
                 String path = entry.asString();
-                load(key, path);
+                if (assetManager.isLoaded(path, Texture.class)) {
+                    textureMap.put(key, assetManager.get(path, Texture.class));
+                }
             }
         }
 
         if (root.has("buttons")) {
             JsonValue btn = root.get("buttons");
-            String pattern = btn.getString("pattern");  // path looks like "Textures/User_Interface/Buttons/UI-%d.png"
+            String pattern = btn.getString("pattern");
             int from = btn.getInt("from");
             int to = btn.getInt("to");
             for (int i = from; i <= to; i++) {
                 String key = "UI-" + i;
                 String path = String.format(pattern, i);
-                load(key, path);
+                if (assetManager.isLoaded(path, Texture.class)) {
+                    textureMap.put(key, assetManager.get(path, Texture.class));
+                }
             }
         }
     }
 
-	public static void load(String key, String texturePath) {
-
-        textureMap.put(key, new Texture(texturePath));
-	}
-
-
-//	public void dispose() {
-//		for (Map.Entry<String, Texture> entry : textureMap.entrySet()) {
-//			entry.getValue().dispose();
-//		}
-//		textureMap.clear();
-//	}
-
     public static Texture get(String key) {
-
         return textureMap.get(key);
     }
 }
