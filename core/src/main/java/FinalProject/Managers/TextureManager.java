@@ -1,7 +1,12 @@
 package FinalProject.Managers;
 
 import java.util.HashMap;
+
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.utils.JsonReader;
+import com.badlogic.gdx.utils.JsonValue;
 
 public class TextureManager {
     // This is a unique class. Only one of this class will exist at all times and
@@ -10,15 +15,45 @@ public class TextureManager {
     private static final HashMap<String, Texture> textureMap = new HashMap<>();
 
     public static void init(){
+        loadFromJson("manifests/textures.json");
+        System.out.println("Successfully loaded textures in TextureManager");
+    }
+
+    private static void loadFromJson(String manifestPath) {
+        FileHandle fh = Gdx.files.internal(manifestPath);
+
+        if (!fh.exists()) {
+            throw new IllegalStateException("Manifest not found: " + manifestPath);
+        }
+
+        JsonReader reader = new JsonReader();
+        JsonValue root = reader.parse(fh);
         var assetManager = AssetLoader.getManager();
 
-        textureMap.put("ui", assetManager.get("Textures/Inventory.png", Texture.class));
-        textureMap.put("pizza", assetManager.get("Textures/Pizza.png", Texture.class));
-        textureMap.put("Amanda", assetManager.get("Characters/Amanda.png", Texture.class));
-        textureMap.put("Mr.Moncler", assetManager.get("Characters/Mr.Moncler.png", Texture.class));
-        textureMap.put("character3", assetManager.get("Characters/character3.png", Texture.class));
+        if (root.has("textures")) {
+            JsonValue textures = root.get("textures");
+            for (JsonValue entry : textures) {
+                String key = entry.name();
+                String path = entry.asString();
+                if (assetManager.isLoaded(path, Texture.class)) {
+                    textureMap.put(key, assetManager.get(path, Texture.class));
+                }
+            }
+        }
 
-        System.out.println("Successfully loaded textures in TextureManager");
+        if (root.has("buttons")) {
+            JsonValue btn = root.get("buttons");
+            String pattern = btn.getString("pattern");
+            int from = btn.getInt("from");
+            int to = btn.getInt("to");
+            for (int i = from; i <= to; i++) {
+                String key = "UI-" + i;
+                String path = String.format(pattern, i);
+                if (assetManager.isLoaded(path, Texture.class)) {
+                    textureMap.put(key, assetManager.get(path, Texture.class));
+                }
+            }
+        }
     }
 
     public static Texture get(String key) {
