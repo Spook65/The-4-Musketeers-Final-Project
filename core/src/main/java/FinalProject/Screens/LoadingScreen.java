@@ -34,21 +34,23 @@ public class LoadingScreen implements Screen {
 
     @Override
     public void show() {
-        camera = new OrthographicCamera();
-        camera.setToOrtho(false, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
-        batch = new SpriteBatch();
-
-        font = new BitmapFont();
-        font.getData().setScale(2.2f);
-
-        bgTexture = new Texture("Loading Screen BG.png");
-        barFrameTexture = new Texture("Loading Bar.png");
-        barFillTexture = new Texture("Loading Fill.png");
+        this.camera = new OrthographicCamera();
+        this.camera.setToOrtho(false, (float)Gdx.graphics.getWidth(), (float)Gdx.graphics.getHeight());
+        this.batch = new SpriteBatch();
+        this.font = new BitmapFont();
+        this.font.getData().setScale(1.4F);
 
         AssetLoader.init();
+        AssetLoader.loadLoadingScreenAssets();
+        this.bgTexture = AssetLoader.get("Loading Screen BG.png", Texture.class);
+        this.barFrameTexture = AssetLoader.get("Loading Bar.png", Texture.class);
+        this.barFillTexture = AssetLoader.get("Loading Fill.png", Texture.class);
+
         AssetLoader.queueAssets();
         System.out.println("Queued all assets for loading...");
     }
+
+
 
     @Override
     public void render(float delta) {
