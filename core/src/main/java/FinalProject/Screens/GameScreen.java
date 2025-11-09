@@ -8,6 +8,7 @@ import FinalProject.Managers.*;
 import FinalProject.Player.Player;
 import FinalProject.Player.PlayerInteract;
 import FinalProject.Player.PlayerStatsIO;
+import FinalProject.Systems.LootSearchSystem;
 import FinalProject.UIUtilities;
 import com.badlogic.gdx.Game;
 import FinalProject.Player.UserInputs;
@@ -126,6 +127,7 @@ public class GameScreen implements Screen{
         npcManager.update(delta);
         DialogueSystem.update(delta);
         LockPickSystem.update(delta);
+        LootSearchSystem.update(delta);
 
         for (Bullet bullet : bullets){
             bullet.update(delta);
@@ -158,6 +160,7 @@ public class GameScreen implements Screen{
         player.draw(spriteBatch);
         LockPickSystem.draw(spriteBatch);
         DialogueSystem.draw(spriteBatch);
+        LootSearchSystem.draw(spriteBatch);
 
         for (Bullet bullet : bullets){
             bullet.draw(spriteBatch);

@@ -7,9 +7,12 @@ import FinalProject.Loot.LootTable;
 import FinalProject.Managers.LootTableManager;
 import FinalProject.Managers.SoundManager;
 import FinalProject.Player.Player;
+import FinalProject.Systems.LootSearchSystem;
+import FinalProject.UIUtilities;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 
 public class LootContainer implements Interactable, Pickable {
@@ -32,7 +35,7 @@ public class LootContainer implements Interactable, Pickable {
             case "common":
                 this.containerType = ContainerType.COMMON;
                 this.lootTable = LootTableManager.get("commonLootTable");
-                this.searchableSpace = 3;
+                this.searchableSpace = 12;
                 break;
 
             case "rare":
@@ -67,6 +70,7 @@ public class LootContainer implements Interactable, Pickable {
     @Override
     public void interact(Player player){
         this.opened = true;
+        LootSearchSystem.start(player, items);
         if (items.notEmpty()) {
             System.out.println("Chest opened! Dropping loot from: " + items.pop().getName());
         }
@@ -74,8 +78,7 @@ public class LootContainer implements Interactable, Pickable {
 
     @Override
     public void draw(SpriteBatch batch) {
-        if (!opened){
-
+        if (opened){
         }
     }
 
@@ -89,13 +92,12 @@ public class LootContainer implements Interactable, Pickable {
         return rectangle;
     }
 
-    public void draw(SpriteBatch batch, Texture texture) {
-        if (!opened) {
-            batch.draw(texture, rectangle.x, rectangle.y);
-        }
-    }
     public void unlock(){
         this.isLocked = false;
         SoundManager.play("lock_picked");
+    }
+
+    public Array<Item> getItems(){
+        return items;
     }
 }

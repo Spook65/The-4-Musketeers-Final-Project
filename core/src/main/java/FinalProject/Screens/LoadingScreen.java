@@ -58,6 +58,7 @@ public class LoadingScreen implements Screen {
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
         float progress = AssetLoader.getProgress();
+        System.out.println(progress);
 
         if (!finishedLoading) {
             finishedLoading = AssetLoader.update();
