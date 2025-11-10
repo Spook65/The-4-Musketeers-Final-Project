@@ -2466,5 +2466,7 @@ TiledMaps/Tileset_4_MV.png
 TiledMaps/common_room_1.tmx
 TiledMaps/common_room_2.tmx
 TiledMaps/rural.tmx
+UI-23.png
+UI-72.png
 manifests/textures.json
 particle_effects.png

@@ -22,6 +22,7 @@ public class AssetLoader {
         assetManager.load("Loading Screen BG.png", Texture.class);
         assetManager.load("Loading Bar.png", Texture.class);
         assetManager.load("Loading Fill.png", Texture.class);
+        assetManager.load("UI-72.png", Texture.class);
         assetManager.finishLoading();
     }
 
