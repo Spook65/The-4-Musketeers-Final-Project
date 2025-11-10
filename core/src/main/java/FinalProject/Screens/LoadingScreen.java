@@ -42,7 +42,7 @@ public class LoadingScreen implements Screen {
 
         AssetLoader.init();
         AssetLoader.loadLoadingScreenAssets();
-        this.bgTexture = AssetLoader.get("Loading Screen BG.png", Texture.class);
+        this.bgTexture = AssetLoader.get("UI-72.png", Texture.class);
         this.barFrameTexture = AssetLoader.get("Loading Bar.png", Texture.class);
         this.barFillTexture = AssetLoader.get("Loading Fill.png", Texture.class);
 
@@ -61,7 +61,7 @@ public class LoadingScreen implements Screen {
         System.out.println(progress);
 
         if (!finishedLoading) {
-            finishedLoading = AssetLoader.getManager().update(100);
+            finishedLoading = AssetLoader.getManager().update(10);
         }
 
         batch.begin();
