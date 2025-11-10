@@ -34,6 +34,10 @@ public class LootSearchSystem {
         this.revealed = lootContainer.getRevealedSpace();
     }
 
+    public static void close(){
+        instance = null;
+    }
+
     public static void draw(SpriteBatch spriteBatch) {
         if (instance == null) return;
         UIUtilities.drawLootSearchBox(items, revealed, progressPercentage);
@@ -62,5 +66,9 @@ public class LootSearchSystem {
                     }
                 }
         }
+    }
+
+    public static void dispose(){
+        instance = null;
     }
 }

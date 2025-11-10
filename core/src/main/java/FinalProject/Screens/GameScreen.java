@@ -135,6 +135,7 @@ public class GameScreen implements Screen{
         if (player.isMoving()){
             DialogueSystem.close();
             LockPickSystem.close();
+            LootSearchSystem.close();
         }
 
         if (UserInputs.isInteractPressed()){
@@ -170,6 +171,8 @@ public class GameScreen implements Screen{
     public void dispose() {
         spriteBatch.dispose();
         inventoryUI.dispose();
+        LootSearchSystem.dispose();
+        UIUtilities.dispose();
         PlayerStatsIO.save(this.player.getStats());
     }
 

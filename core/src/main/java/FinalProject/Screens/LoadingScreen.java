@@ -61,7 +61,7 @@ public class LoadingScreen implements Screen {
         System.out.println(progress);
 
         if (!finishedLoading) {
-            finishedLoading = AssetLoader.update();
+            finishedLoading = AssetLoader.getManager().update(100);
         }
 
         batch.begin();

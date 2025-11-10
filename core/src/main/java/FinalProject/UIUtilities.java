@@ -73,6 +73,7 @@ public final class UIUtilities {
     }
 
     public static void drawLootSearchBox(Array<Item> items, int revealed, float progress) {
+        if (spriteBatch == null){return;}
         Vector2 boxPosition = new Vector2();
         Texture searchBox = TextureManager.get("UI-394");
         Texture emptySlot = TextureManager.get("UI-72");
@@ -159,4 +160,8 @@ public final class UIUtilities {
         UIUtilities.items = items;
     }
 
+    public static void dispose() {
+        UIUtilities.spriteBatch = null;
+        UIUtilities.items = null;
+    }
 }
