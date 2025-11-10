@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="27" height="20" tilewidth="48" tileheight="48" infinite="0" nextlayerid="15" nextobjectid="4">
+<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="27" height="20" tilewidth="48" tileheight="48" infinite="0" nextlayerid="16" nextobjectid="59">
  <tileset firstgid="1" name="Generic_Home_1_preview_48x48" tilewidth="48" tileheight="48" tilecount="182" columns="14">
   <image source="Generic_Home_1_preview_48x48.png" trans="ff00ff" width="672" height="642"/>
  </tileset>
@@ -59,6 +59,55 @@
  </objectgroup>
  <objectgroup id="13" name="Doors">
   <object id="2" type="Exit_Door" x="860.046" y="915.87" width="195.386" height="41.8684"/>
+  <object id="57" type="Room_Door" x="864.307" y="435.066" width="48.386" height="41.8684"/>
+ </objectgroup>
+ <objectgroup id="15" name="Collisions">
+  <object id="5" x="192.995" y="627.677" width="712.74" height="149.973" rotation="0.233549"/>
+  <object id="6" x="0.325248" y="782.81" width="767.373" height="173.94" rotation="0.233549"/>
+  <object id="7" x="211.381" y="3.42332" width="780.704" height="213.935" rotation="90.111"/>
+  <object id="8" x="1297.96" y="63.6816" width="1103.36" height="60.7289" rotation="179.915"/>
+  <object id="10" x="1016.97" y="631.041" width="281.47" height="151.301" rotation="0.233549"/>
+  <object id="11" x="1303.48" y="773.089" width="186.15" height="151.301" rotation="90.1893"/>
+  <object id="12" x="1301.55" y="67.0997" width="573.967" height="120.643" rotation="90.1893"/>
+  <object id="13" x="411.794" y="358.282" width="191.269" height="99.9963" rotation="90.1893"/>
+  <object id="14" x="290.493" y="573.14" width="29.3288" height="47.9988" rotation="90.1893"/>
+  <object id="15" x="673.326" y="598.155" width="28.6665" height="95.9919" rotation="90.1893"/>
+  <object id="16" x="671" y="305.337" width="41.3309" height="91.992" rotation="90.1893"/>
+  <object id="17" x="717.706" y="352.616" width="41.3309" height="56.6824" rotation="180.286"/>
+  <object id="18" x="267.832" y="278.241" width="24.0044" height="102.028" rotation="180.286"/>
+  <object id="19" x="305.437" y="275.066" width="37.3342" height="80.0416" rotation="180.286"/>
+  <object id="20" x="492.619" y="276.175" width="78.6304" height="82.0316" rotation="180.286"/>
+  <object id="21" x="528.045" y="145.509" width="317.327" height="82.0316" rotation="180.286"/>
+  <object id="22" x="425.556" y="166.284" width="36.8835" height="53.3686" rotation="180.286"/>
+  <object id="23" x="422.225" y="139.982" width="36.8835" height="53.3686" rotation="180.286"/>
+  <object id="25" x="390.892" y="123.982" width="36.8835" height="53.3686" rotation="180.286"/>
+  <object id="27" x="528.166" y="174.307" width="48.1534" height="68.6984" rotation="180.286"/>
+  <object id="28" x="574.279" y="327.509" width="45.1584" height="264.56" rotation="180.286"/>
+  <object id="29" x="573.788" y="304.031" width="62.7994" height="191.924" rotation="270.293"/>
+  <object id="30" x="723.012" y="253.87" width="42.8099" height="217.255" rotation="359.821"/>
+  <object id="31" x="865.508" y="384.267" width="88.1169" height="96.6327" rotation="90.1405"/>
+  <object id="32" x="1053.65" y="400.2" width="44.1077" height="206.591" rotation="180.203"/>
+  <object id="33" x="1008.29" y="239.359" width="44.1077" height="174.591" rotation="270.021"/>
+  <object id="34" x="574.613" y="174.705" width="108.77" height="143.925" rotation="270.021"/>
+  <object id="35" x="720.951" y="136.038" width="72.1036" height="459.92" rotation="270.021"/>
+  <object id="36" x="821.948" y="177.373" width="72.1036" height="129.929" rotation="270.021"/>
+  <object id="37" x="739.948" y="159.702" width="22.1036" height="55.265" rotation="270.021"/>
+  <object id="40" x="626.615" y="198.04" width="72.1036" height="92.5987" rotation="270.021"/>
+  <object id="41" x="942.613" y="380.704" width="44.1077" height="51.2618" rotation="270.021"/>
+  <object id="42" x="781.279" y="372.369" width="16.0962" height="19.9387" rotation="270.021"/>
+  <object id="43" x="829.952" y="369.364" width="16.0962" height="19.9387" rotation="270.021"/>
+  <object id="44" x="1061.26" y="323.701" width="90.7731" height="29.9292" rotation="270.021"/>
+  <object id="45" x="1050.6" y="473.035" width="133.439" height="29.2628" rotation="270.021"/>
+  <object id="46" x="1113.28" y="292.035" width="48.1064" height="66.5971" rotation="270.021"/>
+  <object id="47" x="1093.95" y="278.701" width="48.1064" height="17.264" rotation="270.021"/>
+  <object id="48" x="1174.59" y="430.7" width="92.7716" height="17.264" rotation="270.021"/>
+  <object id="49" x="1152.34" y="598.017" width="28.6665" height="92.992" rotation="90.1893"/>
+  <object id="50" x="1148.37" y="599.654" width="39.333" height="41.9853" rotation="180.321"/>
+  <object id="51" x="832.677" y="823.836" width="28.6665" height="41.0022" rotation="90.1893"/>
+  <object id="52" x="1143.67" y="797.463" width="37.6665" height="30.0023" rotation="90.1893"/>
+  <object id="53" x="1154.34" y="951.381" width="8.11793" height="386.772" rotation="90.1893"/>
+  <object id="55" x="1055.28" y="385.796" width="88.1169" height="142.637" rotation="90.1405"/>
+  <object id="56" x="913.906" y="383.124" width="76.1153" height="50.6487" rotation="90.1405"/>
  </objectgroup>
  <layer id="12" name="Living Room" width="27" height="20">
   <data encoding="csv">
