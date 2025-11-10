@@ -1,6 +1,9 @@
 package FinalProject.Managers;
 
 import FinalProject.Interactables.Characters.Character;
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.maps.MapLayer;
 import com.badlogic.gdx.maps.MapObject;
 import com.badlogic.gdx.maps.objects.RectangleMapObject;
@@ -60,5 +63,16 @@ public class CollisionManager {
         }
 
         return false;
+    }
+
+    public void draw(SpriteBatch spriteBatch){
+        ShapeRenderer shapeRenderer = new ShapeRenderer();
+        shapeRenderer.begin(ShapeRenderer.ShapeType.Filled); // Or ShapeType.Line for an outline
+
+        for (Rectangle rectangle : collisionRectangles){
+            shapeRenderer.setColor(Color.BLUE); // Set the color of the rectangle
+            shapeRenderer.rect(rectangle.x, rectangle.y, rectangle.width, rectangle.height);
+        }
+        shapeRenderer.end();
     }
 }

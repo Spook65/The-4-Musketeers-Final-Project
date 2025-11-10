@@ -38,7 +38,7 @@ public class Main extends Game {
 
     public void showGameScreen() {
         if (this.gameScreen == null) {
-            this.gameScreen = new GameScreen(this, (new TmxMapLoader()).load("TiledMaps/rural.tmx"));
+            this.gameScreen = new GameScreen(this, (new TmxMapLoader()).load("TiledMaps/common_room_1.tmx"));
         }
 
         this.setScreen(this.gameScreen);
