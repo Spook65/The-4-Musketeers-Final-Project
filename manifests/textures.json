@@ -16,10 +16,9 @@
     "Sum Ting Wong": "Characters/Sum Ting Wong.png",
     "YN": "Characters/YN.png",
     "Mr.Moncler": "Characters/Mr.Moncler.png",
-
     "pizza": "Textures/Pizza.png",
-    "ui": "Textures/Inventory.png"
-  },
+    "Inventory": "Textures/Inventory.png",
+	  },
   "buttons": {
     "pattern": "Textures/User_Interface/Buttons/UI-%d.png",
     "from": 1,

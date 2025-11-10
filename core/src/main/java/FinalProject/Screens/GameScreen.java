@@ -73,8 +73,7 @@ public class GameScreen implements Screen{
             interactableManager.addInteractable(npc);
         }
 
-        inventoryUI = new InventoryUI(player.getInventory(), TextureManager.get("ui"));
-    }
+        inventoryUI = new InventoryUI(player.getInventory());    }
 
     @Override
     public void show() {
@@ -165,6 +164,7 @@ public class GameScreen implements Screen{
         for (Bullet bullet : bullets){
             bullet.draw(spriteBatch);
         }
+        inventoryUI.draw(spriteBatch);
     }
     @Override
     public void dispose() {
