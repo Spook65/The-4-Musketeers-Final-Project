@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="27" height="20" tilewidth="48" tileheight="48" infinite="0" nextlayerid="10" nextobjectid="2">
+<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="27" height="20" tilewidth="48" tileheight="48" infinite="0" nextlayerid="11" nextobjectid="53">
  <tileset firstgid="1" name="1_Generic_48x48" tilewidth="48" tileheight="48" tilecount="1248" columns="16">
   <image source="1_Generic_48x48.png" trans="ff00ff" width="768" height="3744"/>
  </tileset>
@@ -48,6 +48,63 @@
 3913,3913,3913,3913,3913,3913,3913,3913,3913,3913,3913,3913,3913,3913,3913,3913,3913,3913,3913,3913,3913,3913,3913,3913,3913,3913,3913
 </data>
  </layer>
+ <objectgroup id="9" name="Player Spawn">
+  <object id="1" name="Player Spawn" x="358" y="842.667" width="53.3333" height="27.3333"/>
+ </objectgroup>
+ <objectgroup id="10" name="Doors">
+  <object id="2" type="Exit_Door" x="337.333" y="866.667" width="93.3333" height="41.3333"/>
+  <object id="6" type="Room_Door" x="574.667" y="391.333" width="50" height="36.6667"/>
+ </objectgroup>
+ <objectgroup id="8" name="Collisions">
+  <object id="3" x="431.333" y="865.333" width="112.667" height="43.3333"/>
+  <object id="4" x="526" y="676" width="19.3333" height="190.667"/>
+  <object id="5" x="481.333" y="625.333" width="62.6667" height="95.3333"/>
+  <object id="7" x="226" y="864" width="109.333" height="48"/>
+  <object id="8" x="224.667" y="676.667" width="12" height="188.667"/>
+  <object id="9" x="238" y="777.333" width="46.6667" height="67.3333"/>
+  <object id="10" x="258" y="718.667" width="58" height="30.6667"/>
+  <object id="11" x="481.333" y="728" width="45.3333" height="50"/>
+  <object id="12" x="485.333" y="816.667" width="32" height="26.6667"/>
+  <object id="13" x="224" y="671.333" width="112.667" height="49.3333"/>
+  <object id="14" x="319.333" y="625.333" width="64" height="46"/>
+  <object id="15" x="369.333" y="578.667" width="62" height="44.6667"/>
+  <object id="16" x="173.333" y="528" width="305.333" height="48.6667"/>
+  <object id="18" x="527.333" y="576.667" width="384.667" height="46"/>
+  <object id="19" x="895.333" y="620.667" width="17.3333" height="98.6667"/>
+  <object id="20" x="911.333" y="673.333" width="50" height="46.6667"/>
+  <object id="21" x="944.667" y="720" width="14.6667" height="94.6667"/>
+  <object id="22" x="958" y="768.667" width="115.333" height="45.3333"/>
+  <object id="23" x="961.333" y="682" width="48" height="67.3333"/>
+  <object id="24" x="1059.33" y="721.333" width="109.333" height="44.6667"/>
+  <object id="25" x="1153.33" y="674" width="61.3333" height="44"/>
+  <object id="26" x="1202" y="626" width="64" height="45.3333"/>
+  <object id="27" x="1247.33" y="201.333" width="18" height="422"/>
+  <object id="28" x="1248.67" y="50" width="16" height="150"/>
+  <object id="29" x="1226.67" y="441.333" width="20.6667" height="72"/>
+  <object id="30" x="1036.67" y="460.667" width="88" height="132.667"/>
+  <object id="31" x="1210.67" y="272" width="37.3333" height="99.3333"/>
+  <object id="32" x="1152" y="96" width="96" height="116.667"/>
+  <object id="33" x="1052" y="194.667" width="24" height="187.333"/>
+  <object id="34" x="1151.33" y="46.6667" width="111.333" height="48"/>
+  <object id="35" x="465.333" y="2" width="701.333" height="135.333"/>
+  <object id="36" x="1056.67" y="48" width="96" height="96.6667"/>
+  <object id="37" x="1038" y="48" width="17.3333" height="238.667"/>
+  <object id="38" x="176" y="50" width="302.667" height="134.667"/>
+  <object id="39" x="176" y="186" width="151.333" height="38.6667"/>
+  <object id="40" x="128" y="194" width="61.3333" height="44.6667"/>
+  <object id="41" x="126.667" y="239.333" width="16" height="289.333"/>
+  <object id="42" x="141.333" y="480" width="50.6667" height="46.6667"/>
+  <object id="43" x="142.667" y="286.667" width="671.333" height="138"/>
+  <object id="44" x="174" y="417.333" width="30.6667" height="24.6667"/>
+  <object id="45" x="687.333" y="425.333" width="67.3333" height="25.3333"/>
+  <object id="46" x="820.667" y="368" width="86" height="26"/>
+  <object id="47" x="799.333" y="240" width="254.667" height="135.333"/>
+  <object id="48" x="914" y="152.667" width="92" height="48"/>
+  <object id="49" x="869.333" y="136" width="35.3333" height="25.3333"/>
+  <object id="50" x="677.333" y="146" width="178.667" height="30"/>
+  <object id="51" x="334.667" y="898.667" width="97.3333" height="14"/>
+  <object id="52" x="340" y="491.333" width="40" height="32"/>
+ </objectgroup>
  <layer id="5" name="Walls" width="27" height="20" locked="1">
   <data encoding="csv">
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
@@ -168,8 +225,4 @@
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 </data>
  </layer>
- <objectgroup id="8" name="Collisions"/>
- <objectgroup id="9" name="Player Spawn">
-  <object id="1" name="Player Spawn" x="358" y="842.667" width="53.3333" height="27.3333"/>
- </objectgroup>
 </map>
