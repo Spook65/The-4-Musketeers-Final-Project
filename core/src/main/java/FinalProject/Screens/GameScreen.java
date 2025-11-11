@@ -161,7 +161,7 @@ public class GameScreen implements Screen{
         LockPickSystem.draw(spriteBatch);
         DialogueSystem.draw(spriteBatch);
         LootSearchSystem.draw(spriteBatch);
-        collisionManager.draw(spriteBatch);
+        // collisionManager.draw(spriteBatch);  For testing purposes.
 
         for (Bullet bullet : bullets){
             bullet.draw(spriteBatch);
