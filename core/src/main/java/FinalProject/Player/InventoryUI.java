@@ -42,7 +42,7 @@ public class InventoryUI {
     private void computePanelSize() {
         boxWidth = 550;
         boxHeight = 550;
-        
+
         boxX = 15;
         boxY = 980 - boxHeight - 15;
     }
@@ -63,13 +63,13 @@ public class InventoryUI {
         font.getData().setScale(1.5f);
         font.setColor(Color.WHITE);
         font.draw(batch, "INVENTORY", boxX + 190, boxY + boxHeight - 50);
-        
+
         font.getData().setScale(1.2f);
         font.draw(batch, "Coins: " + inventory.getCoins(), boxX + 200, boxY + boxHeight - 75);
 
         Array<Item> items = inventory.getItems();
 
-        int paddingX = 58; 
+        int paddingX = 58;
         int paddingY = 110 + slotSize;
         int startX = (int) (boxX + paddingX);
         int startY = (int) (boxY + boxHeight - paddingY);
@@ -88,14 +88,14 @@ public class InventoryUI {
 
                 if (slotIndex < items.size) {
                     Item item = items.get(slotIndex);
-                    Texture itemTexture = TextureManager.get(item.getIconName());
-                    
+                    Texture itemTexture = TextureManager.get(item.getName());
+
                     if (itemTexture != null) {
                         float iconPadding = 10;
-                        batch.draw(itemTexture, 
-                            slotX + iconPadding, 
-                            slotY + iconPadding, 
-                            slotSize - iconPadding * 2, 
+                        batch.draw(itemTexture,
+                            slotX + iconPadding,
+                            slotY + iconPadding,
+                            slotSize - iconPadding * 2,
                             slotSize - iconPadding * 2);
                     }
 

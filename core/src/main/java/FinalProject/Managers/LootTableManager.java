@@ -14,15 +14,7 @@ public class LootTableManager {
         // Common loot table
         LootTable commonLootTable = new LootTable();
         commonLootTable.addItem(new LootItem(
-            "Silver Necklace",
-            MaterialType.SILVER,
-            50,
-            0.1f,
-            2,
-            1, 1,
-            0, 0));
-        commonLootTable.addItem(new LootItem(
-            "Gold Necklace",
+            "Diamond Gold Ring",
             MaterialType.GOLD,
             10,
             0.1f,

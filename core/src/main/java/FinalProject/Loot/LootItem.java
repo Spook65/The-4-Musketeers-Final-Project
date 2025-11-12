@@ -14,7 +14,12 @@ public class LootItem {
     public float minPrice;
     public float maxPrice;
 
-    public LootItem(String name, MaterialType materialType, int dropWeight, float minItemWeight, float maxItemWeight, int minAmount, int maxAmount,  float minPrice, float maxPrice) {
+    public LootItem(String name,
+                    MaterialType materialType,
+                    int dropWeight,
+                    float minItemWeight, float maxItemWeight,
+                    int minAmount, int maxAmount,
+                    float minPrice, float maxPrice) {
         this.name = name;
         this.materialType = materialType;
         this.dropWeight = dropWeight;

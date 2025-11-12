@@ -3,6 +3,7 @@ package FinalProject.Managers;
 import java.util.HashMap;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.assets.AssetManager;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.utils.JsonReader;
@@ -15,11 +16,12 @@ public class TextureManager {
     private static final HashMap<String, Texture> textureMap = new HashMap<>();
 
     public static void init(){
-        loadFromJson("manifests/textures.json");
+        loadFromAssetManager("manifests/textures.json");
         System.out.println("Successfully loaded textures in TextureManager");
     }
 
-    private static void loadFromJson(String manifestPath) {
+    private static void loadFromAssetManager(String manifestPath) {
+        AssetManager assetManager = AssetLoader.getManager();
         FileHandle fh = Gdx.files.internal(manifestPath);
 
         if (!fh.exists()) {
@@ -28,7 +30,6 @@ public class TextureManager {
 
         JsonReader reader = new JsonReader();
         JsonValue root = reader.parse(fh);
-        var assetManager = AssetLoader.getManager();
 
         if (root.has("textures")) {
             JsonValue textures = root.get("textures");
@@ -57,6 +58,9 @@ public class TextureManager {
     }
 
     public static Texture get(String key) {
+        if (!textureMap.containsKey(key)){
+            System.out.println("Texture not found: " + key);
+        }
         return textureMap.get(key);
     }
 }

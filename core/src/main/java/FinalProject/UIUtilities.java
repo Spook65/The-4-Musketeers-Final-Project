@@ -115,11 +115,27 @@ public final class UIUtilities {
             }
         }
 
+        // Draw items revealed.
+        int inventoryIndex = 0;
+        count = revealed;
+
+        for (int r = 0; r < rows; r++){
+            for (int c = 0; c < cols; c++){
+                if (count > 0){
+                    count--;
+                    int slotX = startX + c * (emptySlotWidth + 10);
+                    int slotY = startY - r * (emptySlotHeight + 10);
+                    spriteBatch.draw(TextureManager.get("diamond gold ring"), slotX, slotY, emptySlotWidth, emptySlotHeight);
+                }
+            }
+        }
+
         count = items.size;
 
         int col = revealed % 3;
         int row = revealed / 3;
 
+        // For the question mark animation when searching animation.
         if (revealed < items.size){
             for (int r = 0; r <= row; r++) {
                 for (int c = 0; c <= col; c++) {

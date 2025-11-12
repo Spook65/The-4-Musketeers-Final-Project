@@ -1681,6 +1681,9 @@ Sounds/main_menu_old.mp3
 Sounds/main_menu_soundtrack.mp3
 Sounds/unlocked_door.mp3
 Textures/Inventory.png
+Textures/Items/gold_ring_diamond.png
+Textures/Items/obsidian_ring_amethyst.png
+Textures/Items/silver_ring_saphire.png
 Textures/Pizza.png
 Textures/User_Interface/Buttons/UI-0.png
 Textures/User_Interface/Buttons/UI-1.png
@@ -2465,6 +2468,7 @@ TiledMaps/Tileset_18_MV.png
 TiledMaps/Tileset_4_MV.png
 TiledMaps/common_room_1.tmx
 TiledMaps/common_room_2.tmx
+TiledMaps/common_room_3.tmx
 TiledMaps/rural.tmx
 UI-23.png
 UI-72.png

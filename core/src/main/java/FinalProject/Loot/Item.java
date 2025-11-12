@@ -1,22 +1,21 @@
 package FinalProject.Loot;
 
+import FinalProject.Managers.TextureManager;
+import com.badlogic.gdx.graphics.Texture;
+
 public class Item {
     private final String name;
+    private final Texture texture;
     private final float itemPrice;
     private final float itemWeight;
     private final int amount;
-    private final String iconName;
 
-    public Item(String name, float itemPrice, float itemWeight, int amount, String iconName) {
+    public Item(String name, float itemPrice, float itemWeight, int amount) {
         this.name = name;
+        this.texture = TextureManager.get(name.toLowerCase());
         this.itemPrice = itemPrice;
         this.itemWeight = itemWeight;
         this.amount = amount;
-        this.iconName = iconName;
-    }
-    
-    public Item(String name, float itemPrice, float itemWeight, int amount) {
-        this(name, itemPrice, itemWeight, amount, name);
     }
 
     public String getName() {
@@ -31,7 +30,7 @@ public class Item {
     public int getAmount() {
         return amount;
     }
-    public String getIconName() {
-        return iconName;
+    public Texture getTexture() {
+        return texture;
     }
 }

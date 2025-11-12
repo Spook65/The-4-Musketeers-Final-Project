@@ -50,13 +50,6 @@ public class AssetLoader {
                 }
             }
 
-            assetManager.load("Textures/Inventory.png", Texture.class);
-
-            assetManager.load("Characters/character3.png", Texture.class);
-            assetManager.load("Characters/Amanda.png", Texture.class);
-            assetManager.load("Characters/Mr.Moncler.png", Texture.class);
-            assetManager.load("Textures/pizza.png", Texture.class);
-
             for (int i = 1; i <= 21; i++) {
                 String soundName = (i >= 10)
                     ? "Sounds/Footsteps/Dirt/Steps_dirt-0" + i + ".ogg"
