@@ -15,45 +15,69 @@ public class TextureManager {
     // You can think of it as a global Class.
     private static final HashMap<String, Texture> textureMap = new HashMap<>();
 
+    private TextureManager() {
+    }
+
     public static void init(){
-        loadFromAssetManager("manifests/textures.json");
+        loadManifest("manifests/textures.json");
         System.out.println("Successfully loaded textures in TextureManager");
     }
 
-    private static void loadFromAssetManager(String manifestPath) {
+    private static void loadManifest(String manifestPath) {
         AssetManager assetManager = AssetLoader.getManager();
-        FileHandle fh = Gdx.files.internal(manifestPath);
+        FileHandle file = Gdx.files.internal(manifestPath);
 
-        if (!fh.exists()) {
+        if (!file.exists()) {
             throw new IllegalStateException("Manifest not found: " + manifestPath);
         }
 
-        JsonReader reader = new JsonReader();
-        JsonValue root = reader.parse(fh);
+        JsonReader jsonReader = new JsonReader();
+        JsonValue manifest = jsonReader.parse(file);
 
-        if (root.has("textures")) {
-            JsonValue textures = root.get("textures");
-            for (JsonValue entry : textures) {
-                String key = entry.name();
-                String path = entry.asString();
-                if (assetManager.isLoaded(path, Texture.class)) {
-                    textureMap.put(key, assetManager.get(path, Texture.class));
-                }
+        loadTextureEntries(assetManager, manifest.get("textures"));
+        loadButtonEntries(assetManager, manifest.get("buttons"));
+    }
+
+    private static void loadTextureEntries(AssetManager assetManager, JsonValue textures) {
+        if (textures == null) return;
+
+        for (JsonValue entry : textures) {
+            String key = entry.name();
+            String path = entry.asString();
+
+            if (!assetManager.isLoaded(path, Texture.class)) {
+                System.out.println("Texture not loaded yet: " + path);
+                continue;
             }
+
+            Texture texture = assetManager.get(path, Texture.class);
+            textureMap.put(key, texture);
+        }
+    }
+
+    private static void loadButtonEntries(AssetManager assetManager, JsonValue buttons) {
+        if (buttons == null) return;
+
+        String pattern = buttons.getString("pattern", null);
+        int from = buttons.getInt("from", 0);
+        int to = buttons.getInt("to", -1);
+
+        if (pattern == null || to < from) {
+            System.out.println("Invalid pattern in Texture Manager: " + pattern);
+            return;
         }
 
-        if (root.has("buttons")) {
-            JsonValue btn = root.get("buttons");
-            String pattern = btn.getString("pattern");
-            int from = btn.getInt("from");
-            int to = btn.getInt("to");
-            for (int i = from; i <= to; i++) {
-                String key = "UI-" + i;
-                String path = String.format(pattern, i);
-                if (assetManager.isLoaded(path, Texture.class)) {
-                    textureMap.put(key, assetManager.get(path, Texture.class));
-                }
+        for (int i = from; i <= to; i++) {
+            String key = "UI-" + i;
+            String path = String.format(pattern, i);
+
+            if (!assetManager.isLoaded(path, Texture.class)) {
+                System.out.println("Texture not loaded yet: " + path);
+                continue;
             }
+
+            Texture texture = assetManager.get(path, Texture.class);
+            textureMap.put(key, texture);
         }
     }
 
