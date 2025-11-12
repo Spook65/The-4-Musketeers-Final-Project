@@ -19,7 +19,11 @@
     "pizza": "Textures/Pizza.png",
     "Inventory": "Textures/Inventory.png",
 
-    "diamond gold ring": "Textures/Items/gold_ring_diamond.png"
+    "diamond gold ring": "Textures/Items/diamond gold ring.png",
+    "gold ring": "Textures/Items/gold ring.png",
+    "saphire gold ring": "Textures/Items/saphire gold ring.png",
+    "emerald gold ring": "Textures/Items/emerald gold ring.png",
+    "ruby gold ring": "Textures/Items/ruby gold ring.png"
   },
   "buttons": {
     "pattern": "Textures/User_Interface/Buttons/UI-%d.png",

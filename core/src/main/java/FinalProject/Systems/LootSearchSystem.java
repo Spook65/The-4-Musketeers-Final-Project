@@ -58,6 +58,7 @@ public class LootSearchSystem {
                 if (instance.progress >= 1f) {
                     revealed++;
                     lootContainer.setRevealedSpace(revealed);
+                    System.out.println("LootSearchSystem revealed: " + items.get(revealed - 1).getName());
                     instance.progress = 0;
                     instance.progressPercentage = 0;
 

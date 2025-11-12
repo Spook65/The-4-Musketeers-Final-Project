@@ -116,18 +116,14 @@ public final class UIUtilities {
         }
 
         // Draw items revealed.
-        int inventoryIndex = 0;
-        count = revealed;
+        for (int i = 0; i < revealed; i++) {
+            int r = i / cols;
+            int c = i % cols;
 
-        for (int r = 0; r < rows; r++){
-            for (int c = 0; c < cols; c++){
-                if (count > 0){
-                    count--;
-                    int slotX = startX + c * (emptySlotWidth + 10);
-                    int slotY = startY - r * (emptySlotHeight + 10);
-                    spriteBatch.draw(TextureManager.get("diamond gold ring"), slotX, slotY, emptySlotWidth, emptySlotHeight);
-                }
-            }
+            int slotX = startX + c * (emptySlotWidth + 10);
+            int slotY = startY - r * (emptySlotHeight + 10);
+
+            spriteBatch.draw(items.get(i).getTexture(), slotX, slotY, emptySlotWidth, emptySlotHeight);
         }
 
         count = items.size;

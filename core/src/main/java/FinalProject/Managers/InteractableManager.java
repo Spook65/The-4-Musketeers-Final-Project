@@ -50,8 +50,6 @@ public class InteractableManager {
                     if (object instanceof RectangleMapObject) {
                         Rectangle rect = ((RectangleMapObject) object).getRectangle();
                         interactables.add(new Door(rect));
-
-                        System.out.println("Spawning House_Door");
                     }
                 }
 
@@ -59,8 +57,6 @@ public class InteractableManager {
                     if (object instanceof RectangleMapObject) {
                         Rectangle rect = ((RectangleMapObject) object).getRectangle();
                         interactables.add(new Exit(rect));
-
-                        System.out.println("Spawning Exit_Door");
                     }
                 }
             }
