@@ -7,6 +7,7 @@ import FinalProject.Managers.SoundManager;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
+import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Rectangle;
 import FinalProject.Player.Player;
 
@@ -15,6 +16,7 @@ import java.awt.event.ActionListener;
 
 public class Door implements Interactable, Pickable, ActionListener {
     private Rectangle rectangle;
+    private GameScreen gameScreen;
     private boolean isLocked;
     private float lockLevel;
 
@@ -22,7 +24,7 @@ public class Door implements Interactable, Pickable, ActionListener {
         this.rectangle = rectangle;
         this.lockLevel = 3f;
 
-        if (Math.random() > 0.75){
+        if (Math.random() > 0.25){
             this.isLocked = false;
         } else {
             this.isLocked = true;
@@ -52,7 +54,14 @@ public class Door implements Interactable, Pickable, ActionListener {
             LockPickSystem.start(player, this);
         } else {
             SoundManager.play("unlocked_door");
-            player.getGameScreen().changeMap(new TmxMapLoader().load("TiledMaps/common_room_1.tmx"), player.getGameScreen());
+            if (this.gameScreen == null){
+                int number = MathUtils.random(3);
+                GameScreen newScreen = new GameScreen(player.getGameScreen().getGame(),new TmxMapLoader().load("TiledMaps/common_room_" + number + ".tmx"));
+                this.gameScreen = newScreen;
+                player.getGameScreen().setGameScreen(this.gameScreen);
+            } else {
+                player.getGameScreen().setGameScreen(this.gameScreen);
+            }
         }
     }
     @Override

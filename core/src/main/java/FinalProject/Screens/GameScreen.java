@@ -19,7 +19,6 @@ import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
-import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
@@ -177,17 +176,30 @@ public class GameScreen implements Screen{
         PlayerStatsIO.save(this.player.getStats());
     }
 
-    public void addPreviousMap(GameScreen gameScreen) {
+    public void setPreviousGameScreen(GameScreen gameScreen) {
         this.previousGameScreen = gameScreen;
     }
 
     public void changeMap(TiledMap tiledMap, GameScreen prevGameScreen) {
         GameScreen gameScreen = new GameScreen(this.game, tiledMap);
-        gameScreen.addPreviousMap(prevGameScreen);
+        gameScreen.setPreviousGameScreen(prevGameScreen);
         game.setScreen(gameScreen);
     }
 
     public void backToWorld() {
-        game.setScreen(previousGameScreen);
+        if (previousGameScreen != null) {
+            game.setScreen(previousGameScreen);
+        } else {
+            System.out.println("No previous game screen found.");
+        }
+    }
+
+    public void setGameScreen(GameScreen gameScreen) {
+        gameScreen.setPreviousGameScreen(this);
+        game.setScreen(gameScreen);
+    }
+
+    public Game getGame() {
+        return this.game;
     }
 }
