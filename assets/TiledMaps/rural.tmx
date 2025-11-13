@@ -210,12 +210,12 @@
 4061,4062,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4285,4286,0,0,0
 </data>
  </layer>
- <objectgroup color="#ffff00" id="6" name="Lootables" visible="0">
-  <object id="12" name="lootBox1" type="common" x="528" y="47.8333" width="45.5833" height="48.5833"/>
-  <object id="13" name="lootBox1" type="common" x="378.458" y="158.125" width="45.5833" height="48.5833"/>
-  <object id="14" name="lootBox1" type="common" x="257.238" y="178.8" width="33.125" height="35.9166"/>
-  <object id="57" name="loot_node" type="loot_node" x="187" y="174" width="46" height="45"/>
-  <object id="60" name="loot_node" type="loot_node" x="304" y="161.5" width="46" height="45"/>
+ <objectgroup color="#ffff00" id="6" name="Lootables">
+  <object id="12" name="lootBox1" type="common" x="673" y="526.833" width="45.5833" height="48.5833"/>
+  <object id="13" name="lootBox1" type="common" x="673.458" y="575.125" width="45.5833" height="48.5833"/>
+  <object id="14" name="lootBox1" type="common" x="679.571" y="444.8" width="33.125" height="35.9166"/>
+  <object id="57" name="loot_node" type="loot_node" x="674.375" y="479.625" width="46" height="45"/>
+  <object id="60" name="loot_node" type="loot_node" x="673" y="626.5" width="46" height="45"/>
  </objectgroup>
  <objectgroup id="10" name="Characters">
   <object id="76" name="Mr.Moncler" x="504" y="223.333" width="48" height="45.3333"/>
