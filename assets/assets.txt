@@ -1648,9 +1648,14 @@ Characters/YN.png
 Characters/character3.png
 Fonts/boldpixels.ttf
 Fonts/rainyhearts.ttf
+Fonts/toxigenesis bd.otf
+HomeIcon.png
 Loading Bar.png
 Loading Fill.png
 Loading Screen BG.png
+MainScreenBG.png
+Manifests/textures.json
+SettingsIcon.png
 Sounds/Footsteps/Dirt/Steps_dirt-001.ogg
 Sounds/Footsteps/Dirt/Steps_dirt-002.ogg
 Sounds/Footsteps/Dirt/Steps_dirt-003.ogg
@@ -2479,5 +2484,4 @@ TiledMaps/common_room_4.tmx
 TiledMaps/rural.tmx
 UI-23.png
 UI-72.png
-manifests/textures.json
 particle_effects.png
