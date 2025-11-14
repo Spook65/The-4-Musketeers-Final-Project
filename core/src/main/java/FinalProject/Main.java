@@ -9,10 +9,13 @@ import FinalProject.Screens.GameScreen;
 import FinalProject.Screens.LoadingScreen;
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
+import FinalProject.Screens.MainScreen;
 
 public class Main extends Game {
     private LoadingScreen loadingScreen;
     private GameScreen gameScreen;
+    private MainScreen mainMenuScreen;
+
 
     public void create() {
         // Start with the loading screen first
@@ -25,8 +28,12 @@ public class Main extends Game {
     }
 
     public void showMainScreen() {
-        // Not implemented yet, placeholder for future main menu
+        if (this.mainMenuScreen == null) {
+            this.mainMenuScreen = new MainScreen(this);
+        }
+        this.setScreen(this.mainMenuScreen);
     }
+
 
     public void showLoadingScreen() {
         if (this.loadingScreen == null) {
