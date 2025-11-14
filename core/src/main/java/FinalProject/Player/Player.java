@@ -6,11 +6,15 @@ import FinalProject.Interactables.Characters.Character;
 import FinalProject.Managers.AnimationManager;
 import FinalProject.Managers.CollisionManager;
 import FinalProject.Screens.GameScreen;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
+
+import javax.swing.*;
 
 import static java.lang.Math.max;
 import static java.lang.Math.min;
@@ -44,7 +48,7 @@ public class Player implements Character {
     public Player(Vector2 vector2, GameScreen gameScreen, CollisionManager collisionManager) {
         this.gameScreen = gameScreen;
         this.collisionManager = collisionManager;
-        this.collisionRectangle = new Rectangle(vector2.x+2, vector2.y, 44, 42); // Soz for the magic numbers.
+        this.collisionRectangle = new Rectangle(vector2.x+2, vector2.y, 44, 22); // Soz for the magic numbers.
 
         this.speed = 115f;
 
@@ -78,6 +82,16 @@ public class Player implements Character {
     public void draw(SpriteBatch spriteBatch){
         TextureRegion frame = animation.getKeyFrame(stateTime * (stats.getDexterity() / 5f + 1), true);
         spriteBatch.draw(frame, this.position.x, this.position.y);
+
+        Boolean testing = false;
+        if (testing) {
+            ShapeRenderer shapeRenderer = new ShapeRenderer();
+            shapeRenderer.begin(ShapeRenderer.ShapeType.Filled); // Or ShapeType.Line for an outline
+            shapeRenderer.setColor(Color.BLUE); // Set the color of the rectangle
+            shapeRenderer.rect(collisionRectangle.x, collisionRectangle.y, collisionRectangle.width, collisionRectangle.height);
+            shapeRenderer.end();
+        }
+
     }
 
 

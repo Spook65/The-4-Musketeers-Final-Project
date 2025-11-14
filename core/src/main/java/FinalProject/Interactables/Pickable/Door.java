@@ -55,9 +55,8 @@ public class Door implements Interactable, Pickable, ActionListener {
         } else {
             SoundManager.play("unlocked_door");
             if (this.gameScreen == null){
-                int number = MathUtils.random(3);
-                GameScreen newScreen = new GameScreen(player.getGameScreen().getGame(),new TmxMapLoader().load("TiledMaps/common_room_" + number + ".tmx"));
-                this.gameScreen = newScreen;
+                int number = MathUtils.random(1, 4);
+                this.gameScreen = new GameScreen(player.getGameScreen().getGame(),new TmxMapLoader().load("TiledMaps/common_room_" + number + ".tmx"));
                 player.getGameScreen().setGameScreen(this.gameScreen);
             } else {
                 player.getGameScreen().setGameScreen(this.gameScreen);

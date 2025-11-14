@@ -17,43 +17,43 @@ public class LootTableManager {
             new LootItem(
             "Diamond Gold Ring",
             MaterialType.GOLD,
-            10,
+            35,
             0.1f,
             2,
             1, 1,
-            0, 0));
+            450, 1200));
         commonLootTable.addItem(
             new LootItem(
                 "Emerald Gold Ring",
                 MaterialType.GOLD,
-                10,
+                25,
                 0.1f,
                 2,
                 1, 1,
-                0, 0));
+                600, 1500));
         commonLootTable.addItem(
             new LootItem(
                 "Saphire Gold Ring",
                 MaterialType.GOLD,
-                10,
+                15,
                 0.1f,
                 2,
                 1, 1,
-                0, 0));
+                500, 1000));
         commonLootTable.addItem(
             new LootItem(
                 "Ruby Gold Ring",
                 MaterialType.GOLD,
-                10,
+                5,
                 0.1f,
                 2,
                 1, 1,
-                0, 0));
+                580, 1800));
         commonLootTable.addItem(
             new LootItem(
                 "Gold Ring",
                 MaterialType.GOLD,
-                11,
+                45,
                 0.1f,
                 2,
                 1, 1,

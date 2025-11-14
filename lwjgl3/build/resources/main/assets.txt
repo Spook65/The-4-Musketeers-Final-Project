@@ -2455,10 +2455,13 @@ Textures/User_Interface/Buttons/UI-99.png
 Textures/User_Interface/Buttons/_Template.png
 TiledMaps/11_Camping_48x48.png
 TiledMaps/12_Kitchen_48x48.png
+TiledMaps/17_Garden_48xx48.png
 TiledMaps/1_Generic_48x48.png
 TiledMaps/1_Terrains_and_Fences_48x48.png
+TiledMaps/23_MIlitary_Base_48x48.png
 TiledMaps/2_LivingRoom_48x48.png
 TiledMaps/4_Bedroom_48x48.png
+TiledMaps/4_Generic_Buildings_48x48.png
 TiledMaps/Generic_Home_1_preview_48x48.png
 TiledMaps/Room_Builder_3d_walls_48x48.png
 TiledMaps/Room_Builder_Floor_Shadows_48x48.png
@@ -2472,6 +2475,7 @@ TiledMaps/Tileset_4_MV.png
 TiledMaps/common_room_1.tmx
 TiledMaps/common_room_2.tmx
 TiledMaps/common_room_3.tmx
+TiledMaps/common_room_4.tmx
 TiledMaps/rural.tmx
 UI-23.png
 UI-72.png
