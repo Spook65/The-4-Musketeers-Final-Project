@@ -14,7 +14,7 @@ public class LootNode implements Interactable {
     Rectangle rectangle;
     LootTable lootTable;
     ContainerType containerType;
-    Texture texture;
+    Item item;
     boolean taken;
 
     public LootNode(Rectangle bounds, String containerType){
@@ -23,12 +23,11 @@ public class LootNode implements Interactable {
         this.rectangle.y = rectangle.y - 8;
         this.taken = false;
 
-        this.texture = TextureManager.get("pizza");
-
         switch (containerType){
             case "common":
                 this.containerType = ContainerType.COMMON;
                 this.lootTable = LootTableManager.get("commonLootTable");
+                item = lootTable.rollItem();
                 break;
 
             case "rare":
@@ -70,7 +69,7 @@ public class LootNode implements Interactable {
     public void draw(SpriteBatch spritebatch){
         if (!this.taken){
             // Spawned Loot has not been taken.
-            spritebatch.draw(this.texture, this.rectangle.x, this.rectangle.y);
+            spritebatch.draw(this.item.getTexture(), this.rectangle.x, this.rectangle.y, 30, 30);
         }
     }
 

@@ -57,7 +57,7 @@ public class Player implements Character {
 
         this.inventory = new Inventory(20);
 
-        String characterModel = "Amanda";   // Easy way to change characterModel.
+        String characterModel = "B Han";   // Easy way to change characterModel.
         this.idleAnimationUp = AnimationManager.get(characterModel + ".standing.up");
         this.idleAnimationRight = AnimationManager.get(characterModel + ".standing.right");
         this.idleAnimationLeft = AnimationManager.get(characterModel + ".standing.left");
