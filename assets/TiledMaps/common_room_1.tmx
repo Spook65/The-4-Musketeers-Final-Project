@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="27" height="20" tilewidth="48" tileheight="48" infinite="0" nextlayerid="17" nextobjectid="114">
+<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="27" height="20" tilewidth="48" tileheight="48" infinite="0" nextlayerid="18" nextobjectid="142">
  <tileset firstgid="1" name="Generic_Home_1_preview_48x48" tilewidth="48" tileheight="48" tilecount="182" columns="14">
   <image source="Generic_Home_1_preview_48x48.png" trans="ff00ff" width="672" height="642"/>
  </tileset>
@@ -266,7 +266,7 @@
   <object id="73" x="190" y="125.667" width="18.6667" height="512.667"/>
   <object id="74" x="194" y="625.667" width="700" height="12"/>
   <object id="75" x="573.333" y="596.667" width="94" height="30.6667"/>
-  <object id="76" x="308" y="356.667" width="96" height="192.667"/>
+  <object id="76" x="314.25" y="364.917" width="83.5" height="179.167"/>
   <object id="77" x="242" y="572.667" width="37.3333" height="32.6667"/>
   <object id="78" x="239.333" y="184" width="62" height="91.3333"/>
   <object id="79" x="238" y="164" width="27.3333" height="18"/>
@@ -300,5 +300,35 @@
   <object id="111" x="775" y="919.167" width="37" height="22.5"/>
   <object id="112" x="797" y="905.167" width="32" height="21.5"/>
   <object id="113" x="810.5" y="895.167" width="14.5" height="10"/>
+  <object id="117" x="334.75" y="544.417" width="42" height="14.75"/>
+  <object id="118" x="397.75" y="502.417" width="13.75" height="31.75"/>
+  <object id="119" x="410.5" y="493.167" width="11.5" height="41"/>
+  <object id="120" x="300.75" y="503.667" width="13.5" height="31.75"/>
+  <object id="121" x="290.25" y="489.917" width="10.25" height="45.25"/>
+  <object id="122" x="293" y="535.667" width="11.25" height="5.75"/>
+  <object id="123" x="338.5" y="560.667" width="11.75" height="6.25"/>
+  <object id="124" x="362" y="561.667" width="12.5" height="6"/>
+  <object id="125" x="407.5" y="534.917" width="11" height="6.5"/>
+  <object id="126" x="399.75" y="407.167" width="12" height="32.5"/>
+  <object id="127" x="410" y="393.667" width="11.75" height="45.75"/>
+  <object id="128" x="406.5" y="438.667" width="12" height="6.75"/>
+  <object id="129" x="301.5" y="406.917" width="11.5" height="32.5"/>
+  <object id="130" x="290" y="397.917" width="11.5" height="41.75"/>
+  <object id="131" x="292.5" y="439.917" width="13" height="5.5"/>
+  <object id="132" x="334.75" y="343.667" width="42" height="21.25"/>
+ </objectgroup>
+ <objectgroup color="#ffff00" id="17" name="Lootables">
+  <object id="114" name="loot_node" type="loot_node" x="626.75" y="594" width="42.75" height="23"/>
+  <object id="115" name="loot_box" type="common" x="582.5" y="339.5" width="84.5" height="18"/>
+  <object id="116" name="loot_node" type="loot_node" x="315" y="447.5" width="21.75" height="47.75"/>
+  <object id="133" name="loot_node" type="loot_node" x="383" y="446.25" width="22.25" height="48"/>
+  <object id="134" name="loot_box" type="common" x="251.5" y="565.75" width="28" height="8.25"/>
+  <object id="135" name="loot_node" type="loot_node" x="1058.25" y="594" width="43.25" height="24.5"/>
+  <object id="136" name="loot_node" type="loot_node" x="1067" y="340.25" width="16.5" height="38"/>
+  <object id="137" name="loot_box" type="common" x="1171.5" y="338.75" width="8.5" height="92.75"/>
+  <object id="138" name="loot_box" type="common" x="821.5" y="120.25" width="129.75" height="62.25"/>
+  <object id="139" name="loot_box" type="common" x="575.75" y="152.75" width="48.25" height="31.25"/>
+  <object id="140" name="loot_box" type="common" x="1112.75" y="272.75" width="41" height="24"/>
+  <object id="141" name="loot_node" type="loot_node" x="1070.55" y="438.364" width="12.3636" height="35.8182"/>
  </objectgroup>
 </map>
