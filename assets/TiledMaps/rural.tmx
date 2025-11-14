@@ -224,12 +224,12 @@
   <object id="79" name="Player Spawn" x="609.455" y="912.164" width="34.3071" height="40.3613"/>
  </objectgroup>
  <objectgroup color="#ff00ff" id="9" name="Doors" class="House_Door">
-  <object id="151" x="189.273" y="804.727" width="53.4545" height="55.4545"/>
-  <object id="152" x="918.25" y="707.75" width="80.75" height="60.5"/>
-  <object id="153" x="855.25" y="132.25" width="65.75" height="77.75"/>
-  <object id="154" x="333" y="174.114" width="53.25" height="65.25"/>
+  <object id="151" type="House_Door" x="189.273" y="804.727" width="53.4545" height="55.4545"/>
+  <object id="152" type="House_Door" x="918.25" y="707.75" width="80.75" height="60.5"/>
+  <object id="153" type="House_Door" x="855.25" y="132.25" width="65.75" height="77.75"/>
+  <object id="154" type="House_Door" x="333" y="174.114" width="53.25" height="65.25"/>
  </objectgroup>
- <objectgroup color="#00ffff" id="5" name="Collisions">
+ <objectgroup color="#00ffff" id="5" name="Collisions" visible="0">
   <object id="82" x="48" y="2" width="48.6667" height="238"/>
   <object id="83" x="96" y="144" width="97.3333" height="96.178"/>
   <object id="84" x="193.333" y="144" width="52" height="96.1174"/>
