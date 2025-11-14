@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="27" height="20" tilewidth="48" tileheight="48" infinite="0" nextlayerid="10" nextobjectid="4">
+<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="27" height="20" tilewidth="48" tileheight="48" infinite="0" nextlayerid="10" nextobjectid="5">
  <tileset firstgid="1" name="1_Generic_48x48" tilewidth="48" tileheight="48" tilecount="1248" columns="16">
   <image source="1_Generic_48x48.png" trans="ff00ff" width="768" height="3744"/>
  </tileset>
@@ -72,7 +72,9 @@
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 </data>
  </layer>
- <objectgroup id="9" name="Player"/>
+ <objectgroup id="9" name="Player">
+  <object id="4" name="Player Spawn" x="621.125" y="816" width="51" height="14"/>
+ </objectgroup>
  <objectgroup id="8" name="Doors">
   <object id="1" type="Exit_Door" x="528" y="829.818" width="240" height="33.8182"/>
   <object id="2" type="Kitchen_Door" x="720" y="453.25" width="48.125" height="74.2083"/>
