@@ -1,10 +1,32 @@
 {
   "textures": {
-    "character3": "Character_Generator/0_Premade_Characters/48x48/Premade_Character_48x48_03.png",
+    "character3": "Characters/character3.png",
     "Amanda": "Characters/Amanda.png",
+    "B Han": "Characters/B Han.png",
+    "Bill Kirkland": "Characters/Bill Kirkland.png",
+    "Budah B Withu": "Characters/Budah B Withu.png",
+    "Colonel Chicken": "Characters/Colonel Chicken.png",
+    "Cop": "Characters/Cop.png",
+    "Damian Wayne": "Characters/Damian Wayne.png",
+    "Fardeen Yager": "Characters/Fardeen Yager.png",
+    "Heisenberg": "Characters/Heisenberg.png",
+    "Majin Who": "Characters/Majin Who.png",
+    "Phun Winning": "Characters/Phun Winning.png",
+    "Sprinkly": "Characters/Sprinkly.png",
+    "Sum Ting Wong": "Characters/Sum Ting Wong.png",
+    "YN": "Characters/YN.png",
     "Mr.Moncler": "Characters/Mr.Moncler.png",
     "pizza": "Textures/Pizza.png",
-    "ui": "Textures/Inventory.png"
+    "Inventory": "Textures/Inventory.png",
+
+    "diamond gold ring": "Textures/Items/diamond gold ring.png",
+    "gold ring": "Textures/Items/gold ring.png",
+    "diamond silver ring": "Textures/Items/diamond silver ring.png",
+    "saphire gold ring": "Textures/Items/saphire gold ring.png",
+    "emerald gold ring": "Textures/Items/emerald gold ring.png",
+    "ruby gold ring": "Textures/Items/ruby gold ring.png",
+    "MainScreenBG": "MainScreenBG.png"
+
   },
   "buttons": {
     "pattern": "Textures/User_Interface/Buttons/UI-%d.png",
