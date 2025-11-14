@@ -21,9 +21,12 @@
 
     "diamond gold ring": "Textures/Items/diamond gold ring.png",
     "gold ring": "Textures/Items/gold ring.png",
+    "diamond silver ring": "Textures/Items/diamond silver ring.png",
     "saphire gold ring": "Textures/Items/saphire gold ring.png",
     "emerald gold ring": "Textures/Items/emerald gold ring.png",
-    "ruby gold ring": "Textures/Items/ruby gold ring.png"
+    "ruby gold ring": "Textures/Items/ruby gold ring.png",
+    "MainScreenBG": "MainScreenBG.png"
+
   },
   "buttons": {
     "pattern": "Textures/User_Interface/Buttons/UI-%d.png",
