@@ -25,7 +25,9 @@
     "saphire gold ring": "Textures/Items/saphire gold ring.png",
     "emerald gold ring": "Textures/Items/emerald gold ring.png",
     "ruby gold ring": "Textures/Items/ruby gold ring.png",
-    "MainScreenBG": "MainScreenBG.png"
+    "MainScreenBG": "MainScreenBG.png",
+    "Xicon":  "X.png",
+    "LoadingScreenBG": "Loading Screen BG.png"
 
   },
   "buttons": {
