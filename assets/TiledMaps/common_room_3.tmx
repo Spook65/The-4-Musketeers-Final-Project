@@ -233,7 +233,7 @@
   <object id="67" name="loot_box" type="common" x="269.818" y="722.909" width="12.7273" height="3.09091"/>
   <object id="68" name="loot_box" type="common" x="246.364" y="734.545" width="12.1818" height="6.18182"/>
   <object id="69" name="loot_node" type="loot_node" x="411.273" y="542" width="20.9091" height="34.7273"/>
-  <object id="70" name="loot_node" type="loot_node" x="479.091" y="479.455" width="21.6364" height="21.8182"/>
+  <object id="70" name="loot_node" type="loot_node" x="477.591" y="465.455" width="21.6364" height="21.8182"/>
   <object id="85" name="loot_box" type="common" x="239.636" y="336.364" width="96.7273" height="27.0909"/>
   <object id="86" name="loot_box" type="common" x="479.636" y="336.545" width="96.5455" height="27.2727"/>
   <object id="87" name="loot_node" type="loot_node" x="1206.5" y="279" width="34.5" height="19.75"/>

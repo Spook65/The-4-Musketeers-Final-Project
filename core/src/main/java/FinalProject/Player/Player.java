@@ -57,9 +57,9 @@ public class Player implements Character {
         updateStats(); // Update player's stats to the player class.
 
         this.inventory = new Inventory(50.0f);
-        this.inventoryUI = new InventoryUI(inventory); 
-        
-        String characterModel = "B Han";   // Easy way to change characterModel.
+        this.inventoryUI = new InventoryUI(inventory);
+
+        String characterModel = "Heisenberg";   // Easy way to change characterModel.
         this.idleAnimationUp = AnimationManager.get(characterModel + ".standing.up");
         this.idleAnimationRight = AnimationManager.get(characterModel + ".standing.right");
         this.idleAnimationLeft = AnimationManager.get(characterModel + ".standing.left");
@@ -82,7 +82,7 @@ public class Player implements Character {
     }
 
     public void draw(SpriteBatch spriteBatch){
-        TextureRegion frame = animation.getKeyFrame(stateTime * (stats.getDexterity() / 5f + 1), true);
+        TextureRegion frame = animation.getKeyFrame(stateTime * (stats.getDexterity() / 10f + 1), true);
         spriteBatch.draw(frame, this.position.x, this.position.y);
 
         Boolean testing = false;
@@ -254,7 +254,7 @@ public class Player implements Character {
     public Inventory getInventory() {
         return inventory;
     }
-    
+
     public InventoryUI getInventoryUI() {
         return inventoryUI;
     }

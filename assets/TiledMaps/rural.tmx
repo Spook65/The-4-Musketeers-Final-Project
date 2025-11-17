@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="27" height="20" tilewidth="48" tileheight="48" infinite="0" nextlayerid="19" nextobjectid="162">
+<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="27" height="20" tilewidth="48" tileheight="48" infinite="0" nextlayerid="19" nextobjectid="165">
  <tileset firstgid="1" name="Terrain" tilewidth="48" tileheight="48" tilecount="2176" columns="32">
   <image source="1_Terrains_and_Fences_48x48.png" trans="ff00ff" width="1536" height="3264"/>
  </tileset>
@@ -131,7 +131,7 @@
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,2754,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
@@ -210,7 +210,11 @@
 4061,4062,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4285,4286,0,0,0
 </data>
  </layer>
- <objectgroup color="#ffff00" id="6" name="Lootables"/>
+ <objectgroup color="#ffff00" id="6" name="Lootables">
+  <object id="162" type="common" x="674.667" y="720" width="42.6667" height="46.6667"/>
+  <object id="163" type="loot_node" x="560" y="565.333" width="42.6667" height="40"/>
+  <object id="164" type="loot_node" x="645.333" y="522.667" width="42.6667" height="42.6667"/>
+ </objectgroup>
  <objectgroup id="10" name="Characters">
   <object id="76" name="Mr.Moncler" x="504" y="229.083" width="48" height="45.3333"/>
  </objectgroup>

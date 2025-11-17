@@ -9,6 +9,7 @@ import FinalProject.Player.Player;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.math.Vector2;
 
 public class LootNode implements Interactable {
     Rectangle rectangle;
@@ -79,7 +80,11 @@ public class LootNode implements Interactable {
     public void draw(SpriteBatch spritebatch){
         if (!this.taken && item != null){
             // Spawned Loot has not been taken.
-            spritebatch.draw(this.item.getTexture(), this.rectangle.x, this.rectangle.y, 30, 30);
+            Vector2 spawnLocation = new Vector2();
+            this.rectangle.getCenter(spawnLocation);
+            spawnLocation = spawnLocation.add(new Vector2(-8, -5));
+
+            spritebatch.draw(this.item.getTexture(), spawnLocation.x, spawnLocation.y, 30, 30);
         }
     }
 
