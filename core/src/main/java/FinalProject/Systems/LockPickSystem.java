@@ -43,7 +43,7 @@ public final class LockPickSystem {
         active.timer += delta;
 
         // Example: every 1 second, increase progress a bit
-        if (active.timer >= 1f) {
+        if (active.timer >= 0.8f) {
             // Reset the timer
             active.timer = 0f;
 

@@ -1,26 +1,25 @@
 package FinalProject.Interactables.Pickable;
 
 import FinalProject.Interactables.Interactable;
+import FinalProject.Managers.SoundManager;
+import FinalProject.Player.Player;
 import FinalProject.Screens.GameScreen;
 import FinalProject.Systems.LockPickSystem;
-import FinalProject.Managers.SoundManager;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Rectangle;
-import FinalProject.Player.Player;
+import com.badlogic.gdx.math.Vector2;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-public class Door implements Interactable, Pickable, ActionListener {
+public class RoomDoor implements Interactable, Pickable, ActionListener {
     private Rectangle rectangle;
-    private GameScreen gameScreen;
     private boolean isLocked;
     private float lockLevel;
 
-    public Door(Rectangle rectangle){
+    public RoomDoor(Rectangle rectangle){
         this.rectangle = rectangle;
         this.lockLevel = 3f;
 
@@ -49,17 +48,15 @@ public class Door implements Interactable, Pickable, ActionListener {
     }
     @Override
     public void interact(Player player) {
+        float doorYPos = this.rectangle.y;
         if (isLocked) {
             SoundManager.play("locked_door");
             LockPickSystem.start(player, this);
         } else {
-            SoundManager.play("unlocked_door");
-            if (this.gameScreen == null){
-                int number = MathUtils.random(1, 4);
-                this.gameScreen = new GameScreen(player.getGameScreen().getGame(),new TmxMapLoader().load("TiledMaps/common_room_" + number + ".tmx"));
-                player.getGameScreen().setGameScreen(this.gameScreen);
-            } else {
-                player.getGameScreen().setGameScreen(this.gameScreen);
+            if (player.getPosition().y > doorYPos) {
+                player.getPosition().y += 30;
+            } else if (player.getPosition().y < doorYPos) {
+                player.getPosition().y -= 30;
             }
         }
     }
