@@ -39,7 +39,6 @@ public class GameScreen implements Screen{
     private final NpcManager npcManager;
     private final PlayerSpawnManager playerSpawnManager;
     private final InteractableManager interactableManager;
-    private final InventoryUI inventoryUI;
     private float stateTime = 0f;
 
     private Array<Bullet> bullets;
@@ -72,7 +71,6 @@ public class GameScreen implements Screen{
             interactableManager.addInteractable(npc);
         }
 
-        inventoryUI = new InventoryUI(player.getInventory());
     }
 
     @Override
@@ -148,8 +146,8 @@ public class GameScreen implements Screen{
 
         if (UserInputs.isInventoryTogglePressed()) {
             System.out.println("I key pressed");
-            inventoryUI.toggle();
-            System.out.println("Inventory visible: " + inventoryUI.isVisible());
+            player.getInventoryUI().toggle();
+            System.out.println("Inventory visible: " + player.getInventoryUI().isVisible());
         }
     }
     public void draw() {
@@ -166,12 +164,12 @@ public class GameScreen implements Screen{
         for (Bullet bullet : bullets){
             bullet.draw(spriteBatch);
         }
-        inventoryUI.draw(spriteBatch);
+        player.getInventoryUI().draw(spriteBatch);
     }
     @Override
     public void dispose() {
         spriteBatch.dispose();
-        inventoryUI.dispose();
+        player.getInventoryUI().dispose();
         LootSearchSystem.dispose();
         UIUtilities.dispose();
         PlayerStatsIO.save(this.player.getStats());

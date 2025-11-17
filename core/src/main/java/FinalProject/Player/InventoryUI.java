@@ -65,7 +65,12 @@ public class InventoryUI {
         font.draw(batch, "INVENTORY", boxX + 190, boxY + boxHeight - 50);
 
         font.getData().setScale(1.2f);
-        font.draw(batch, "Coins: " + inventory.getCoins(), boxX + 200, boxY + boxHeight - 75);
+        font.draw(batch, "Coins: " + inventory.getCoins(), boxX + 180, boxY + boxHeight - 75);
+        
+        // Display weight information
+        String weightText = String.format("Weight: %.1f / %.1f", 
+            inventory.getCurrentWeight(), inventory.getMaxWeight());
+        font.draw(batch, weightText, boxX + 180, boxY + boxHeight - 100);
 
         Array<Item> items = inventory.getItems();
 
@@ -74,41 +79,43 @@ public class InventoryUI {
         int startX = (int) (boxX + paddingX);
         int startY = (int) (boxY + boxHeight - paddingY);
 
-        int rows = (int) Math.ceil(inventory.getMaxSlots() / (float) slotsPerRow);
-
+        // Calculate rows dynamically based on actual item count
+        int itemCount = items.size;
+        int rows = (int) Math.ceil(itemCount / (float) slotsPerRow);
+        
+        // Draw only the slots needed for items
         for (int r = 0; r < rows; r++) {
             for (int c = 0; c < slotsPerRow; c++) {
                 int slotIndex = r * slotsPerRow + c;
-                if (slotIndex >= inventory.getMaxSlots()) break;
+                if (slotIndex >= itemCount) break;
 
                 float slotX = startX + c * (slotSize + slotSpacing);
                 float slotY = startY - r * (slotSize + slotSpacing);
 
                 batch.draw(emptySlot, slotX, slotY, slotSize, slotSize);
 
-                if (slotIndex < items.size) {
-                    Item item = items.get(slotIndex);
-                    Texture itemTexture = TextureManager.get(item.getName());
+                Item item = items.get(slotIndex);
+                Texture itemTexture = TextureManager.get(item.getName().toLowerCase());
 
-                    if (itemTexture != null) {
-                        float iconPadding = 10;
-                        batch.draw(itemTexture,
-                            slotX + iconPadding,
-                            slotY + iconPadding,
-                            slotSize - iconPadding * 2,
-                            slotSize - iconPadding * 2);
-                    }
+                if (itemTexture != null) {
+                    float iconPadding = 10;
+                    batch.draw(itemTexture,
+                        slotX + iconPadding,
+                        slotY + iconPadding,
+                        slotSize - iconPadding * 2,
+                        slotSize - iconPadding * 2);
+                }
 
-                    if (item.getAmount() > 1) {
-                        font.getData().setScale(1.0f);
-                        font.setColor(new Color(1f, 0.9f, 0.5f, 1f)); // Gold color
-                        font.draw(batch, "x" + item.getAmount(), slotX + 5, slotY + 20);
-                        font.getData().setScale(1.2f);
-                        font.setColor(Color.WHITE);
-                    }
+                if (item.getAmount() > 1) {
+                    font.getData().setScale(1.0f);
+                    font.setColor(new Color(1f, 0.9f, 0.5f, 1f));
+                    font.draw(batch, "x" + item.getAmount(), slotX + 5, slotY + 20);
+                    font.getData().setScale(1.2f);
+                    font.setColor(Color.WHITE);
                 }
             }
         }
+        
         font.getData().setScale(1.0f);
         font.setColor(new Color(0.8f, 0.8f, 0.8f, 1f));
         font.draw(batch, "Press I to close", boxX + 200, boxY + 40);

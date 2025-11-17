@@ -25,6 +25,7 @@ public class Player implements Character {
     private final Rectangle collisionRectangle;
     private final Inventory inventory;
     private final PlayerStats stats;
+    private final InventoryUI inventoryUI;
 
     private Animation<TextureRegion> animation;
     private final Animation<TextureRegion> idleAnimationUp;
@@ -55,8 +56,9 @@ public class Player implements Character {
         this.stats = PlayerStatsIO.load();
         updateStats(); // Update player's stats to the player class.
 
-        this.inventory = new Inventory(20);
-
+        this.inventory = new Inventory(50.0f);
+        this.inventoryUI = new InventoryUI(inventory); 
+        
         String characterModel = "B Han";   // Easy way to change characterModel.
         this.idleAnimationUp = AnimationManager.get(characterModel + ".standing.up");
         this.idleAnimationRight = AnimationManager.get(characterModel + ".standing.right");
@@ -251,6 +253,10 @@ public class Player implements Character {
 
     public Inventory getInventory() {
         return inventory;
+    }
+    
+    public InventoryUI getInventoryUI() {
+        return inventoryUI;
     }
 
     public boolean isMoving(){

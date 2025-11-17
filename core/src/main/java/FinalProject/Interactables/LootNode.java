@@ -32,10 +32,18 @@ public class LootNode implements Interactable {
 
             case "rare":
                 this.containerType = ContainerType.RARE;
+                this.lootTable = LootTableManager.get("rareLootTable");
+                if (this.lootTable != null) {
+                    item = lootTable.rollItem();
+                }
                 break;
 
             case "legendary":
                 this.containerType = ContainerType.LEGENDARY;
+                this.lootTable = LootTableManager.get("legendaryLootTable");
+                if (this.lootTable != null) {
+                    item = lootTable.rollItem();
+                }
                 break;
 
             default:
@@ -57,17 +65,19 @@ public class LootNode implements Interactable {
 
     @Override
     public void interact(Player player){
-        if (!taken){
-            this.taken = true;
-            Item item = lootTable.rollItem();
-
-            System.out.println("Chest opened! Dropping loot from: " + item.getName());
+        if (!taken && item != null){
+            if (player.getInventory().addItem(item)) {
+                this.taken = true;
+                System.out.println("Picked up: " + item.getName() + " (Weight: " + item.getItemWeight() + "g)");
+            } else {
+                System.out.println("Cannot pick up " + item.getName() + " - inventory too heavy!");
+            }
         }
     }
 
     @Override
     public void draw(SpriteBatch spritebatch){
-        if (!this.taken){
+        if (!this.taken && item != null){
             // Spawned Loot has not been taken.
             spritebatch.draw(this.item.getTexture(), this.rectangle.x, this.rectangle.y, 30, 30);
         }

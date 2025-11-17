@@ -5,27 +5,40 @@ import com.badlogic.gdx.utils.Array;
 
 public class Inventory {
     private final Array<Item> items;
-    private final int maxSlots;
+    private final float maxWeight;
+    private float currentWeight;
     private int coins;
 
-    public Inventory(int maxSlots) {
-        this.maxSlots = maxSlots;
+    public Inventory(float maxWeight) {
+        this.maxWeight = maxWeight;
         this.items = new Array<>();
-        this.coins = 0; 
+        this.coins = 0;
+        this.currentWeight = 0f;
     }
 
     public boolean addItem(Item item) {
-        if (items.size < maxSlots) {
+        float totalWeight = item.getItemWeight() * item.getAmount();
+        
+        if (currentWeight + totalWeight <= maxWeight) {
             items.add(item);
-            System.out.println("Added " + item.getName() + " to inventory");
+            currentWeight += totalWeight;
+            System.out.println("Added " + item.getName() + " to inventory. Weight: " + totalWeight);
             return true;
         }
-        System.out.println("Inventory full!");
+        
+        System.out.println("Inventory too heavy! Need " + totalWeight + " weight, only have " + (maxWeight - currentWeight) + " available.");
         return false;
     }
 
+    public boolean canAddItem(Item item) {
+        float totalWeight = item.getItemWeight() * item.getAmount();
+        return currentWeight + totalWeight <= maxWeight;
+    }
+
     public void removeItem(Item item) {
-        items.removeValue(item, true);
+        if (items.removeValue(item, true)) {
+            currentWeight -= item.getItemWeight() * item.getAmount();
+        }
     }
 
     public void addCoins(int amount) {
@@ -52,7 +65,15 @@ public class Inventory {
         return items.size;
     }
 
-    public int getMaxSlots() {
-        return maxSlots;
+    public float getMaxWeight() {
+        return maxWeight;
+    }
+
+    public float getCurrentWeight() {
+        return currentWeight;
+    }
+
+    public float getAvailableWeight() {
+        return maxWeight - currentWeight;
     }
 }
