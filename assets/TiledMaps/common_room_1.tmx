@@ -251,7 +251,7 @@
  </objectgroup>
  <objectgroup color="#aa55ff" id="13" name="Doors">
   <object id="2" type="Exit_Door" x="860.046" y="915.87" width="195.386" height="41.8684"/>
-  <object id="57" type="Room_Door" x="864.307" y="435.066" width="48.386" height="41.8684"/>
+  <object id="57" type="Room_Door" x="864.307" y="382.733" width="48.386" height="95.3267"/>
  </objectgroup>
  <objectgroup color="#00ffff" id="16" name="Collisions" offsetx="4" offsety="1.33333">
   <object id="62" x="742" y="770" width="22.6667" height="188.667"/>
