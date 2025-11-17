@@ -163,6 +163,16 @@ public class Player implements Character {
         this.speed = speed;
     }
 
+    public void move(Vector2 amount) {
+        // Save old position
+        float oldX = position.x;
+        float oldY = position.y;
+
+        // Move
+        position.add(amount);
+        collisionRectangle.setPosition(position.x, position.y);
+    }
+
     public void move(Vector2 direction, float speed, float delta) {
         float maxMoveSpeed = 200f; // units per second
 

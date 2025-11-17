@@ -54,9 +54,9 @@ public class RoomDoor implements Interactable, Pickable, ActionListener {
             LockPickSystem.start(player, this);
         } else {
             if (player.getPosition().y > doorYPos) {
-                player.getPosition().y += 30;
+                player.move(new Vector2(0, -150));
             } else if (player.getPosition().y < doorYPos) {
-                player.getPosition().y -= 30;
+                player.move(new Vector2(0, 150));
             }
         }
     }
