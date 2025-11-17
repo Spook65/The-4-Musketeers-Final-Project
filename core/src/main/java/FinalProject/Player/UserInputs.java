@@ -7,6 +7,9 @@ public class UserInputs {
     public static boolean isUpPressed() {
         return Gdx.input.isKeyPressed(Input.Keys.W) || Gdx.input.isKeyPressed(Input.Keys.UP);
     }
+    public static boolean isEscapePressed() {
+        return Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.ESCAPE);
+    }
     public static boolean isDownPressed(){
         return Gdx.input.isKeyPressed(Input.Keys.S) || Gdx.input.isKeyPressed(Input.Keys.DOWN);
     }
