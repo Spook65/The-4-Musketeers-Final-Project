@@ -12,8 +12,10 @@ import FinalProject.Systems.LootSearchSystem;
 import FinalProject.UIUtilities;
 import com.badlogic.gdx.Game;
 import FinalProject.Player.UserInputs;
-import FinalProject.Player.InventoryUI;
+// import FinalProject.Player.InventoryUI; // no longer used directly
 import com.badlogic.gdx.Screen;
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -43,6 +45,10 @@ public class GameScreen implements Screen{
 
     private Array<Bullet> bullets;
 
+    // Pause menu
+    private boolean paused = false;
+    private PauseMenu pauseMenu;
+
     public GameScreen(Game game, TiledMap tiledMap) {
         this.game = game;
         this.tiledMap = tiledMap;
@@ -71,6 +77,8 @@ public class GameScreen implements Screen{
             interactableManager.addInteractable(npc);
         }
 
+        // Create pause menu overlay (uses same camera)
+        this.pauseMenu = new PauseMenu((FinalProject.Main) game, camera);
     }
 
     @Override
@@ -85,23 +93,36 @@ public class GameScreen implements Screen{
     // The render function is basically your while loop.
     @Override
     public void render(float delta) {
-        update(delta);
 
-        // Clear screen first
+        // Toggle pause with ESC (no flicker: justPressed)
+        if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
+            paused = !paused;
+        }
+
+        // If not paused, run normal game logic
+        if (!paused) {
+            update(delta);
+        }
+
+        // Always draw the game world (so it shows behind the pause menu)
         ScreenUtils.clear(Color.BLACK);
 
-        // Update camera
         camera.update();
-
-        // Render tilemap
         renderer.setView(camera);
         renderer.render();
 
-        // Render your game objects
         spriteBatch.setProjectionMatrix(camera.combined);
         spriteBatch.begin();
         draw();
         spriteBatch.end();
+
+        // If paused, draw pause overlay + menu on top
+        if (paused) {
+            boolean closeRequested = pauseMenu.render();
+            if (closeRequested) {
+                paused = false; // X clicked → resume
+            }
+        }
     }
 
     public void resize(int width, int height) {
