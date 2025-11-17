@@ -173,7 +173,7 @@
  </objectgroup>
  <objectgroup color="#aa55ff" id="10" name="Doors">
   <object id="2" type="Exit_Door" x="337.333" y="866.667" width="93.3333" height="41.3333"/>
-  <object id="6" type="Room_Door" x="574.667" y="391.333" width="50" height="36.6667"/>
+  <object id="6" type="Room_Door" x="574.667" y="284.788" width="50" height="143.212"/>
  </objectgroup>
  <objectgroup color="#55ffff" id="8" name="Collisions">
   <object id="3" x="431.333" y="865.333" width="112.667" height="43.3333"/>
