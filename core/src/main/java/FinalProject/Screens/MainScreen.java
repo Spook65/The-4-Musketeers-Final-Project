@@ -12,6 +12,8 @@ import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 
+import com.badlogic.gdx.graphics.Pixmap;
+
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -33,6 +35,8 @@ public class MainScreen implements Screen {
 
     private Texture background;
 
+    // Pixel texture used for drawing UI backgrounds
+    private Texture pixel;
 
     // Buttons
     private Rectangle startBounds;
@@ -57,7 +61,18 @@ public class MainScreen implements Screen {
         camera.setToOrtho(false, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         batch = new SpriteBatch();
 
-        background   = TextureManager.get("MainScreenBG");
+        background = TextureManager.get("MainScreenBG");
+
+        // 🔥 CREATE 1×1 WHITE PIXEL IF NOT EXISTS
+        if (TextureManager.get("pixel") == null) {
+            Pixmap pm = new Pixmap(1, 1, Pixmap.Format.RGBA8888);
+            pm.setColor(Color.WHITE);
+            pm.fill();
+            pixel = new Texture(pm);
+            pm.dispose();
+        } else {
+            pixel = TextureManager.get("pixel");
+        }
 
         // Generate fonts
         FreeTypeFontGenerator generator =
@@ -128,42 +143,43 @@ public class MainScreen implements Screen {
         float ty = h * 0.82f;
         titleFont.draw(batch, layout, tx, ty);
 
-
-
-        drawButton("Start Game", startBounds, startScale, batch);
-        drawButton("Load Game", loadBounds, loadScale, batch);
-        drawButton("Settings", settingsBounds, settingsScale, batch);
-        drawButton("Exit", exitBounds, exitScale, batch);
-
+        drawButton("Start Game", startBounds, startScale);
+        drawButton("Load Game", loadBounds, loadScale);
+        drawButton("Settings", settingsBounds, settingsScale);
+        drawButton("Exit", exitBounds, exitScale);
 
         batch.end();
     }
 
-    private void drawButton(String text, Rectangle bounds, float scale, SpriteBatch batch) {
-        Texture base = TextureManager.get("UI-1");
-        Texture glow = TextureManager.get("UI-2");
+    // ----------------------------------------------------------
+    // 🔥 BUTTON RENDERING WITHOUT ANY UI PNGs
+    // Creates an embossed glossy look using pixel scaling + alpha
+    // ----------------------------------------------------------
+    private void drawButton(String text, Rectangle bounds, float scale) {
 
-        float cx = bounds.x + bounds.width/2f;
-        float cy = bounds.y + bounds.height/2f;
+        float cx = bounds.x + bounds.width / 2f;
+        float cy = bounds.y + bounds.height / 2f;
 
-        float width = bounds.width;
-        float height = bounds.height;
+        // Embossed background
+        batch.setColor(0.15f, 0.15f, 0.15f, 0.95f);
+        batch.draw(pixel, bounds.x, bounds.y, bounds.width, bounds.height);
 
-        // Glow effect strength
-        float glowAlpha = 0.15f + (scale - 1f) * 0.6f;
-        glowAlpha = Math.min(Math.max(glowAlpha, 0f), 0.5f);
+        // Top highlight
+        batch.setColor(1f, 1f, 1f, 0.2f);
+        batch.draw(pixel, bounds.x, bounds.y + bounds.height - 8, bounds.width, 8);
 
-        // Base
-        batch.setColor(1,1,1,1);
-        batch.draw(base, bounds.x, bounds.y, width, height);
+        // Hover glow effect
+        Vector3 mouse = new Vector3(Gdx.input.getX(), Gdx.input.getY(), 0);
+        camera.unproject(mouse);
 
-        // Glow
-        batch.setColor(1,1,1,glowAlpha);
-        batch.draw(glow, bounds.x - 6, bounds.y - 6, width + 12, height + 12);
-        batch.setColor(1,1,1,1);
+        if (bounds.contains(mouse.x, mouse.y)) {
+            batch.setColor(1f, 1f, 1f, 0.25f);
+            batch.draw(pixel, bounds.x - 6, bounds.y - 6, bounds.width + 12, bounds.height + 12);
+        }
+
+        batch.setColor(1, 1, 1, 1);
 
         GlyphLayout layout = new GlyphLayout(buttonFont, text);
-
         float textX = cx - layout.width * scale / 2f;
         float textY = cy + layout.height * scale / 2f;
 
@@ -220,5 +236,6 @@ public class MainScreen implements Screen {
         batch.dispose();
         titleFont.dispose();
         buttonFont.dispose();
+        if (pixel != null) pixel.dispose();
     }
 }
