@@ -12,7 +12,6 @@ import FinalProject.Systems.LootSearchSystem;
 import FinalProject.UIUtilities;
 import com.badlogic.gdx.Game;
 import FinalProject.Player.UserInputs;
-// import FinalProject.Player.InventoryUI; // no longer used directly
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
@@ -27,9 +26,11 @@ import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import FinalProject.Interactables.Interactable;
 
-public class GameScreen implements Screen{
+public class GameScreen implements Screen {
+
     private final Game game;
     private GameScreen previousGameScreen;
+
     private final Viewport viewport;
     private final SpriteBatch spriteBatch;
     private final TiledMap tiledMap;
@@ -41,72 +42,70 @@ public class GameScreen implements Screen{
     private final NpcManager npcManager;
     private final PlayerSpawnManager playerSpawnManager;
     private final InteractableManager interactableManager;
+
     private float stateTime = 0f;
 
     private Array<Bullet> bullets;
 
-    // Pause menu
+    // Pause system
     private boolean paused = false;
     private PauseMenu pauseMenu;
 
     public GameScreen(Game game, TiledMap tiledMap) {
         this.game = game;
         this.tiledMap = tiledMap;
+
         this.spriteBatch = new SpriteBatch();
         this.renderer = new OrthogonalTiledMapRenderer(tiledMap);
+
         this.interactableManager = new InteractableManager(tiledMap);
         this.npcManager = new NpcManager(tiledMap);
         this.playerSpawnManager = new PlayerSpawnManager(tiledMap);
         this.collisionManager = new CollisionManager(tiledMap);
         this.playerInteract = new PlayerInteract(interactableManager.getInteractables());
+
         this.bullets = new Array<>();
 
-        // Set Camera up for 2d tile map.
         this.camera = new OrthographicCamera();
         this.viewport = new FitViewport(1280, 960, camera);
-        this.camera.position.set(viewport.getWorldWidth() / 2f, viewport.getWorldHeight() / 2f, 0);
-        this.camera.position.set(0,0,0);
+        this.camera.position.set(0, 0, 0);
         this.camera.zoom = 1f;
         camera.update();
 
         this.player = new Player(playerSpawnManager.getPlayerSpawnPosition(), this, collisionManager);
         collisionManager.addDynamicCollidable(player);
 
-        for (Npc npc : npcManager.getNpcs().values()){
+        for (Npc npc : npcManager.getNpcs().values()) {
             collisionManager.addDynamicCollidable(npc);
             interactableManager.addInteractable(npc);
         }
-
-        // Create pause menu overlay (uses same camera)
-        this.pauseMenu = new PauseMenu((FinalProject.Main) game, camera);
     }
 
     @Override
     public void show() {
-        SoundManager.play("adventure_soundtrack");
 
+        SoundManager.play("adventure_soundtrack");
         UIUtilities.init(spriteBatch);
+
+        pauseMenu = new PauseMenu((FinalProject.Main) game, camera);
+
+        paused = false;
 
         System.out.println("GameScreen shown");
     }
 
-    // The render function is basically your while loop.
     @Override
     public void render(float delta) {
 
-        // Toggle pause with ESC (no flicker: justPressed)
         if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
             paused = !paused;
         }
 
-        // If not paused, run normal game logic
         if (!paused) {
             update(delta);
         }
 
-        // Always draw the game world (so it shows behind the pause menu)
         ScreenUtils.clear(Color.BLACK);
-
         camera.update();
         renderer.setView(camera);
         renderer.render();
@@ -116,77 +115,60 @@ public class GameScreen implements Screen{
         draw();
         spriteBatch.end();
 
-        // If paused, draw pause overlay + menu on top
         if (paused) {
             boolean closeRequested = pauseMenu.render();
             if (closeRequested) {
-                paused = false; // X clicked → resume
+                paused = false;
             }
         }
     }
 
-    public void resize(int width, int height) {
-        viewport.update(width, height, true);
-    }
-    public void pause() {
-        System.out.println("Game disposed");
-    }
-    public void resume() {
+    public void resize(int width, int height) { viewport.update(width, height, true); }
+    public void pause() {}
+    public void resume() {}
+    public void hide() {}
 
-    }
-    public void hide() {
+    public void update(float delta) {
 
-    }
-    public void update(float delta){
-        // delta is a built-in function in libgdx which grabs the time in between each execution.
-        // Required to make animations in sync between different computer systems due to hardware speed inconsistency.
         stateTime += delta;
+
         player.update(delta);
         npcManager.update(delta);
         DialogueSystem.update(delta);
         LockPickSystem.update(delta);
         LootSearchSystem.update(delta);
 
-        for (Bullet bullet : bullets){
-            bullet.update(delta);
-        }
+        for (Bullet bullet : bullets) bullet.update(delta);
 
-        if (player.isMoving()){
+        if (player.isMoving()) {
             DialogueSystem.close();
             LockPickSystem.close();
             LootSearchSystem.close();
         }
 
-        if (UserInputs.isInteractPressed()){
-            playerInteract.update(player);
-        }
-
-        if (UserInputs.isLeftMouseButtonPressed()){
-            //bullets.add(new Bullet(TextureManager.get("pizza"), player.getPosition(), player.getLastDirection(), 200f));
-        }
+        if (UserInputs.isInteractPressed()) playerInteract.update(player);
 
         if (UserInputs.isInventoryTogglePressed()) {
-            System.out.println("I key pressed");
             player.getInventoryUI().toggle();
-            System.out.println("Inventory visible: " + player.getInventoryUI().isVisible());
         }
     }
+
     public void draw() {
-        for (Interactable interactable : interactableManager.getInteractables()) {
+        for (Interactable interactable : interactableManager.getInteractables())
             interactable.draw(spriteBatch);
-        }
+
         npcManager.draw(spriteBatch);
         player.draw(spriteBatch);
         LockPickSystem.draw(spriteBatch);
         DialogueSystem.draw(spriteBatch);
         LootSearchSystem.draw(spriteBatch);
-        //collisionManager.draw(spriteBatch);  //For testing purposes.
 
-        for (Bullet bullet : bullets){
+        for (Bullet bullet : bullets)
             bullet.draw(spriteBatch);
-        }
+
         player.getInventoryUI().draw(spriteBatch);
     }
+
     @Override
     public void dispose() {
         spriteBatch.dispose();
@@ -219,7 +201,5 @@ public class GameScreen implements Screen{
         game.setScreen(gameScreen);
     }
 
-    public Game getGame() {
-        return this.game;
-    }
+    public Game getGame() { return this.game; }
 }
