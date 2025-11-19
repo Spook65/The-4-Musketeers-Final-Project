@@ -23,7 +23,7 @@ public class HouseDoor implements Interactable, Pickable, ActionListener {
         this.rectangle = rectangle;
         this.lockLevel = 3f;
 
-        if (Math.random() > 0.25){
+        if (Math.random() > 0.75){
             this.isLocked = false;
         } else {
             this.isLocked = true;
@@ -52,7 +52,7 @@ public class HouseDoor implements Interactable, Pickable, ActionListener {
             SoundManager.play("locked_door");
             LockPickSystem.start(player, this);
         } else {
-            SoundManager.play("unlocked_door");
+            SoundManager.get("unlocked_door").play(1, 2, 1);
             if (this.gameScreen == null){
                 int number = MathUtils.random(1, 4);
                 this.gameScreen = new GameScreen(player.getGameScreen().getGame(),new TmxMapLoader().load("TiledMaps/common_room_" + number + ".tmx"));
@@ -79,5 +79,6 @@ public class HouseDoor implements Interactable, Pickable, ActionListener {
 
     public void unlock(){
         this.isLocked = false;
-        SoundManager.play("lock_picked");}
+        SoundManager.get("unlocked_door").play(1, 5, 1);
+    }
 }

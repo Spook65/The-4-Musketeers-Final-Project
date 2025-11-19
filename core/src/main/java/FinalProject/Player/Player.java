@@ -37,7 +37,7 @@ public class Player implements Character {
     private final Animation<TextureRegion> walkAnimationUp;
     private final Animation<TextureRegion> walkAnimationDown;
 
-    private final Vector2 position;
+    private Vector2 position;
     private final Vector2 velocity;
     private final Vector2 lastDirection;
 
@@ -279,5 +279,10 @@ public class Player implements Character {
 
     public void updateStats(){
         this.speed = this.speed * (stats.getDexterity() / 10f + 1);
+    }
+
+    public void setPosition(Vector2 position) {
+        this.position = position;
+        collisionRectangle.setPosition(position.x, position.y);
     }
 }

@@ -23,13 +23,13 @@ public final class UIUtilities {
     private static Array<Item> items;
     private static SpriteBatch spriteBatch;
     private static Inventory playerInventory;
-    
+
     private static Item selectedItem = null;
     private static int selectedItemIndex = -1;
     private static Array<Rectangle> lootSlotBounds = new Array<>();
     private static Rectangle addButtonBounds = new Rectangle();
     private static boolean showAddButton = false;
-    
+
     private UIUtilities(){}  // Prevents instantiation.
 
     public static void init(SpriteBatch spriteBatch){
@@ -38,7 +38,11 @@ public final class UIUtilities {
             UIUtilities.spriteBatch = spriteBatch;
         }
     }
-    
+
+    public static void changeSpriteBatch(SpriteBatch spriteBatch){
+       UIUtilities.spriteBatch = spriteBatch;
+    }
+
     public static void setPlayerInventory(Inventory inventory) {
         playerInventory = inventory;
     }
@@ -117,15 +121,15 @@ public final class UIUtilities {
         int totalSlots = items.size;
         int cols = 3;
         int rows = 1 + items.size / 3;
-        
+
         for (int r = 0; r < rows; r++) {
             for (int c = 0; c < cols; c++) {
                 int index = r * cols + c;
                 if (index >= totalSlots) break;
-                
+
                 float slotX = startX + c * (emptySlotWidth + 10);
                 float slotY = startY - r * (emptySlotHeight + 10);
-                
+
                 spriteBatch.draw(emptySlot, slotX, slotY, emptySlotWidth, emptySlotHeight);
             }
         }
@@ -138,19 +142,19 @@ public final class UIUtilities {
 
             int slotX = startX + c * (emptySlotWidth + 10);
             int slotY = startY - r * (emptySlotHeight + 10);
-            
+
             lootSlotBounds.add(new Rectangle(slotX, slotY, emptySlotWidth, emptySlotHeight));
-            
+
             if (i == selectedItemIndex) {
                 // Draw yellow/gold border for selected item
                 spriteBatch.setColor(1f, 0.85f, 0f, 1f);
                 spriteBatch.draw(emptySlot, slotX - 4, slotY - 4, emptySlotWidth + 8, emptySlotHeight + 8);
                 spriteBatch.setColor(1f, 1f, 1f, 1f);
             }
-            
+
             spriteBatch.draw(items.get(i).getTexture(), slotX, slotY, emptySlotWidth, emptySlotHeight);
-            
-            
+
+
             //draw weight info
             font.getData().setScale(0.8f);
             font.setColor(Color.YELLOW);
@@ -163,10 +167,10 @@ public final class UIUtilities {
             for (int i = actualRevealed; i < items.size; i++) {
                 int r = i / cols;
                 int c = i % cols;
-                
+
                 int slotX = startX + c * (emptySlotWidth + 10);
                 int slotY = startY - r * (emptySlotHeight + 10);
-                
+
                 if (i == actualRevealed) {
                     // This is the slot currently being searched
                     spriteBatch.draw(
@@ -203,18 +207,18 @@ public final class UIUtilities {
                 }
             }
         }
-        
+
         if (selectedItem != null && showAddButton) {
             float buttonWidth = 200;
             float buttonHeight = 60;
             float buttonX = boxPosition.x + (searchBoxWidth - buttonWidth) / 2;
             float buttonY = boxPosition.y + 30;
-            
+
             addButtonBounds.set(buttonX, buttonY, buttonWidth, buttonHeight);
-            
+
             // Check if item can be added
             boolean canAdd = playerInventory != null && playerInventory.canAddItem(selectedItem);
-            
+
             // Draw button background
             if (canAdd) {
                 spriteBatch.setColor(0.2f, 0.8f, 0.2f, 0.9f); // Green
@@ -223,12 +227,12 @@ public final class UIUtilities {
             }
             spriteBatch.draw(buttonBase, buttonX, buttonY, buttonWidth, buttonHeight);
             spriteBatch.setColor(1f, 1f, 1f, 1f);
-            
+
             // Draw button border
             spriteBatch.setColor(1f, 1f, 1f, 1f);
             spriteBatch.draw(emptySlot, buttonX - 2, buttonY - 2, buttonWidth + 4, buttonHeight + 4);
             spriteBatch.setColor(1f, 1f, 1f, 1f);
-            
+
             // Draw button text
             font.getData().setScale(1.2f);
             font.setColor(Color.WHITE);
@@ -237,7 +241,7 @@ public final class UIUtilities {
             float textX = buttonX + (buttonWidth - layout.width) / 2;
             float textY = buttonY + (buttonHeight + layout.height) / 2;
             font.draw(spriteBatch, buttonText, textX, textY);
-            
+
             // Draw item info below button
             font.getData().setScale(1.0f);
             font.setColor(Color.YELLOW);
@@ -246,33 +250,33 @@ public final class UIUtilities {
             float infoX = buttonX + (buttonWidth - infoLayout.width) / 2;
             float infoY = buttonY - 10;
             font.draw(spriteBatch, itemInfo, infoX, infoY);
-            
+
             font.getData().setScale(1.0f);
         }
-        
+
         font.setColor(Color.WHITE);
     }
-    
+
     public interface OnItemRemovedCallback {
         void onItemRemoved(int index);
     }
-    
+
     private static OnItemRemovedCallback itemRemovedCallback = null;
-    
+
     public static void setOnItemRemovedCallback(OnItemRemovedCallback callback) {
         itemRemovedCallback = callback;
     }
-    
+
     public static void handleLootSelection() {
         if (items == null || items.size == 0) return;
-        
+
         int mouseX = Gdx.input.getX();
         int mouseY = Gdx.graphics.getHeight() - Gdx.input.getY();
-        
+
         // Handle item selection
         if (Gdx.input.isButtonJustPressed(Input.Buttons.LEFT)) {
             boolean clickedItem = false;
-            
+
             // Check if clicked on an item
             for (int i = 0; i < lootSlotBounds.size; i++) {
                 Rectangle bounds = lootSlotBounds.get(i);
@@ -294,18 +298,18 @@ public final class UIUtilities {
                     break;
                 }
             }
-            
+
             // Check if clicked on Add button
             if (showAddButton && addButtonBounds.contains(mouseX, mouseY)) {
                 if (playerInventory != null && selectedItem != null) {
                     if (playerInventory.addItem(selectedItem)) {
                         System.out.println("Added to inventory: " + selectedItem.getName());
-                        
+
                         int removedIndex = selectedItemIndex;
                         if (itemRemovedCallback != null) {
                             itemRemovedCallback.onItemRemoved(removedIndex);
                         }
-                        
+
                         items.removeIndex(selectedItemIndex);
                         selectedItem = null;
                         selectedItemIndex = -1;

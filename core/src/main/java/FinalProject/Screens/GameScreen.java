@@ -83,9 +83,13 @@ public class GameScreen implements Screen {
 
     @Override
     public void show() {
-
+        SoundManager.stopAll();
         SoundManager.play("adventure_soundtrack");
-        UIUtilities.init(spriteBatch);
+        if (previousGameScreen != null) {
+            UIUtilities.init(spriteBatch);
+        } else {
+            UIUtilities.changeSpriteBatch(spriteBatch);
+        }
 
         pauseMenu = new PauseMenu((FinalProject.Main) game, camera);
 
