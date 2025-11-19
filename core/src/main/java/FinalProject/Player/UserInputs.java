@@ -29,6 +29,9 @@ public class UserInputs {
     public static boolean isPausedPressed(){
         return Gdx.input.isKeyPressed(Input.Keys.ESCAPE);
     }
+    public static boolean isCharacterTogglePressed(){
+        return Gdx.input.isKeyPressed(Input.Keys.C);
+    }
     public static boolean isInventoryTogglePressed() {
         return Gdx.input.isKeyJustPressed(Input.Keys.I);
     }
