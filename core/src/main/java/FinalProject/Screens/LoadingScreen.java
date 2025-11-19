@@ -77,10 +77,8 @@ public class LoadingScreen implements Screen {
         float x = (Gdx.graphics.getWidth() - barWidth) / 2f;
         float y = (Gdx.graphics.getHeight() - barHeight) / 2f;
 
-        // 🔥 FIXED: Frame now matches bar size
         batch.draw(barFrameTexture, x, y, barWidth, barHeight);
 
-        // Fill remains the same (was already correct)
         batch.draw(barFillTexture, x, y, barWidth * progress, barHeight);
 
         String text = "Loading... " + (int) (progress * 100) + "%";

@@ -11,6 +11,9 @@ import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+
+import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
+
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector3;
 
@@ -46,8 +49,20 @@ public class PauseMenu {
         this.pixel = new Texture(pm);
         pm.dispose();
 
-        this.font = new BitmapFont();
-        this.font.setColor(Color.WHITE);
+        FreeTypeFontGenerator generator =
+            new FreeTypeFontGenerator(Gdx.files.internal("Fonts/toxigenesis bd.otf"));
+
+        FreeTypeFontGenerator.FreeTypeFontParameter param =
+            new FreeTypeFontGenerator.FreeTypeFontParameter();
+
+        param.size = 48;
+        param.color = Color.WHITE;
+        param.shadowColor = new Color(0, 0, 0, 0.8f);
+        param.shadowOffsetX = 2;
+        param.shadowOffsetY = 2;
+
+        this.font = generator.generateFont(param);
+        generator.dispose();
 
         setupLayout();
     }
@@ -135,7 +150,7 @@ public class PauseMenu {
 
         if (mainMenuBounds.contains(mouse.x, mouse.y)) {
             game.setScreen(new MainScreen(game));
-            return true; // ensure pause cleared
+            return true;
         }
 
         if (settingsBounds.contains(mouse.x, mouse.y)) {

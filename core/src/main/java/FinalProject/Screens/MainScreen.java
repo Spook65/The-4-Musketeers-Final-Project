@@ -35,7 +35,6 @@ public class MainScreen implements Screen {
 
     private Texture background;
 
-    // Pixel texture used for drawing UI backgrounds
     private Texture pixel;
 
     // Buttons
@@ -63,7 +62,6 @@ public class MainScreen implements Screen {
 
         background = TextureManager.get("MainScreenBG");
 
-        // 🔥 CREATE 1×1 WHITE PIXEL IF NOT EXISTS
         if (TextureManager.get("pixel") == null) {
             Pixmap pm = new Pixmap(1, 1, Pixmap.Format.RGBA8888);
             pm.setColor(Color.WHITE);
@@ -74,7 +72,6 @@ public class MainScreen implements Screen {
             pixel = TextureManager.get("pixel");
         }
 
-        // Generate fonts
         FreeTypeFontGenerator generator =
             new FreeTypeFontGenerator(Gdx.files.internal("Fonts/toxigenesis bd.otf"));
 
@@ -151,24 +148,18 @@ public class MainScreen implements Screen {
         batch.end();
     }
 
-    // ----------------------------------------------------------
-    // 🔥 BUTTON RENDERING WITHOUT ANY UI PNGs
-    // Creates an embossed glossy look using pixel scaling + alpha
-    // ----------------------------------------------------------
+
     private void drawButton(String text, Rectangle bounds, float scale) {
 
         float cx = bounds.x + bounds.width / 2f;
         float cy = bounds.y + bounds.height / 2f;
 
-        // Embossed background
         batch.setColor(0.15f, 0.15f, 0.15f, 0.95f);
         batch.draw(pixel, bounds.x, bounds.y, bounds.width, bounds.height);
 
-        // Top highlight
         batch.setColor(1f, 1f, 1f, 0.2f);
         batch.draw(pixel, bounds.x, bounds.y + bounds.height - 8, bounds.width, 8);
 
-        // Hover glow effect
         Vector3 mouse = new Vector3(Gdx.input.getX(), Gdx.input.getY(), 0);
         camera.unproject(mouse);
 
