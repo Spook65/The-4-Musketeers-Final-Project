@@ -42,7 +42,7 @@ public class Exit implements Interactable, Pickable, ActionListener {
             SoundManager.play("locked_door");
             LockPickSystem.start(player, this);
         } else {
-            SoundManager.play("unlocked_door");
+            SoundManager.get("unlocked_door").play(1, 2, 1);
             player.getGameScreen().backToWorld();
         }
     }

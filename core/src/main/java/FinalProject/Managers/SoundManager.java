@@ -48,13 +48,6 @@ public class SoundManager {
     }
 
     public static void play(String soundName){
-
-        for (Music m : musics.values()) {
-            if (m.isPlaying()) {
-                m.stop();
-            }
-        }
-
         for (String name : sounds.keySet()){
             if (Objects.equals(name, soundName)){
                 Sound sound = sounds.get(name);
@@ -84,6 +77,11 @@ public class SoundManager {
         for (Sound sound : sounds.values()){
             if (!sound.equals(sounds.get("damn_son"))){
                 sound.stop();
+            }
+        }
+        for (Music music : musics.values()){
+            if (!music.equals(sounds.get("damn_son"))){
+                music.stop();
             }
         }
     }
