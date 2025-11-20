@@ -10,22 +10,22 @@
   <image source="23_MIlitary_Base_48x48.png" trans="ff00ff" width="1536" height="13725"/>
  </tileset>
  <tileset firstgid="17569" name="2_City_Terrains_48x48" tilewidth="48" tileheight="48" tilecount="6077" columns="59">
-  <image source="../../../../Downloads/modernexteriors-win/Modern_Exteriors_48x48/ME_Theme_Sorter_48x48/2_City_Terrains_48x48.png" trans="ff00ff" width="2832" height="4944"/>
+  <image source="2_City_Terrains_48x48.png" trans="ff00ff" width="2832" height="4944"/>
  </tileset>
  <tileset firstgid="23646" name="3_City_Props_48x48" tilewidth="48" tileheight="48" tilecount="7168" columns="32">
-  <image source="../../../../Downloads/modernexteriors-win/Modern_Exteriors_48x48/ME_Theme_Sorter_48x48/3_City_Props_48x48.png" trans="ff00ff" width="1536" height="10752"/>
+  <image source="3_City_Props_48x48.png" trans="ff00ff" width="1536" height="10752"/>
  </tileset>
  <tileset firstgid="30814" name="6_Garage_Sales_48x48" tilewidth="48" tileheight="48" tilecount="1216" columns="32">
-  <image source="../../../../Downloads/modernexteriors-win/Modern_Exteriors_48x48/ME_Theme_Sorter_48x48/6_Garage_Sales_48x48.png" trans="ff00ff" width="1536" height="1824"/>
+  <image source="6_Garage_Sales_48x48.png" trans="ff00ff" width="1536" height="1824"/>
  </tileset>
  <tileset firstgid="32030" name="5_Floor_Modular_Buildings_48x48" tilewidth="48" tileheight="48" tilecount="8288" columns="32">
-  <image source="../../../../Downloads/modernexteriors-win/Modern_Exteriors_48x48/ME_Theme_Sorter_48x48/5_Floor_Modular_Buildings_48x48.png" trans="ff00ff" width="1536" height="12432"/>
+  <image source="5_Floor_Modular_Buildings_48x48.png" trans="ff00ff" width="1536" height="12432"/>
  </tileset>
  <tileset firstgid="40318" name="4_Generic_Buildings_48x48" tilewidth="48" tileheight="48" tilecount="6400" columns="32">
-  <image source="../../../../Downloads/modernexteriors-win/Modern_Exteriors_48x48/ME_Theme_Sorter_48x48/4_Generic_Buildings_48x48.png" trans="ff00ff" width="1536" height="9600"/>
+  <image source="4_Generic_Buildings_48x48.png" trans="ff00ff" width="1536" height="9600"/>
  </tileset>
  <tileset firstgid="46718" name="10_Vehicles_48x48" tilewidth="48" tileheight="48" tilecount="5376" columns="32">
-  <image source="../../../../Downloads/modernexteriors-win/Modern_Exteriors_48x48/ME_Theme_Sorter_48x48/10_Vehicles_48x48.png" trans="ff00ff" width="1536" height="8064"/>
+  <image source="10_Vehicles_48x48.png" trans="ff00ff" width="1536" height="8064"/>
  </tileset>
  <layer id="1" name="Terrain" width="27" height="20">
   <data encoding="csv">
