@@ -39,6 +39,11 @@ public class InventoryUI {
         emptySlot = TextureManager.get("UI-72");
     }
 
+
+    public void close() {
+        this.visible = false;
+    }
+
     private void computePanelSize() {
         boxWidth = 550;
         boxHeight = 550;
@@ -66,9 +71,9 @@ public class InventoryUI {
 
         font.getData().setScale(1.2f);
         font.draw(batch, "Coins: " + inventory.getCoins(), boxX + 180, boxY + boxHeight - 75);
-        
+
         // Display weight information
-        String weightText = String.format("Weight: %.1f / %.1f", 
+        String weightText = String.format("Weight: %.1f / %.1f",
             inventory.getCurrentWeight(), inventory.getMaxWeight());
         font.draw(batch, weightText, boxX + 180, boxY + boxHeight - 100);
 
@@ -82,7 +87,7 @@ public class InventoryUI {
         // Calculate rows dynamically based on actual item count
         int itemCount = items.size;
         int rows = (int) Math.ceil(itemCount / (float) slotsPerRow);
-        
+
         // Draw only the slots needed for items
         for (int r = 0; r < rows; r++) {
             for (int c = 0; c < slotsPerRow; c++) {
@@ -115,7 +120,7 @@ public class InventoryUI {
                 }
             }
         }
-        
+
         font.getData().setScale(1.0f);
         font.setColor(new Color(0.8f, 0.8f, 0.8f, 1f));
         font.draw(batch, "Press I to close", boxX + 200, boxY + 40);
@@ -125,4 +130,5 @@ public class InventoryUI {
     public void dispose() {
         font.dispose();
     }
+
 }
