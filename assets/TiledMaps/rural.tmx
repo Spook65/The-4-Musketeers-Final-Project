@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="27" height="20" tilewidth="48" tileheight="48" infinite="0" nextlayerid="19" nextobjectid="178">
+<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="27" height="20" tilewidth="48" tileheight="48" infinite="0" nextlayerid="19" nextobjectid="179">
  <tileset firstgid="1" name="Terrain" tilewidth="48" tileheight="48" tilecount="2176" columns="32">
   <image source="1_Terrains_and_Fences_48x48.png" trans="ff00ff" width="1536" height="3264"/>
  </tileset>
@@ -20,6 +20,9 @@
  </tileset>
  <tileset firstgid="30017" name="3_City_Props_48x48" tilewidth="48" tileheight="48" tilecount="7168" columns="32">
   <image source="3_City_Props_48x48.png" trans="ff00ff" width="1536" height="10752"/>
+ </tileset>
+ <tileset firstgid="37185" name="Room_Builder_Floor_Shadows_48x48" tilewidth="48" tileheight="48" tilecount="80" columns="16">
+  <image source="Room_Builder_Floor_Shadows_48x48.png" trans="ff00ff" width="768" height="240"/>
  </tileset>
  <layer id="3" name="Terrain" width="27" height="20">
   <data encoding="csv">
@@ -195,10 +198,10 @@
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2709,2710,2711,2712,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2741,2742,2743,2744,
 0,0,0,0,0,0,0,0,0,0,27896,27897,0,0,0,0,0,0,0,0,3035,0,3040,2773,2774,2775,2776,
-0,0,0,0,0,0,0,0,0,0,27928,27929,0,0,0,0,0,0,0,0,3067,0,3072,0,0,2147517588,2147517587,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2147517630,2147517629,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2642,2147517662,2147517661,
-0,0,2675,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2674,0,0,
+3221262716,0,0,0,0,0,0,0,0,0,27928,27929,0,0,0,0,0,0,0,0,3067,0,3072,0,0,2147517588,2147517587,
+3221262716,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2147517630,2147517629,
+3221262716,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2642,2147517662,2147517661,
+3221262716,0,2675,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2674,0,0,
 0,0,0,4094,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,4063,0,0,0,0,0,0,0,0,28747,28748,28749,0,0,0,0,0,
@@ -210,7 +213,7 @@
 0,0,0,0,0,0,28570,28647,28648,0,0,0,0,0,0,0,0,0,4091,0,0,4092,0,0,0,0,0,
 0,0,0,0,0,0,28602,28679,28680,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 4285,4286,0,0,0,0,28634,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-4061,4062,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4285,4286,0,0,0
+4061,4062,0,0,0,0,0,0,0,0,0,33951,33952,33939,33938,33940,33951,33952,0,0,0,0,4285,4286,0,0,0
 </data>
  </layer>
  <objectgroup color="#ffff00" id="6" name="Lootables">
@@ -226,14 +229,14 @@
   <object id="169" name="YN" x="560" y="441.333" width="46.6667" height="44"/>
  </objectgroup>
  <objectgroup id="13" name="Player">
-  <object id="79" name="Player Spawn" x="609.455" y="912.164" width="34.3071" height="40.3613"/>
+  <object id="79" name="Player Spawn" x="629.455" y="822.164" width="34.3071" height="40.3613"/>
  </objectgroup>
  <objectgroup color="#ff00ff" id="9" name="Doors" class="House_Door">
   <object id="151" type="House_Door" x="189.273" y="804.727" width="53.4545" height="55.4545"/>
   <object id="152" type="House_Door" x="918.25" y="707.75" width="80.75" height="60.5"/>
   <object id="153" name="1" type="House_Door" x="855.25" y="132.25" width="65.75" height="77.75"/>
   <object id="154" type="House_Door" x="333" y="174.114" width="53.25" height="65.25"/>
-  <object id="177" type="Japan_Door" x="140" y="240" width="40" height="126.667"/>
+  <object id="177" type="Japan_Door" x="-1.33333" y="208.667" width="47.3333" height="156"/>
  </objectgroup>
  <objectgroup color="#00ffff" id="5" name="Collisions">
   <object id="82" x="48" y="2" width="48.6667" height="238"/>
@@ -315,5 +318,6 @@
   <object id="174" x="4.75" y="956.5" width="1291.5" height="14.75"/>
   <object id="175" x="1289.5" y="0" width="7.5" height="958.5"/>
   <object id="176" x="-0.5" y="-1.5" width="1298" height="6"/>
+  <object id="178" x="535" y="921" width="323.667" height="35.3333"/>
  </objectgroup>
 </map>
