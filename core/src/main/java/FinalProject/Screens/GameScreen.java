@@ -148,11 +148,12 @@ public class GameScreen implements Screen {
             DialogueSystem.close();
             LockPickSystem.close();
             LootSearchSystem.close();
+            player.getInventoryUI().close();
         }
 
         if (UserInputs.isInteractPressed()) playerInteract.update(player);
 
-        if (UserInputs.isInventoryTogglePressed()) {
+        if (UserInputs.isInventoryTogglePressed() && !player.isMoving()) {
             player.getInventoryUI().toggle();
         }
     }
