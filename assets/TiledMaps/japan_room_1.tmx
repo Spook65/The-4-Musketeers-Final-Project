@@ -22,10 +22,10 @@
   <image source="Room_Builder_Floors_48x48.png" trans="ff00ff" width="720" height="1920"/>
  </tileset>
  <tileset firstgid="6091" name="Japanese_Home_1_Layer_1_48x48" tilewidth="48" tileheight="48" tilecount="247" columns="19">
-  <image source="../../../../Downloads/moderninteriors-win/6_Home_Designs/Japanese_Interiors_Home_Designs/48x48/Japanese_Home_1_Layer_1_48x48.png" trans="ff00ff" width="912" height="642"/>
+  <image source="Japanese_Home_1_Layer_1_48x48.png" trans="ff00ff" width="912" height="642"/>
  </tileset>
  <tileset firstgid="6338" name="Japanese_Home_1_Layer_2_48x48" tilewidth="48" tileheight="48" tilecount="247" columns="19">
-  <image source="../../../../Downloads/moderninteriors-win/6_Home_Designs/Japanese_Interiors_Home_Designs/48x48/Japanese_Home_1_Layer_2_48x48.png" trans="ff00ff" width="912" height="642"/>
+  <image source="Japanese_Home_1_Layer_2_48x48.png" trans="ff00ff" width="912" height="642"/>
  </tileset>
  <layer id="1" name="Floor" width="27" height="20">
   <data encoding="csv">
