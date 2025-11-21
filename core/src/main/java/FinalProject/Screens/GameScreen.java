@@ -1,4 +1,6 @@
+
 package FinalProject.Screens;
+
 
 import FinalProject.Bullet;
 import FinalProject.Interactables.Characters.Npc;
@@ -26,10 +28,13 @@ import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import FinalProject.Interactables.Interactable;
 
+
 public class GameScreen implements Screen {
+
 
     private final Game game;
     private GameScreen previousGameScreen;
+
 
     private final Viewport viewport;
     private final SpriteBatch spriteBatch;
@@ -43,20 +48,36 @@ public class GameScreen implements Screen {
     private final PlayerSpawnManager playerSpawnManager;
     private final InteractableManager interactableManager;
 
+
     private float stateTime = 0f;
 
+
     private Array<Bullet> bullets;
+
 
     // Pause system
     private boolean paused = false;
     private PauseMenu pauseMenu;
 
+
+    private final boolean loadFromSave;
+
+
+    // Existing constructor now calls the new one
     public GameScreen(Game game, TiledMap tiledMap) {
+        this(game, tiledMap, false);
+    }
+
+
+    public GameScreen(Game game, TiledMap tiledMap, boolean loadFromSave) {
         this.game = game;
         this.tiledMap = tiledMap;
+        this.loadFromSave = loadFromSave;
+
 
         this.spriteBatch = new SpriteBatch();
         this.renderer = new OrthogonalTiledMapRenderer(tiledMap);
+
 
         this.interactableManager = new InteractableManager(tiledMap);
         this.npcManager = new NpcManager(tiledMap);
@@ -64,7 +85,9 @@ public class GameScreen implements Screen {
         this.collisionManager = new CollisionManager(tiledMap);
         this.playerInteract = new PlayerInteract(interactableManager.getInteractables());
 
+
         this.bullets = new Array<>();
+
 
         this.camera = new OrthographicCamera();
         this.viewport = new FitViewport(1280, 960, camera);
@@ -72,14 +95,23 @@ public class GameScreen implements Screen {
         this.camera.zoom = 1f;
         camera.update();
 
+
         this.player = new Player(playerSpawnManager.getPlayerSpawnPosition(), this, collisionManager);
         collisionManager.addDynamicCollidable(player);
+
+
+        // Apply save data if requested and a save file exists
+        if (loadFromSave && SaveManager.hasSave()) {
+            SaveManager.applyToPlayer(this.player);
+        }
+
 
         for (Npc npc : npcManager.getNpcs().values()) {
             collisionManager.addDynamicCollidable(npc);
             interactableManager.addInteractable(npc);
         }
     }
+
 
     @Override
     public void show() {
@@ -91,33 +123,40 @@ public class GameScreen implements Screen {
             UIUtilities.changeSpriteBatch(spriteBatch);
         }
 
-        pauseMenu = new PauseMenu((FinalProject.Main) game, camera);
 
+        pauseMenu = new PauseMenu((FinalProject.Main) game, camera);
         paused = false;
+
 
         System.out.println("GameScreen shown");
     }
 
+
     @Override
     public void render(float delta) {
+
 
         if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
             paused = !paused;
         }
 
+
         if (!paused) {
             update(delta);
         }
+
 
         ScreenUtils.clear(Color.BLACK);
         camera.update();
         renderer.setView(camera);
         renderer.render();
 
+
         spriteBatch.setProjectionMatrix(camera.combined);
         spriteBatch.begin();
         draw();
         spriteBatch.end();
+
 
         if (paused) {
             boolean closeRequested = pauseMenu.render();
@@ -127,14 +166,38 @@ public class GameScreen implements Screen {
         }
     }
 
-    public void resize(int width, int height) { viewport.update(width, height, true); }
-    public void pause() {}
-    public void resume() {}
-    public void hide() {}
+
+    @Override
+    public void resize(int width, int height) {
+        viewport.update(width, height, true);
+    }
+
+
+    // AUTO-SAVE
+    @Override
+    public void pause() {
+        SaveManager.save(this.player);
+        PlayerStatsIO.save(this.player.getStats());
+    }
+
+
+    @Override
+    public void resume() { }
+
+
+    // AUTO-SAVE
+    @Override
+    public void hide() {
+        SaveManager.save(this.player);
+        PlayerStatsIO.save(this.player.getStats());
+    }
+
 
     public void update(float delta) {
 
+
         stateTime += delta;
+
 
         player.update(delta);
         npcManager.update(delta);
@@ -142,25 +205,30 @@ public class GameScreen implements Screen {
         LockPickSystem.update(delta);
         LootSearchSystem.update(delta);
 
+
         for (Bullet bullet : bullets) bullet.update(delta);
+
 
         if (player.isMoving()) {
             DialogueSystem.close();
             LockPickSystem.close();
             LootSearchSystem.close();
-            player.getInventoryUI().close();
         }
+
 
         if (UserInputs.isInteractPressed()) playerInteract.update(player);
 
-        if (UserInputs.isInventoryTogglePressed() && !player.isMoving()) {
+
+        if (UserInputs.isInventoryTogglePressed()) {
             player.getInventoryUI().toggle();
         }
     }
 
+
     public void draw() {
         for (Interactable interactable : interactableManager.getInteractables())
             interactable.draw(spriteBatch);
+
 
         npcManager.draw(spriteBatch);
         player.draw(spriteBatch);
@@ -168,11 +236,14 @@ public class GameScreen implements Screen {
         DialogueSystem.draw(spriteBatch);
         LootSearchSystem.draw(spriteBatch);
 
+
         for (Bullet bullet : bullets)
             bullet.draw(spriteBatch);
 
+
         player.getInventoryUI().draw(spriteBatch);
     }
+
 
     @Override
     public void dispose() {
@@ -180,18 +251,25 @@ public class GameScreen implements Screen {
         player.getInventoryUI().dispose();
         LootSearchSystem.dispose();
         UIUtilities.dispose();
+
+
+        // AUTO-SAVE
         PlayerStatsIO.save(this.player.getStats());
+        SaveManager.save(this.player);
     }
+
 
     public void setPreviousGameScreen(GameScreen gameScreen) {
         this.previousGameScreen = gameScreen;
     }
+
 
     public void changeMap(TiledMap tiledMap, GameScreen prevGameScreen) {
         GameScreen gameScreen = new GameScreen(this.game, tiledMap);
         gameScreen.setPreviousGameScreen(prevGameScreen);
         game.setScreen(gameScreen);
     }
+
 
     public void backToWorld() {
         if (previousGameScreen != null) {
@@ -201,10 +279,11 @@ public class GameScreen implements Screen {
         }
     }
 
+
     public void setGameScreen(GameScreen gameScreen) {
         gameScreen.setPreviousGameScreen(this);
         game.setScreen(gameScreen);
     }
 
-    public Game getGame() { return this.game; }
-}
+
+    public Game getGame() { return this.game; }}
