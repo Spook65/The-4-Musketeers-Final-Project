@@ -154,7 +154,8 @@ public class PauseMenu {
         }
 
         if (settingsBounds.contains(mouse.x, mouse.y)) {
-            System.out.println("Settings not implemented.");
+            game.setScreen(new SettingsScreen(game, game.getScreen()));
+            return true;
         }
 
         if (exitBounds.contains(mouse.x, mouse.y)) {
