@@ -18,15 +18,16 @@ public class Inventory {
 
     public boolean addItem(Item item) {
         float totalWeight = item.getItemWeight() * item.getAmount();
-        
+
         if (currentWeight + totalWeight <= maxWeight) {
             items.add(item);
             currentWeight += totalWeight;
             System.out.println("Added " + item.getName() + " to inventory. Weight: " + totalWeight);
             return true;
         }
-        
-        System.out.println("Inventory too heavy! Need " + totalWeight + " weight, only have " + (maxWeight - currentWeight) + " available.");
+
+        System.out.println("Inventory too heavy! Need " + totalWeight + " weight, only have " +
+            (maxWeight - currentWeight) + " available.");
         return false;
     }
 
@@ -57,6 +58,10 @@ public class Inventory {
         return coins;
     }
 
+    public void setCoins(int coins) {
+        this.coins = coins;
+    }
+
     public Array<Item> getItems() {
         return items;
     }
@@ -75,5 +80,11 @@ public class Inventory {
 
     public float getAvailableWeight() {
         return maxWeight - currentWeight;
+    }
+
+    public void clear() {
+        items.clear();
+        currentWeight = 0f;
+        coins = 0;
     }
 }
