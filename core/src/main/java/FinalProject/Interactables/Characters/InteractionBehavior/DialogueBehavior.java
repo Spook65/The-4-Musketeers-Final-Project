@@ -7,8 +7,8 @@ import FinalProject.Player.Player;
 public class DialogueBehavior implements InteractionBehavior {
     private final String dialogue;
 
-    public DialogueBehavior(String dialogue){
-        this.dialogue = dialogue;
+    public DialogueBehavior(String name){
+        this.dialogue = "Hello my name is " + name + " lets go rob some houses.";
     }
 
     @Override
