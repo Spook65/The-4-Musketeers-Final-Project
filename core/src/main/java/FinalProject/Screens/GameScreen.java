@@ -176,7 +176,9 @@ public class GameScreen implements Screen {
         LootSearchSystem.dispose();
         UIUtilities.dispose();
         PlayerStatsIO.save(this.player.getStats());
+        
     }
+
 
     public void setPreviousGameScreen(GameScreen gameScreen) {
         this.previousGameScreen = gameScreen;

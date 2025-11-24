@@ -5,7 +5,7 @@ import com.badlogic.gdx.utils.Array;
 
 public class Inventory {
     private final Array<Item> items;
-    private final float maxWeight;
+    private float maxWeight;
     private float currentWeight;
     private int coins;
 
@@ -18,14 +18,14 @@ public class Inventory {
 
     public boolean addItem(Item item) {
         float totalWeight = item.getItemWeight() * item.getAmount();
-        
+
         if (currentWeight + totalWeight <= maxWeight) {
             items.add(item);
             currentWeight += totalWeight;
             System.out.println("Added " + item.getName() + " to inventory. Weight: " + totalWeight);
             return true;
         }
-        
+
         System.out.println("Inventory too heavy! Need " + totalWeight + " weight, only have " + (maxWeight - currentWeight) + " available.");
         return false;
     }
@@ -75,5 +75,10 @@ public class Inventory {
 
     public float getAvailableWeight() {
         return maxWeight - currentWeight;
+    }
+    
+    public void updateMaxWeight(float newMaxWeight) {
+        this.maxWeight = newMaxWeight;
+        System.out.println("Inventory max weight updated to: " + newMaxWeight);
     }
 }
