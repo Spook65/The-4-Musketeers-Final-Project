@@ -28,4 +28,22 @@ public final class PlayerStats {
     public float getCharisma(){
         return this.charisma;
     }
+
+
+    public void increaseLevel(int amount) {
+        this.level += amount;
+        if (this.level < 1) this.level = 1;
+    }
+
+    public void increaseDexterity(float amount) {
+        this.dexterity += amount;
+    }
+
+    public void increaseLuck(float amount) {
+        this.luck += amount;
+    }
+
+    public void increaseCharisma(float amount) {
+        this.charisma += amount;
+    }
 }
