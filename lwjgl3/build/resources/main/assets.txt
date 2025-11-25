@@ -2464,6 +2464,7 @@ TiledMaps/12_Kitchen_48x48.png
 TiledMaps/17_Garden_48xx48.png
 TiledMaps/1_Generic_48x48.png
 TiledMaps/1_Terrains_and_Fences_48x48.png
+TiledMaps/20_Japanese_interiors_48x48.png
 TiledMaps/23_MIlitary_Base_48x48.png
 TiledMaps/2_City_Terrains_48x48.png
 TiledMaps/2_LivingRoom_48x48.png
@@ -2489,6 +2490,7 @@ TiledMaps/common_room_2.tmx
 TiledMaps/common_room_3.tmx
 TiledMaps/common_room_4.tmx
 TiledMaps/japan_room_1.tmx
+TiledMaps/japan_room_2.tmx
 TiledMaps/japantown.tmx
 TiledMaps/rural.tmx
 UI-23.png
