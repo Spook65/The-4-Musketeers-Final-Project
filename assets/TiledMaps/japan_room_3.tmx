@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="27" height="20" tilewidth="48" tileheight="48" infinite="0" nextlayerid="10" nextobjectid="2">
+<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="27" height="20" tilewidth="48" tileheight="48" infinite="0" nextlayerid="10" nextobjectid="5">
  <tileset firstgid="1" name="2_LivingRoom_48x48" tilewidth="48" tileheight="48" tilecount="720" columns="16">
   <image source="2_LivingRoom_48x48.png" trans="ff00ff" width="768" height="2160"/>
  </tileset>
@@ -131,5 +131,8 @@
   <object id="1" name="Player Spawn" x="456" y="709.636" width="45.0909" height="19.1818"/>
  </objectgroup>
  <objectgroup color="#00ffff" id="7" name="Collisions"/>
- <objectgroup color="#aa55ff" id="8" name="Doors"/>
+ <objectgroup color="#aa55ff" id="8" name="Doors">
+  <object id="2" type="Room_Door" x="524.727" y="338.727" width="102.182" height="90.1818"/>
+  <object id="3" type="Exit_Door" x="431.818" y="729.455" width="95.6364" height="38.5455"/>
+ </objectgroup>
 </map>
