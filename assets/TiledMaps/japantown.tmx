@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="27" height="20" tilewidth="48" tileheight="48" infinite="0" nextlayerid="11" nextobjectid="124">
+<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="27" height="20" tilewidth="48" tileheight="48" infinite="0" nextlayerid="11" nextobjectid="125">
  <tileset firstgid="1" name="1_Terrains_and_Fences_48x48" tilewidth="48" tileheight="48" tilecount="2176" columns="32">
   <image source="1_Terrains_and_Fences_48x48.png" trans="ff00ff" width="1536" height="3264"/>
  </tileset>
@@ -143,15 +143,15 @@
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,24051,24052,24053,0,26571,24368,24369,
 24058,24059,24060,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 24090,24091,24092,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-24122,24123,24124,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1610642181,0,0,0,0,0,0,0,0,0,
-24154,24155,24156,24463,23731,23732,23733,24596,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-24186,24187,24188,24495,23763,23764,23765,0,0,0,0,0,0,0,0,0,0,536900357,0,0,0,0,0,0,0,0,0,
+24122,24123,24124,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1610642181,0,0,0,0,0,0,0,0,52153,
+24154,24155,24156,24463,23731,23732,23733,24596,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1610664904,
+24186,24187,24188,24495,23763,23764,23765,0,0,0,0,0,0,0,0,0,0,536900357,0,0,0,0,0,0,0,0,1610664904,
 27174,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 27206,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 </data>
  </layer>
  <objectgroup id="6" name="Player">
-  <object id="118" name="Player Spawn" x="1248.42" y="774.083" width="33.25" height="28"/>
+  <object id="118" name="Player Spawn" x="1212.75" y="773.416" width="33.25" height="28"/>
  </objectgroup>
  <objectgroup id="8" name="Characters">
   <object id="1" name="Sum Ting Wong" x="1103.88" y="572.75" width="48.375" height="51.5"/>
@@ -162,6 +162,7 @@
   <object id="115" type="House_Door" x="1110" y="384.5" width="84.5" height="86.25"/>
   <object id="116" type="House_Door" x="135" y="525.25" width="66" height="69"/>
   <object id="117" type="House_Door" x="39.5" y="151.25" width="70" height="50.75"/>
+  <object id="124" type="Rural_Door" x="1257.33" y="719.667" width="38.6667" height="144.333"/>
  </objectgroup>
  <objectgroup color="#00ffff" id="5" name="Collisions">
   <object id="2" x="-0.333333" y="288.667" width="336.333" height="304.667"/>
