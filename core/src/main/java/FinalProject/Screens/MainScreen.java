@@ -4,6 +4,7 @@ import FinalProject.Main;
 import FinalProject.Managers.SaveManager;
 import FinalProject.Managers.SoundManager;
 import FinalProject.Managers.TextureManager;
+import FinalProject.Player.PlayerStatsIO;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
@@ -254,10 +255,12 @@ public class MainScreen implements Screen {
             if (Gdx.input.justTouched() || Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
                 if (overYes) {
                     SaveManager.deleteSave();
+                    PlayerStatsIO.resetStats();
+
                     game.startNewGame();
                     showNewGameConfirm = false;
                     return;
-                } else if (overNo) {
+                }else if (overNo) {
                     showNewGameConfirm = false;
                     return;
                 }
