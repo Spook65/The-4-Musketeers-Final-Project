@@ -72,6 +72,8 @@ public class GameScreen implements Screen {
         this.playerInteract = new PlayerInteract(interactableManager.getInteractables());
 
         this.bullets = new Array<>();
+        UIUtilities.changeSpriteBatch(spriteBatch);
+
 
         this.camera = new OrthographicCamera();
         this.viewport = new FitViewport(1280, 960, camera);
@@ -98,8 +100,6 @@ public class GameScreen implements Screen {
         SoundManager.play("adventure_soundtrack");
         if (previousGameScreen != null) {
             UIUtilities.init(spriteBatch);
-        } else {
-            UIUtilities.changeSpriteBatch(spriteBatch);
         }
 
         pauseMenu = new PauseMenu((FinalProject.Main) game, camera);
@@ -173,18 +173,19 @@ public class GameScreen implements Screen {
 
         for (Bullet bullet : bullets) bullet.update(delta);
 
+        if (UserInputs.isInventoryTogglePressed()) {
+            player.getInventoryUI().toggle();
+        }
+
         if (player.isMoving()) {
             DialogueSystem.close();
             LockPickSystem.close();
             LootSearchSystem.close();
             ShopSystem.close();
+            player.getInventoryUI().close();
         }
 
         if (UserInputs.isInteractPressed()) playerInteract.update(player);
-
-        if (UserInputs.isInventoryTogglePressed()) {
-            player.getInventoryUI().toggle();
-        }
     }
 
     public void draw() {
@@ -214,6 +215,14 @@ public class GameScreen implements Screen {
 
         PlayerStatsIO.save(this.player.getStats());
         SaveManager.save(this.player);
+    }
+
+    public TiledMap getMap() {
+        return this.tiledMap;
+    }
+
+    public SpriteBatch getSpriteBatch() {
+        return this.spriteBatch;
     }
 
     public void setPreviousGameScreen(GameScreen gameScreen) {

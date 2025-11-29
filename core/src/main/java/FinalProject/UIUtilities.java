@@ -40,14 +40,15 @@ public final class UIUtilities {
     }
 
     public static void changeSpriteBatch(SpriteBatch spriteBatch){
-       UIUtilities.spriteBatch = spriteBatch;
+        UIUtilities.spriteBatch = null;
+        UIUtilities.spriteBatch = spriteBatch;
     }
 
     public static void setPlayerInventory(Inventory inventory) {
         playerInventory = inventory;
     }
 
-    public static void drawPlayerProgressBar(Texture emptyBar, Texture fillBar, Vector2 position, float progress) {
+    public static void drawPlayerProgressBar(SpriteBatch spriteBatch, Texture emptyBar, Texture fillBar, Vector2 position, float progress) {
         float emptyOffsetX = -12;
         float emptyOffsetY = 65;
         float fillOffsetX = emptyOffsetX + 9.75f;

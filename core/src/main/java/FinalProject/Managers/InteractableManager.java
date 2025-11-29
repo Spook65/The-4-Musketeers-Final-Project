@@ -1,5 +1,6 @@
 package FinalProject.Managers;
 
+import FinalProject.Interactables.JapanDoor;
 import FinalProject.Interactables.Pickable.HouseDoor;
 import FinalProject.Interactables.Pickable.Exit;
 import FinalProject.Interactables.Pickable.RoomDoor;
@@ -64,6 +65,12 @@ public class InteractableManager {
                     if (object instanceof RectangleMapObject) {
                         Rectangle rect = ((RectangleMapObject) object).getRectangle();
                         interactables.add(new Exit(rect));
+                    }
+                }
+                if ("Japan_Door".equals(objClass)) {
+                    if (object instanceof RectangleMapObject) {
+                        Rectangle rect = ((RectangleMapObject) object).getRectangle();
+                        interactables.add(new JapanDoor(rect));
                     }
                 }
             }

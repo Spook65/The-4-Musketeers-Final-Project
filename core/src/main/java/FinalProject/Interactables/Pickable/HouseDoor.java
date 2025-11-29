@@ -54,8 +54,18 @@ public class HouseDoor implements Interactable, Pickable, ActionListener {
         } else {
             SoundManager.get("unlocked_door").play(1, 2, 1);
             if (this.gameScreen == null){
-                int number = MathUtils.random(1, 4);
-                this.gameScreen = new GameScreen(player.getGameScreen().getGame(),new TmxMapLoader().load("TiledMaps/common_room_" + number + ".tmx"));
+                String mapName = player.getGameScreen().getMap().getProperties().get("name", String.class);
+
+                String roomName = null;
+                if  (mapName.equals("rural")){
+                    int number = MathUtils.random(1, 4);
+                    roomName = "TiledMaps/common_room_" + number + ".tmx";
+                } else if (mapName.equals("japantown")){
+                    int number = MathUtils.random(1, 3);
+                    roomName = "TiledMaps/japan_room_" + number + ".tmx";
+                }
+
+                this.gameScreen = new GameScreen(player.getGameScreen().getGame(),new TmxMapLoader().load(roomName));
                 player.getGameScreen().setGameScreen(this.gameScreen);
             } else {
                 player.getGameScreen().setGameScreen(this.gameScreen);
