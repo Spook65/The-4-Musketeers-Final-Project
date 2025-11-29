@@ -2491,6 +2491,7 @@ TiledMaps/common_room_3.tmx
 TiledMaps/common_room_4.tmx
 TiledMaps/japan_room_1.tmx
 TiledMaps/japan_room_2.tmx
+TiledMaps/japan_room_3.tmx
 TiledMaps/japantown.tmx
 TiledMaps/rural.tmx
 UI-23.png
