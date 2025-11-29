@@ -29,6 +29,21 @@ public final class PlayerStats {
         return this.charisma;
     }
 
+    public void setLevel(int level) {
+        this.level = Math.max(1, level);
+    }
+
+    public void setDexterity(float dexterity) {
+        this.dexterity = Math.max(1f, dexterity);
+    }
+
+    public void setLuck(float luck) {
+        this.luck = Math.max(1f, luck);
+    }
+
+    public void setCharisma(float charisma) {
+        this.charisma = Math.max(1f, charisma);
+    }
 
     public void increaseLevel(int amount) {
         this.level += amount;

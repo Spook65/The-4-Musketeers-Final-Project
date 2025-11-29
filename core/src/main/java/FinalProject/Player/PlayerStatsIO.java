@@ -20,6 +20,12 @@ public final class PlayerStatsIO {
         Gdx.app.log("SaveLoad", "Saved to: " + file.file().getAbsolutePath());
     }
 
+    public static void resetStats() {
+        PlayerStats stats = new PlayerStats();
+        save(stats);
+    }
+
+
     public static PlayerStats load() {
         Json json = new Json();
         FileHandle file = Gdx.files.local(PATH);
