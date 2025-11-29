@@ -79,8 +79,6 @@ public class GameScreen implements Screen {
         this.camera.zoom = 1f;
         camera.update();
 
-        ShopSystem.setCamera(this.camera);
-
         this.player = new Player(playerSpawnManager.getPlayerSpawnPosition(), this, collisionManager);
         collisionManager.addDynamicCollidable(player);
 
@@ -179,7 +177,6 @@ public class GameScreen implements Screen {
             DialogueSystem.close();
             LockPickSystem.close();
             LootSearchSystem.close();
-
             ShopSystem.close();
         }
 
