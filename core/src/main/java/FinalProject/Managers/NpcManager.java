@@ -1,6 +1,7 @@
 package FinalProject.Managers;
 
 import FinalProject.Interactables.Characters.InteractionBehavior.DialogueBehavior;
+import FinalProject.Interactables.Characters.InteractionBehavior.DialogueThenShopBehavior;
 import FinalProject.Interactables.Characters.InteractionBehavior.InteractionBehavior;
 import FinalProject.Interactables.Characters.InteractionBehavior.ShopBehavior;
 import FinalProject.Interactables.Characters.Npc;
@@ -29,15 +30,18 @@ public final class NpcManager {
                 String npcName = object.getName();
 
                 InteractionBehavior behavior;
+                boolean isShop = false;
+
                 if ("Mr.Moncler".equalsIgnoreCase(npcName)
                     || "Mr Moncler".equalsIgnoreCase(npcName)
                     || "Moncler".equalsIgnoreCase(npcName)) {
                     behavior = new ShopBehavior();
+                    isShop = true;
                 } else {
                     behavior = new DialogueBehavior(npcName);
                 }
 
-                Npc npc = new Npc(npcName, behavior);
+                Npc npc = new Npc(npcName, behavior, isShop);
                 npc.setPosition(rectangle.getCenter(new Vector2()));
 
                 npcs.put(npc.getName(), npc);
