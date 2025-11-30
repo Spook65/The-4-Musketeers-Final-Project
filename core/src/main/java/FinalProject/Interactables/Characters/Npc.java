@@ -28,6 +28,7 @@ public class Npc implements Interactable, Character {
     public Npc(String name, InteractionBehavior behavior) {
         this.name = name;
         this.behavior = behavior;
+        this.dialogue = "";
         int padding = 2;
         int npcWidth = 39;
         int npcHeight = 66;
@@ -80,6 +81,14 @@ public class Npc implements Interactable, Character {
 
     public String getName(){
         return this.name;
+    }
+
+    public void setDialogue(String dialogue) {
+        this.dialogue = dialogue;
+    }
+
+    public String getDialogue() {
+        return this.dialogue;
     }
 
     @Override
