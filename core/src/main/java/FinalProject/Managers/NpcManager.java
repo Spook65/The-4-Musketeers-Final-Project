@@ -1,6 +1,8 @@
 package FinalProject.Managers;
 
 import FinalProject.Interactables.Characters.InteractionBehavior.DialogueBehavior;
+import FinalProject.Interactables.Characters.InteractionBehavior.InteractionBehavior;
+import FinalProject.Interactables.Characters.InteractionBehavior.ShopBehavior;
 import FinalProject.Interactables.Characters.Npc;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.maps.MapLayer;
@@ -11,15 +13,9 @@ import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 
 import java.util.HashMap;
-import java.util.Objects;
 
 public final class NpcManager {
     private final HashMap<String, Npc> npcs = new HashMap<String, Npc>();
-
-    private final String dialogue = "Hello, my name is Mr.Moncler. " +
-        "How may I help you on this very fine day sir! " +
-        "Can't you see there are houses to rob! " +
-        "Go make me money! ";
 
     public NpcManager(TiledMap tiledMap){
         MapLayer mapLayer = tiledMap.getLayers().get("Characters");
@@ -30,7 +26,18 @@ public final class NpcManager {
                 RectangleMapObject rectangleMapObject = (RectangleMapObject) object;
                 Rectangle rectangle = rectangleMapObject.getRectangle();
 
-                Npc npc = new Npc(object.getName(), new DialogueBehavior(this.dialogue));
+                String npcName = object.getName();
+
+                InteractionBehavior behavior;
+                if ("Mr.Moncler".equalsIgnoreCase(npcName)
+                    || "Mr Moncler".equalsIgnoreCase(npcName)
+                    || "Moncler".equalsIgnoreCase(npcName)) {
+                    behavior = new ShopBehavior();
+                } else {
+                    behavior = new DialogueBehavior(npcName);
+                }
+
+                Npc npc = new Npc(npcName, behavior);
                 npc.setPosition(rectangle.getCenter(new Vector2()));
 
                 npcs.put(npc.getName(), npc);

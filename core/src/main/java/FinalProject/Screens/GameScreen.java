@@ -10,6 +10,7 @@ import FinalProject.Player.Player;
 import FinalProject.Player.PlayerInteract;
 import FinalProject.Player.PlayerStatsIO;
 import FinalProject.Systems.LootSearchSystem;
+import FinalProject.ShopSystem;
 import FinalProject.UIUtilities;
 import com.badlogic.gdx.Game;
 import FinalProject.Player.UserInputs;
@@ -50,13 +51,19 @@ public class GameScreen implements Screen {
 
     private Array<Bullet> bullets;
 
-    // Pause system
     private boolean paused = false;
     private PauseMenu pauseMenu;
 
+    private final boolean loadFromSave;
+
     public GameScreen(Game game, TiledMap tiledMap) {
+        this(game, tiledMap, false);
+    }
+
+    public GameScreen(Game game, TiledMap tiledMap, boolean loadFromSave) {
         this.game = game;
         this.tiledMap = tiledMap;
+        this.loadFromSave = loadFromSave;
 
         this.spriteBatch = new SpriteBatch();
         this.renderer = new OrthogonalTiledMapRenderer(tiledMap);
@@ -68,6 +75,7 @@ public class GameScreen implements Screen {
         this.playerInteract = new PlayerInteract(interactableManager.getInteractables());
 
         this.bullets = new Array<>();
+        UIUtilities.changeSpriteBatch(spriteBatch);
 
         this.camera = new OrthographicCamera();
         this.viewport = new FitViewport(1280, 960, camera);
@@ -78,6 +86,10 @@ public class GameScreen implements Screen {
         this.player = new Player(playerSpawnManager.getPlayerSpawnPosition(), this, collisionManager);
         collisionManager.addDynamicCollidable(player);
 
+        if (loadFromSave && SaveManager.hasSave()) {
+            SaveManager.applyToPlayer(this.player);
+        }
+
         for (Npc npc : npcManager.getNpcs().values()) {
             collisionManager.addDynamicCollidable(npc);
             interactableManager.addInteractable(npc);
@@ -86,8 +98,12 @@ public class GameScreen implements Screen {
 
     @Override
     public void show() {
+        SoundManager.stopAll();
         SoundManager.play("adventure_soundtrack");
-        UIUtilities.init(spriteBatch);
+        
+        if (previousGameScreen != null) {
+            UIUtilities.init(spriteBatch);
+        }
         
         UIUtilities.setPlayerInventory(player.getInventory());
         
@@ -139,10 +155,27 @@ public class GameScreen implements Screen {
         }
     }
 
-    public void resize(int width, int height) { viewport.update(width, height, true); }
-    public void pause() {}
+    @Override
+    public void resize(int width, int height) {
+        viewport.update(width, height, true);
+    }
+
+    // AUTO-SAVE
+    @Override
+    public void pause() {
+        SaveManager.save(this.player);
+        PlayerStatsIO.save(this.player.getStats());
+    }
+
+    @Override
     public void resume() {}
-    public void hide() {}
+
+    // AUTO-SAVE
+    @Override
+    public void hide() {
+        SaveManager.save(this.player);
+        PlayerStatsIO.save(this.player.getStats());
+    }
 
     public void update(float delta) {
 
@@ -154,19 +187,24 @@ public class GameScreen implements Screen {
         LockPickSystem.update(delta);
         LootSearchSystem.update(delta);
 
+        ShopSystem.update(delta);
+
         for (Bullet bullet : bullets) bullet.update(delta);
+
+        if (UserInputs.isInventoryTogglePressed()) {
+            player.getInventoryUI().toggle();
+        }
 
         if (player.isMoving()) {
             DialogueSystem.close();
             LockPickSystem.close();
             LootSearchSystem.close();
+            ShopSystem.close();
+            player.getInventoryUI().close();
         }
 
         if (UserInputs.isInteractPressed()) playerInteract.update(player);
-
-        if (UserInputs.isInventoryTogglePressed()) {
-            player.getInventoryUI().toggle();
-        }
+        
         if (player.getInventoryUI().isVisible()) {
             UIUtilities.handleInventorySelection(player.getPosition());
         }
@@ -182,6 +220,8 @@ public class GameScreen implements Screen {
         DialogueSystem.draw(spriteBatch);
         LootSearchSystem.draw(spriteBatch);
 
+        ShopSystem.draw(spriteBatch);
+
         for (Bullet bullet : bullets)
             bullet.draw(spriteBatch);
 
@@ -189,16 +229,25 @@ public class GameScreen implements Screen {
             UIUtilities.drawInventoryUI(spriteBatch);
         }
     }
+    
     @Override
     public void dispose() {
         spriteBatch.dispose();
         player.getInventoryUI().dispose();
         LootSearchSystem.dispose();
         UIUtilities.dispose();
+
         PlayerStatsIO.save(this.player.getStats());
-        
+        SaveManager.save(this.player);
     }
 
+    public TiledMap getMap() {
+        return this.tiledMap;
+    }
+
+    public SpriteBatch getSpriteBatch() {
+        return this.spriteBatch;
+    }
 
     public void setPreviousGameScreen(GameScreen gameScreen) {
         this.previousGameScreen = gameScreen;

@@ -4,6 +4,7 @@ import FinalProject.Interactables.Interactable;
 import FinalProject.Managers.SoundManager;
 import FinalProject.Player.Player;
 import FinalProject.Systems.LockPickSystem;
+import FinalProject.UIUtilities;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.math.Rectangle;
@@ -42,7 +43,8 @@ public class Exit implements Interactable, Pickable, ActionListener {
             SoundManager.play("locked_door");
             LockPickSystem.start(player, this);
         } else {
-            SoundManager.play("unlocked_door");
+            SoundManager.get("unlocked_door").play(1, 2, 1);
+            UIUtilities.changeSpriteBatch(null);
             player.getGameScreen().backToWorld();
         }
     }

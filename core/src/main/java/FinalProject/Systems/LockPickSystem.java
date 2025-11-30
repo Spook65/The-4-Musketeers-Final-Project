@@ -34,7 +34,7 @@ public final class LockPickSystem {
     public static void draw(SpriteBatch spriteBatch) {
         if (active == null) return;
 
-        UIUtilities.drawPlayerProgressBar(TextureManager.get("UI-561"), TextureManager.get("UI-575"), active.player.getPosition(), active.progressPercentage);
+        UIUtilities.drawPlayerProgressBar(spriteBatch, TextureManager.get("UI-561"), TextureManager.get("UI-575"), active.player.getPosition(), active.progressPercentage);
     }
 
     public static void update(float delta) {

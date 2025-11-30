@@ -1,30 +1,26 @@
-//
-// Source code recreated from a .class file by IntelliJ IDEA
-// (powered by FernFlower decompiler)
-//
-
 package FinalProject;
 
 import FinalProject.Screens.GameScreen;
 import FinalProject.Screens.LoadingScreen;
+import FinalProject.Screens.MainScreen;
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
-import FinalProject.Screens.MainScreen;
 
 public class Main extends Game {
     private LoadingScreen loadingScreen;
     private GameScreen gameScreen;
     private MainScreen mainMenuScreen;
 
-
+    @Override
     public void create() {
-        // Start with the loading screen first
+
         this.loadingScreen = new LoadingScreen(this);
         this.setScreen(this.loadingScreen);
     }
 
+    @Override
     public void dispose() {
-        super.dispose(); // Added to properly clean up resources
+        super.dispose(); // clean up resources
     }
 
     public void showMainScreen() {
@@ -34,20 +30,40 @@ public class Main extends Game {
         this.setScreen(this.mainMenuScreen);
     }
 
-
     public void showLoadingScreen() {
         if (this.loadingScreen == null) {
             this.loadingScreen = new LoadingScreen(this);
         }
-        // Make sure to actually switch to the loading screen
         this.setScreen(this.loadingScreen);
     }
 
+
     public void showGameScreen() {
         if (this.gameScreen == null) {
-            this.gameScreen = new GameScreen(this, (new TmxMapLoader()).load("TiledMaps/rural.tmx"));
+            this.gameScreen = new GameScreen(
+                this,
+                (new TmxMapLoader()).load("TiledMaps/rural.tmx")
+            );
         }
+        this.setScreen(this.gameScreen);
+    }
 
+
+    public void startNewGame() {
+        this.gameScreen = new GameScreen(
+            this,
+            (new TmxMapLoader()).load("TiledMaps/rural.tmx")
+        );
+        this.setScreen(this.gameScreen);
+    }
+
+
+    public void showLoadedGameScreen() {
+        this.gameScreen = new GameScreen(
+            this,
+            (new TmxMapLoader()).load("TiledMaps/rural.tmx"),
+            true
+        );
         this.setScreen(this.gameScreen);
     }
 

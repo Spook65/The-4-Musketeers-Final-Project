@@ -28,7 +28,10 @@ public class Npc implements Interactable, Character {
     public Npc(String name, InteractionBehavior behavior) {
         this.name = name;
         this.behavior = behavior;
-        this.collisionRectangle = new Rectangle(position.x, position.y, 47, 84);
+        int padding = 2;
+        int npcWidth = 39;
+        int npcHeight = 66;
+        this.collisionRectangle = new Rectangle(position.x + padding, position.y, npcWidth, npcHeight);
 
         idleAnimationUp =  AnimationManager.get(name + ".standing.up");
         idleAnimationRight =  AnimationManager.get(name + ".standing.right");

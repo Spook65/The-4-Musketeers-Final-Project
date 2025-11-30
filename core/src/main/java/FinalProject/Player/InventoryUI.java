@@ -10,13 +10,17 @@ public class InventoryUI {
     public boolean isVisible() {
         return visible;
     }
-    
+
     public void show() {
         visible = true;
     }
-    
+
     public void hide() {
         visible = false;
+    }
+
+    public void close() {
+        this.visible = false;
     }
 
     public void dispose() {

@@ -26,7 +26,7 @@ public class RoomDoor implements Interactable, Pickable, ActionListener {
         if (Math.random() > 0.25){
             this.isLocked = false;
         } else {
-            this.isLocked = true;
+            this.isLocked = false;
         }
     }
 
@@ -48,15 +48,18 @@ public class RoomDoor implements Interactable, Pickable, ActionListener {
     }
     @Override
     public void interact(Player player) {
-        float doorYPos = this.rectangle.y;
+        Vector2 doorPos = new Vector2();
+        this.rectangle.getPosition(doorPos);
+
         if (isLocked) {
             SoundManager.play("locked_door");
             LockPickSystem.start(player, this);
         } else {
-            if (player.getPosition().y > doorYPos) {
-                player.move(new Vector2(0, -150));
-            } else if (player.getPosition().y < doorYPos) {
-                player.move(new Vector2(0, 150));
+            SoundManager.get("unlocked_door").play(1, 5, 1);
+            if (player.getPosition().y > doorPos.y) {
+                player.setPosition(doorPos.sub(new Vector2(0, 25)));
+            } else if (player.getPosition().y < doorPos.y) {
+                player.setPosition(doorPos.add(new Vector2(0, 5 + this.rectangle.getHeight())));
             }
         }
     }

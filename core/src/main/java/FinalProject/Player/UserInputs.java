@@ -1,35 +1,44 @@
 package FinalProject.Player;
 
+import FinalProject.Managers.KeybindManager;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 
 public class UserInputs {
+
     public static boolean isUpPressed() {
-        return Gdx.input.isKeyPressed(Input.Keys.W) || Gdx.input.isKeyPressed(Input.Keys.UP);
+        return Gdx.input.isKeyPressed(KeybindManager.getKey(KeybindManager.MOVE_UP));
     }
-    public static boolean isEscapePressed() {
-        return Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.ESCAPE);
-    }
+
     public static boolean isDownPressed(){
-        return Gdx.input.isKeyPressed(Input.Keys.S) || Gdx.input.isKeyPressed(Input.Keys.DOWN);
+        return Gdx.input.isKeyPressed(KeybindManager.getKey(KeybindManager.MOVE_DOWN));
     }
+
     public static boolean isLeftPressed(){
-        return Gdx.input.isKeyPressed(Input.Keys.A) || Gdx.input.isKeyPressed(Input.Keys.LEFT);
+        return Gdx.input.isKeyPressed(KeybindManager.getKey(KeybindManager.MOVE_LEFT));
     }
+
     public static boolean isRightPressed(){
-        return Gdx.input.isKeyPressed(Input.Keys.D) || Gdx.input.isKeyPressed(Input.Keys.RIGHT);
+        return Gdx.input.isKeyPressed(KeybindManager.getKey(KeybindManager.MOVE_RIGHT));
     }
+
     public static boolean isInteractPressed(){
-        return Gdx.input.isKeyJustPressed(Input.Keys.E);
+        return Gdx.input.isKeyJustPressed(KeybindManager.getKey(KeybindManager.INTERACT));
+    }
+
+    public static boolean isEscapePressed() {
+        return Gdx.input.isKeyJustPressed(KeybindManager.getKey(KeybindManager.PAUSE));
+    }
+
+    public static boolean isPausedPressed(){
+        return Gdx.input.isKeyPressed(KeybindManager.getKey(KeybindManager.PAUSE));
+    }
+
+    public static boolean isInventoryTogglePressed() {
+        return Gdx.input.isKeyJustPressed(KeybindManager.getKey(KeybindManager.INVENTORY));
     }
 
     public static boolean isLeftMouseButtonPressed() {
         return Gdx.input.isButtonPressed(Input.Buttons.LEFT);
-    }
-    public static boolean isPausedPressed(){
-        return Gdx.input.isKeyPressed(Input.Keys.ESCAPE);
-    }
-    public static boolean isInventoryTogglePressed() {
-        return Gdx.input.isKeyJustPressed(Input.Keys.I);
     }
 }

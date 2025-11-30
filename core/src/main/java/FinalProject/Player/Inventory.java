@@ -26,7 +26,8 @@ public class Inventory {
             return true;
         }
 
-        System.out.println("Inventory too heavy! Need " + totalWeight + " weight, only have " + (maxWeight - currentWeight) + " available.");
+        System.out.println("Inventory too heavy! Need " + totalWeight + " weight, only have " +
+            (maxWeight - currentWeight) + " available.");
         return false;
     }
 
@@ -38,6 +39,14 @@ public class Inventory {
     public void removeItem(Item item) {
         if (items.removeValue(item, true)) {
             currentWeight -= item.getItemWeight() * item.getAmount();
+        }
+    }
+
+    public void removeItem(int index) {
+        if (index >= 0 && index < items.size) {
+            Item removed = items.removeIndex(index);
+            currentWeight -= removed.getItemWeight();
+            System.out.println("Removed " + removed.getName() + " from inventory");
         }
     }
 
@@ -57,14 +66,10 @@ public class Inventory {
         return coins;
     }
 
-    public void removeItem(int index) {
-        if (index >= 0 && index < items.size) {
-            Item removed = items.removeIndex(index);
-            currentWeight -= removed.getItemWeight();
-            System.out.println("Removed " + removed.getName() + " from inventory");
-        }
+    public void setCoins(int coins) {
+        this.coins = coins;
     }
-    
+
     public Array<Item> getItems() {
         return items;
     }
@@ -88,5 +93,11 @@ public class Inventory {
     public void updateMaxWeight(float newMaxWeight) {
         this.maxWeight = newMaxWeight;
         System.out.println("Inventory max weight updated to: " + newMaxWeight);
+    }
+
+    public void clear() {
+        items.clear();
+        currentWeight = 0f;
+        coins = 0;
     }
 }

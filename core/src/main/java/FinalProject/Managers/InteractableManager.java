@@ -1,5 +1,6 @@
 package FinalProject.Managers;
 
+import FinalProject.Interactables.JapanDoor;
 import FinalProject.Interactables.Pickable.HouseDoor;
 import FinalProject.Interactables.Pickable.Exit;
 import FinalProject.Interactables.Pickable.RoomDoor;
@@ -21,13 +22,6 @@ public class InteractableManager {
         MapLayer layer = tiledMap.getLayers().get("Lootables");
         if (layer != null){
             for (MapObject object : layer.getObjects()){
-                // Filter out the interactable objects in the map by their class name in Tiles.
-                if ("common".equals(object.getProperties().get("type",String.class))) {
-                    Rectangle rectangle = ((RectangleMapObject) object).getRectangle();
-                    String type = object.getProperties().get("type", String.class);
-                    interactables.add(new LootContainer(rectangle, type));
-                }
-
                 // Roll random chance and spawn in loot at our loot_spawn's
                 if ("loot_node".equals(object.getProperties().get("type",String.class))) {
                     float chanceToSpawn = 0.3f;
@@ -36,6 +30,13 @@ public class InteractableManager {
                         interactables.add(new LootNode(rectangle, "common"));
                         System.out.println("Spawning loot_node");
                     }
+                }
+
+                // Filter out the interactable objects in the map by their class name in Tiles.
+                if ("common".equals(object.getProperties().get("type",String.class))) {
+                    Rectangle rectangle = ((RectangleMapObject) object).getRectangle();
+                    String type = object.getProperties().get("type", String.class);
+                    interactables.add(new LootContainer(rectangle, type));
                 }
             }
         }
@@ -64,6 +65,12 @@ public class InteractableManager {
                     if (object instanceof RectangleMapObject) {
                         Rectangle rect = ((RectangleMapObject) object).getRectangle();
                         interactables.add(new Exit(rect));
+                    }
+                }
+                if ("Japan_Door".equals(objClass)) {
+                    if (object instanceof RectangleMapObject) {
+                        Rectangle rect = ((RectangleMapObject) object).getRectangle();
+                        interactables.add(new JapanDoor(rect));
                     }
                 }
             }

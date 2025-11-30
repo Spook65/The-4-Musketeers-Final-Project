@@ -15,27 +15,26 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Array;
 
-
 public final class UIUtilities {
-	private static final float WINDOW_WIDTH = 1296;
+    private static final float WINDOW_WIDTH = 1296;
     private static final float WINDOW_HEIGHT = 980;
     private static final BitmapFont font = FontGenerator.getFont();
     private static Array<Item> items;
     private static SpriteBatch spriteBatch;
     private static Inventory playerInventory;
-    
+
     private static Item selectedItem = null;
     private static int selectedItemIndex = -1;
     private static Array<Rectangle> lootSlotBounds = new Array<>();
     private static Rectangle addButtonBounds = new Rectangle();
     private static boolean showAddButton = false;
-    
+
     private static Item selectedInventoryItem = null;
     private static int selectedInventoryItemIndex = -1;
     private static Array<Rectangle> inventorySlotBounds = new Array<>();
     private static Rectangle dropButtonBounds = new Rectangle();
     private static boolean showDropButton = false;
-    
+
     private UIUtilities(){}  // Prevents instantiation.
 
     public static void init(SpriteBatch spriteBatch){
@@ -44,12 +43,17 @@ public final class UIUtilities {
             UIUtilities.spriteBatch = spriteBatch;
         }
     }
-    
+
+    public static void changeSpriteBatch(SpriteBatch spriteBatch){
+        UIUtilities.spriteBatch = null;
+        UIUtilities.spriteBatch = spriteBatch;
+    }
+
     public static void setPlayerInventory(Inventory inventory) {
         playerInventory = inventory;
     }
 
-    public static void drawPlayerProgressBar(Texture emptyBar, Texture fillBar, Vector2 position, float progress) {
+    public static void drawPlayerProgressBar(SpriteBatch spriteBatch, Texture emptyBar, Texture fillBar, Vector2 position, float progress) {
         float emptyOffsetX = -12;
         float emptyOffsetY = 65;
         float fillOffsetX = emptyOffsetX + 9.75f;
@@ -119,15 +123,15 @@ public final class UIUtilities {
         int totalSlots = items.size;
         int cols = 3;
         int rows = 1 + items.size / 3;
-        
+
         for (int r = 0; r < rows; r++) {
             for (int c = 0; c < cols; c++) {
                 int index = r * cols + c;
                 if (index >= totalSlots) break;
-                
+
                 float slotX = startX + c * (emptySlotWidth + 10);
                 float slotY = startY - r * (emptySlotHeight + 10);
-                
+
                 spriteBatch.draw(emptySlot, slotX, slotY, emptySlotWidth, emptySlotHeight);
             }
         }
@@ -140,17 +144,18 @@ public final class UIUtilities {
 
             int slotX = startX + c * (emptySlotWidth + 10);
             int slotY = startY - r * (emptySlotHeight + 10);
-            
+
             lootSlotBounds.add(new Rectangle(slotX, slotY, emptySlotWidth, emptySlotHeight));
-            
+
             if (i == selectedItemIndex) {
                 spriteBatch.setColor(1f, 0.85f, 0f, 1f);
                 spriteBatch.draw(emptySlot, slotX - 4, slotY - 4, emptySlotWidth + 8, emptySlotHeight + 8);
                 spriteBatch.setColor(1f, 1f, 1f, 1f);
             }
-            
+
             spriteBatch.draw(items.get(i).getTexture(), slotX, slotY, emptySlotWidth, emptySlotHeight);
-            
+
+            //draw weight info
             font.getData().setScale(0.8f);
             font.setColor(Color.YELLOW);
             String weightText = String.format("%.1fg", items.get(i).getItemWeight());
@@ -162,10 +167,10 @@ public final class UIUtilities {
             for (int i = actualRevealed; i < items.size; i++) {
                 int r = i / cols;
                 int c = i % cols;
-                
+
                 int slotX = startX + c * (emptySlotWidth + 10);
                 int slotY = startY - r * (emptySlotHeight + 10);
-                
+
                 if (i == actualRevealed) {
                     spriteBatch.draw(
                         questionMarkEmpty,
@@ -199,17 +204,19 @@ public final class UIUtilities {
                 }
             }
         }
-        
+
         if (selectedItem != null && showAddButton) {
             float buttonWidth = 200;
             float buttonHeight = 60;
             float buttonX = boxPosition.x + (searchBoxWidth - buttonWidth) / 2;
             float buttonY = boxPosition.y + 30;
-            
+
             addButtonBounds.set(buttonX, buttonY, buttonWidth, buttonHeight);
-            
+
+            // Check if item can be added
             boolean canAdd = playerInventory != null && playerInventory.canAddItem(selectedItem);
-            
+
+            // Draw button background
             if (canAdd) {
                 spriteBatch.setColor(0.2f, 0.8f, 0.2f, 0.9f);
             } else {
@@ -217,11 +224,13 @@ public final class UIUtilities {
             }
             spriteBatch.draw(buttonBase, buttonX, buttonY, buttonWidth, buttonHeight);
             spriteBatch.setColor(1f, 1f, 1f, 1f);
-            
+
+            // Draw button border
             spriteBatch.setColor(1f, 1f, 1f, 1f);
             spriteBatch.draw(emptySlot, buttonX - 2, buttonY - 2, buttonWidth + 4, buttonHeight + 4);
             spriteBatch.setColor(1f, 1f, 1f, 1f);
-            
+
+            // Draw button text
             font.getData().setScale(1.2f);
             font.setColor(Color.WHITE);
             String buttonText = canAdd ? "Add to Inventory" : "Too Heavy!";
@@ -229,7 +238,8 @@ public final class UIUtilities {
             float textX = buttonX + (buttonWidth - layout.width) / 2;
             float textY = buttonY + (buttonHeight + layout.height) / 2;
             font.draw(spriteBatch, buttonText, textX, textY);
-            
+
+            // Draw item info below button
             font.getData().setScale(1.0f);
             font.setColor(Color.YELLOW);
             String itemInfo = String.format("%s (%.1fg)", selectedItem.getName(), selectedItem.getItemWeight());
@@ -237,30 +247,30 @@ public final class UIUtilities {
             float infoX = buttonX + (buttonWidth - infoLayout.width) / 2;
             float infoY = buttonY - 10;
             font.draw(spriteBatch, itemInfo, infoX, infoY);
-            
+
             font.getData().setScale(1.0f);
         }
-        
+
         font.setColor(Color.WHITE);
     }
-    
+
     public static void drawInventoryUI(SpriteBatch spriteBatch) {
         if (spriteBatch == null || playerInventory == null) return;
-        
+
         Texture inventoryBox = TextureManager.get("UI-394");
         Texture emptySlot = TextureManager.get("UI-72");
         Texture buttonBase = TextureManager.get("UI-1");
-        
+
         float inventoryBoxWidth = 450;
         float inventoryBoxHeight = 600;
         float boxX = 15;
         float boxY = WINDOW_HEIGHT - inventoryBoxHeight - 15;
-        
+
         int emptySlotWidth = 100;
         int emptySlotHeight = 100;
-        
+
         spriteBatch.draw(inventoryBox, boxX, boxY, inventoryBoxWidth, inventoryBoxHeight);
-        
+
         //draw title
         font.getData().setScale(1.5f);
         font.setColor(Color.WHITE);
@@ -269,51 +279,51 @@ public final class UIUtilities {
         float titleY = boxY + inventoryBoxHeight - 40;
         font.draw(spriteBatch, "Inventory", titleX, titleY);
         font.getData().setScale(1.0f);
-        
+
         //weight info
         font.getData().setScale(1.0f);
         font.setColor(Color.CYAN);
-        String weightInfo = String.format("Weight: %.1f / %.1f g", 
+        String weightInfo = String.format("Weight: %.1f / %.1f g",
             playerInventory.getCurrentWeight(), playerInventory.getMaxWeight());
         GlyphLayout weightLayout = new GlyphLayout(font, weightInfo);
         float weightX = boxX + (inventoryBoxWidth - weightLayout.width) / 2;
         float weightY = boxY + 80;
         font.draw(spriteBatch, weightInfo, weightX, weightY);
-        
+
         int paddingX = 65;
         int paddingY = 187;
         int startX = (int) (boxX + paddingX);
         int startY = (int) (boxY + inventoryBoxHeight - paddingY);
-        
+
         inventorySlotBounds.clear();
         Array<Item> inventoryItems = playerInventory.getItems();
-        
+
         int cols = 3;
         int rows = inventoryItems.size == 0 ? 0 : (inventoryItems.size + cols - 1) / cols;
-        
+
         //draw inventory items
         for (int r = 0; r < rows; r++) {
             for (int c = 0; c < cols; c++) {
                 int index = r * cols + c;
                 if (index >= inventoryItems.size) break;
-                
+
                 float slotX = startX + c * (emptySlotWidth + 10);
                 float slotY = startY - r * (emptySlotHeight + 10);
-                
+
                 //draw empty slot background
                 spriteBatch.draw(emptySlot, slotX, slotY, emptySlotWidth, emptySlotHeight);
-                
+
                 inventorySlotBounds.add(new Rectangle(slotX, slotY, emptySlotWidth, emptySlotHeight));
-                
+
                 if (index == selectedInventoryItemIndex) {
                     spriteBatch.setColor(1f, 0.85f, 0f, 1f);
                     spriteBatch.draw(emptySlot, slotX - 4, slotY - 4, emptySlotWidth + 8, emptySlotHeight + 8);
                     spriteBatch.setColor(1f, 1f, 1f, 1f);
                 }
-                
+
                 Item item = inventoryItems.get(index);
                 spriteBatch.draw(item.getTexture(), slotX, slotY, emptySlotWidth, emptySlotHeight);
-                
+
                 font.getData().setScale(0.8f);
                 font.setColor(Color.YELLOW);
                 String weightText = String.format("%.1fg", item.getItemWeight());
@@ -321,7 +331,7 @@ public final class UIUtilities {
                 font.getData().setScale(1.0f);
             }
         }
-        
+
         if (inventoryItems.size == 0) {
             font.getData().setScale(1.2f);
             font.setColor(new Color(0.7f, 0.7f, 0.7f, 1f));
@@ -331,22 +341,22 @@ public final class UIUtilities {
             font.draw(spriteBatch, "No items", emptyX, emptyY);
             font.getData().setScale(1.0f);
         }
-        
+
         //draw drop button if selected
         if (selectedInventoryItem != null && showDropButton) {
             float buttonWidth = 200;
             float buttonHeight = 60;
             float buttonX = boxX + (inventoryBoxWidth - buttonWidth) / 2;
             float buttonY = boxY + 30;
-            
+
             dropButtonBounds.set(buttonX, buttonY, buttonWidth, buttonHeight);
-            
+
             spriteBatch.setColor(0.8f, 0.2f, 0.2f, 0.9f);
             spriteBatch.draw(buttonBase, buttonX, buttonY, buttonWidth, buttonHeight);
             spriteBatch.setColor(1f, 1f, 1f, 1f);
-            
+
             spriteBatch.draw(emptySlot, buttonX - 2, buttonY - 2, buttonWidth + 4, buttonHeight + 4);
-            
+
             font.getData().setScale(1.2f);
             font.setColor(Color.WHITE);
             String buttonText = "Drop Item";
@@ -354,51 +364,52 @@ public final class UIUtilities {
             float textX = buttonX + (buttonWidth - layout.width) / 2;
             float textY = buttonY + (buttonHeight + layout.height) / 2;
             font.draw(spriteBatch, buttonText, textX, textY);
-            
+
             font.getData().setScale(1.0f);
             font.setColor(Color.YELLOW);
-            String itemInfo = String.format("%s (%.1fg)", 
+            String itemInfo = String.format("%s (%.1fg)",
                 selectedInventoryItem.getName(), selectedInventoryItem.getItemWeight());
             GlyphLayout infoLayout = new GlyphLayout(font, itemInfo);
             float infoX = buttonX + (buttonWidth - infoLayout.width) / 2;
             float infoY = buttonY - 10;
             font.draw(spriteBatch, itemInfo, infoX, infoY);
-            
+
             font.getData().setScale(1.0f);
         }
-        
+
         font.setColor(Color.WHITE);
     }
-    
+
     public interface OnItemRemovedCallback {
         void onItemRemoved(int index);
     }
-    
+
     public interface OnItemDroppedCallback {
         void onItemDropped(Item item, Vector2 playerPosition);
     }
-    
+
     private static OnItemRemovedCallback itemRemovedCallback = null;
     private static OnItemDroppedCallback itemDroppedCallback = null;
-    
+
     public static void setOnItemRemovedCallback(OnItemRemovedCallback callback) {
         itemRemovedCallback = callback;
     }
-    
+
     public static void setOnItemDroppedCallback(OnItemDroppedCallback callback) {
         itemDroppedCallback = callback;
     }
-    
+
     public static void handleLootSelection() {
         if (items == null || items.size == 0) return;
-        
+
         int mouseX = Gdx.input.getX();
         int mouseY = Gdx.graphics.getHeight() - Gdx.input.getY();
-        
+
+        // Handle item selection
         if (Gdx.input.isButtonJustPressed(Input.Buttons.LEFT)) {
             boolean clickedItem = false;
-            
-            //check if clicked item
+
+            // Check if clicked on an item
             for (int i = 0; i < lootSlotBounds.size; i++) {
                 Rectangle bounds = lootSlotBounds.get(i);
                 if (bounds.contains(mouseX, mouseY)) {
@@ -415,16 +426,18 @@ public final class UIUtilities {
                     break;
                 }
             }
-            
-            //check is pressed add
+
+            // Check if clicked on Add button
             if (showAddButton && addButtonBounds.contains(mouseX, mouseY)) {
                 if (playerInventory != null && selectedItem != null) {
                     if (playerInventory.addItem(selectedItem)) {
+                        System.out.println("Added to inventory: " + selectedItem.getName());
+
                         int removedIndex = selectedItemIndex;
                         if (itemRemovedCallback != null) {
                             itemRemovedCallback.onItemRemoved(removedIndex);
                         }
-                        
+
                         items.removeIndex(selectedItemIndex);
                         selectedItem = null;
                         selectedItemIndex = -1;
@@ -438,16 +451,16 @@ public final class UIUtilities {
             }
         }
     }
-    
+
     public static void handleInventorySelection(Vector2 playerPosition) {
         if (playerInventory == null) return;
-        
+
         int mouseX = Gdx.input.getX();
         int mouseY = Gdx.graphics.getHeight() - Gdx.input.getY();
-        
+
         if (Gdx.input.isButtonJustPressed(Input.Buttons.LEFT)) {
             boolean clickedItem = false;
-            
+
             for (int i = 0; i < inventorySlotBounds.size; i++) {
                 Rectangle bounds = inventorySlotBounds.get(i);
                 if (bounds.contains(mouseX, mouseY)) {
@@ -464,15 +477,15 @@ public final class UIUtilities {
                     break;
                 }
             }
-            
+
             if (showDropButton && dropButtonBounds.contains(mouseX, mouseY)) {
                 if (selectedInventoryItem != null) {
                     if (itemDroppedCallback != null) {
                         itemDroppedCallback.onItemDropped(selectedInventoryItem, playerPosition);
                     }
-                    
+
                     playerInventory.removeItem(selectedInventoryItemIndex);
-                    
+
                     selectedInventoryItem = null;
                     selectedInventoryItemIndex = -1;
                     showDropButton = false;
