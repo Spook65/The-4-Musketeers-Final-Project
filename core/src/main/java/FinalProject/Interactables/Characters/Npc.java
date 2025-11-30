@@ -15,6 +15,7 @@ public class Npc implements Interactable, Character {
     private String dialogue;
     private final Rectangle collisionRectangle;
     private final InteractionBehavior behavior;
+    private final boolean hasShop;
 
     private final Animation<TextureRegion> currentAnimation;
     private final Animation<TextureRegion> idleAnimationUp;
@@ -25,10 +26,11 @@ public class Npc implements Interactable, Character {
 
     private Vector2 position = new Vector2();
 
-    public Npc(String name, InteractionBehavior behavior) {
+    public Npc(String name, InteractionBehavior behavior, boolean hasShop) {
         this.name = name;
         this.behavior = behavior;
         this.dialogue = "";
+        this.hasShop = hasShop;
         int padding = 2;
         int npcWidth = 39;
         int npcHeight = 66;
@@ -89,6 +91,10 @@ public class Npc implements Interactable, Character {
 
     public String getDialogue() {
         return this.dialogue;
+    }
+
+    public boolean hasShop() {
+        return hasShop;
     }
 
     @Override
