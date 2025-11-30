@@ -14,6 +14,9 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 import FinalProject.Managers.InventoryManager;
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input;
+
 
 import javax.swing.*;
 
@@ -282,6 +285,9 @@ public class Player implements Character {
         this.speed = this.speed * (stats.getDexterity() / 10f + 1);
     }
 
+    public boolean isEPressed() {
+        return Gdx.input.isKeyJustPressed(Input.Keys.E);
+    }
     public void setPosition(Vector2 position) {
         this.position = position;
         collisionRectangle.setPosition(position.x, position.y);
