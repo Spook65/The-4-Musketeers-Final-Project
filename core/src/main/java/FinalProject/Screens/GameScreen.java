@@ -4,6 +4,7 @@ import FinalProject.Bullet;
 import FinalProject.Interactables.Characters.Npc;
 import FinalProject.Systems.DialogueSystem;
 import FinalProject.Systems.LockPickSystem;
+import FinalProject.Interactables.LootNode;
 import FinalProject.Managers.*;
 import FinalProject.Player.Player;
 import FinalProject.Player.PlayerInteract;
@@ -19,6 +20,7 @@ import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
 import com.badlogic.gdx.utils.Array;
@@ -44,6 +46,7 @@ public class GameScreen implements Screen {
     private final PlayerSpawnManager playerSpawnManager;
     private final InteractableManager interactableManager;
 
+    private boolean inventoryOpen = false;
     private float stateTime = 0f;
 
     private Array<Bullet> bullets;
@@ -74,7 +77,6 @@ public class GameScreen implements Screen {
         this.bullets = new Array<>();
         UIUtilities.changeSpriteBatch(spriteBatch);
 
-
         this.camera = new OrthographicCamera();
         this.viewport = new FitViewport(1280, 960, camera);
         this.camera.position.set(0, 0, 0);
@@ -98,13 +100,29 @@ public class GameScreen implements Screen {
     public void show() {
         SoundManager.stopAll();
         SoundManager.play("adventure_soundtrack");
+        
         if (previousGameScreen != null) {
             UIUtilities.init(spriteBatch);
         }
+        
+        UIUtilities.setPlayerInventory(player.getInventory());
+        
+        UIUtilities.setOnItemDroppedCallback((item, playerPosition) -> {
+            Rectangle dropRect = new Rectangle(
+                playerPosition.x - 15, 
+                playerPosition.y - 15, 
+                30, 
+                30
+            );
+            
+            LootNode droppedLoot = new LootNode(dropRect, item);
+            interactableManager.addInteractable(droppedLoot);
+            
+            System.out.println("Item dropped on ground: " + item.getName());
+        });
 
         pauseMenu = new PauseMenu((FinalProject.Main) game, camera);
         paused = false;
-
         System.out.println("GameScreen shown");
     }
 
@@ -186,6 +204,10 @@ public class GameScreen implements Screen {
         }
 
         if (UserInputs.isInteractPressed()) playerInteract.update(player);
+        
+        if (player.getInventoryUI().isVisible()) {
+            UIUtilities.handleInventorySelection(player.getPosition());
+        }
     }
 
     public void draw() {
@@ -203,9 +225,11 @@ public class GameScreen implements Screen {
         for (Bullet bullet : bullets)
             bullet.draw(spriteBatch);
 
-        player.getInventoryUI().draw(spriteBatch);
+        if (player.getInventoryUI().isVisible()) {
+            UIUtilities.drawInventoryUI(spriteBatch);
+        }
     }
-
+    
     @Override
     public void dispose() {
         spriteBatch.dispose();

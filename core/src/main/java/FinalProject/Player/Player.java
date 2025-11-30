@@ -13,6 +13,7 @@ import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
+import FinalProject.Managers.InventoryManager;
 
 import javax.swing.*;
 
@@ -49,17 +50,17 @@ public class Player implements Character {
     public Player(Vector2 vector2, GameScreen gameScreen, CollisionManager collisionManager) {
         this.gameScreen = gameScreen;
         this.collisionManager = collisionManager;
-        this.collisionRectangle = new Rectangle(vector2.x+2, vector2.y, 44, 22); // Soz for the magic numbers.
+        this.collisionRectangle = new Rectangle(vector2.x+2, vector2.y, 44, 22);
 
         this.speed = 115f;
 
         this.stats = PlayerStatsIO.load();
-        updateStats(); // Update player's stats to the player class.
+        updateStats();
 
-        this.inventory = new Inventory(50.0f);
-        this.inventoryUI = new InventoryUI(inventory);
+        this.inventory = InventoryManager.getPlayerInventory(this.stats);
+        this.inventoryUI = new InventoryUI();
 
-        String characterModel = "Heisenberg";   // Easy way to change characterModel.
+        String characterModel = "Heisenberg";
         this.idleAnimationUp = AnimationManager.get(characterModel + ".standing.up");
         this.idleAnimationRight = AnimationManager.get(characterModel + ".standing.right");
         this.idleAnimationLeft = AnimationManager.get(characterModel + ".standing.left");

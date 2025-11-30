@@ -5,7 +5,7 @@ import com.badlogic.gdx.utils.Array;
 
 public class Inventory {
     private final Array<Item> items;
-    private final float maxWeight;
+    private float maxWeight;
     private float currentWeight;
     private int coins;
 
@@ -39,6 +39,14 @@ public class Inventory {
     public void removeItem(Item item) {
         if (items.removeValue(item, true)) {
             currentWeight -= item.getItemWeight() * item.getAmount();
+        }
+    }
+
+    public void removeItem(int index) {
+        if (index >= 0 && index < items.size) {
+            Item removed = items.removeIndex(index);
+            currentWeight -= removed.getItemWeight();
+            System.out.println("Removed " + removed.getName() + " from inventory");
         }
     }
 
@@ -80,6 +88,11 @@ public class Inventory {
 
     public float getAvailableWeight() {
         return maxWeight - currentWeight;
+    }
+
+    public void updateMaxWeight(float newMaxWeight) {
+        this.maxWeight = newMaxWeight;
+        System.out.println("Inventory max weight updated to: " + newMaxWeight);
     }
 
     public void clear() {

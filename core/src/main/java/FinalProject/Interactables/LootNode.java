@@ -51,6 +51,14 @@ public class LootNode implements Interactable {
                 break;
         }
     }
+    
+    public LootNode(Rectangle bounds, Item item) {
+        this.rectangle = bounds;
+        this.item = item;
+        this.taken = false;
+        this.containerType = null;
+        this.lootTable = null; 
+    }
 
     @Override
     public boolean canInteract(Player player) {
