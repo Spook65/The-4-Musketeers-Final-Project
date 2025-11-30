@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="27" height="20" tilewidth="48" tileheight="48" infinite="0" nextlayerid="11" nextobjectid="57">
+<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="27" height="20" tilewidth="48" tileheight="48" infinite="0" nextlayerid="11" nextobjectid="80">
  <tileset firstgid="1" name="4_Bedroom_48x48" tilewidth="48" tileheight="48" tilecount="1712" columns="16">
   <image source="4_Bedroom_48x48.png" trans="ff00ff" width="768" height="5136"/>
  </tileset>
@@ -233,5 +233,28 @@
   <object id="2" type="Exit_Door" x="719.818" y="921.091" width="96.2557" height="39.0909"/>
   <object id="3" type="Room_Door" x="336.091" y="382.909" width="95.8182" height="97"/>
  </objectgroup>
- <objectgroup id="10" name="Lootables"/>
+ <objectgroup color="#ffff00" id="10" name="Lootables">
+  <object id="57" name="loot_box" type="common" x="287.295" y="141.75" width="192.818" height="80.25"/>
+  <object id="58" name="loot_box" type="common" x="626.561" y="185.636" width="39.8735" height="21.6719"/>
+  <object id="59" name="loot_box" type="common" x="101.25" y="185.688" width="40.0924" height="21.7799"/>
+  <object id="60" name="loot_box" type="common" x="768" y="192" width="48.1818" height="28.1591"/>
+  <object id="61" name="loot_box" type="common" x="864" y="192.091" width="48" height="28.0909"/>
+  <object id="62" name="loot_box" type="common" x="960" y="192" width="96" height="28"/>
+  <object id="63" name="loot_node" type="loot_node" x="1064.27" y="296.273" width="26.9091" height="19.7273"/>
+  <object id="64" name="loot_node" type="loot_node" x="1122.13" y="296.549" width="21.4545" height="16.2767"/>
+  <object id="65" name="loot_box" type="common" x="633" y="476.875" width="33.125" height="18.25"/>
+  <object id="66" name="loot_box" type="common" x="776.813" y="477.125" width="33.4375" height="17.875"/>
+  <object id="68" name="loot_box" type="common" x="527.273" y="432.182" width="46.3636" height="72.4545"/>
+  <object id="69" name="loot_box" type="common" x="242.875" y="476.875" width="39.25" height="19"/>
+  <object id="70" name="loot_node" type="loot_node" x="211.938" y="584.301" width="20.3182" height="24.1364"/>
+  <object id="71" name="loot_node" type="loot_node" x="152.392" y="621.625" width="27.2955" height="24.125"/>
+  <object id="72" name="loot_node" type="loot_node" x="199.563" y="728.875" width="32" height="21.6875"/>
+  <object id="73" name="loot_node" type="loot_node" x="1070.5" y="563.5" width="27.125" height="20.875"/>
+  <object id="74" name="loot_node" type="loot_node" x="1117.83" y="530.391" width="19.8696" height="13.7391"/>
+  <object id="75" name="loot_box" type="common" x="1154.36" y="651" width="42.7273" height="20.8182"/>
+  <object id="76" name="loot_box" type="common" x="632.875" y="366" width="30.375" height="18"/>
+  <object id="77" name="loot_box" type="common" x="104.5" y="366.25" width="31" height="17.875"/>
+  <object id="78" name="loot_box" type="common" x="674.909" y="481.818" width="90.1818" height="28.3636"/>
+  <object id="79" name="loot_box" type="common" x="99.4545" y="505.273" width="41.8182" height="45.0909"/>
+ </objectgroup>
 </map>
