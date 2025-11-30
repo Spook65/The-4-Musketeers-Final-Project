@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="27" height="20" tilewidth="48" tileheight="48" infinite="0" nextlayerid="11" nextobjectid="2">
+<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="27" height="20" tilewidth="48" tileheight="48" infinite="0" nextlayerid="11" nextobjectid="4">
  <tileset firstgid="1" name="4_Bedroom_48x48" tilewidth="48" tileheight="48" tilecount="1712" columns="16">
   <image source="4_Bedroom_48x48.png" trans="ff00ff" width="768" height="5136"/>
  </tileset>
@@ -175,6 +175,9 @@
  <objectgroup color="#ffffff" id="8" name="Player">
   <object id="1" name="Player Spawn" x="744" y="884.364" width="45.6364" height="36"/>
  </objectgroup>
- <objectgroup id="9" name="Doors"/>
+ <objectgroup color="#aa00ff" id="9" name="Doors">
+  <object id="2" type="Exit_Door" x="719.818" y="921.091" width="96.2557" height="39.0909"/>
+  <object id="3" type="Room_Door" x="336.091" y="382.909" width="95.8182" height="97"/>
+ </objectgroup>
  <objectgroup id="10" name="Lootables"/>
 </map>
