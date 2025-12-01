@@ -1,12 +1,20 @@
 [
   {
     "name": "Mr.Moncler",
-    "dialogue": "Hello, welcome to my shop!",
+    "dialogue": "Ahh... there you are. Footsteps lighter than regret itself. You look like someone with a purpose heavy enough to crack a spine. Tell me, what's worth that weight on your back?",
     "hasShop": true
   },
   {
     "name": "YN",
-    "dialogue": "Let's rob some houses!",
+    "dialogue": "Kid… I hung up the mask years ago. Your eyes? They’re where mine used to be — hungry, scared, stubborn. You’re chasing something you can’t afford to lose. Be careful. Purpose like that makes people dangerous… even to themselves.",
     "hasShop": false
+  },
+  {
+    "name": "Cop",
+    "dialogue": "Relax, I’m not here to cuff you. If I wanted you behind bars, you wouldn’t have made it past breakfast. Just… don’t bleed the streets too dry. Makes my paperwork annoying.",
+    "hasShop": false
+  },
+  {
+
   }
 ]
