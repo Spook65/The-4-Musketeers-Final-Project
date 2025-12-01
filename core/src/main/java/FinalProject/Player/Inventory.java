@@ -45,7 +45,7 @@ public class Inventory {
     public void removeItem(int index) {
         if (index >= 0 && index < items.size) {
             Item removed = items.removeIndex(index);
-            currentWeight -= removed.getItemWeight();
+            currentWeight -= removed.getItemWeight() * removed.getAmount();
             System.out.println("Removed " + removed.getName() + " from inventory");
         }
     }
@@ -93,6 +93,11 @@ public class Inventory {
     public void updateMaxWeight(float newMaxWeight) {
         this.maxWeight = newMaxWeight;
         System.out.println("Inventory max weight updated to: " + newMaxWeight);
+    }
+
+    public void applyStrengthStat(float strength) {
+        float newMax = 50f + ((strength - 1f) * 15f);
+        updateMaxWeight(newMax);
     }
 
     public void clear() {
