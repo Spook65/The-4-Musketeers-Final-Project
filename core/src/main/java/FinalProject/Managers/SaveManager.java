@@ -50,7 +50,7 @@ public class SaveManager {
             si.weight = item.getItemWeight();
             si.amount = item.getAmount();
             data.items.add(si);
-        }
+        } 
 
         Json json = new Json();
         json.setUsePrototypes(false);

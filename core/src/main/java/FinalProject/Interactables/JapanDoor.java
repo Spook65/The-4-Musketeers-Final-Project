@@ -3,11 +3,14 @@ package FinalProject.Interactables;
 import FinalProject.Interactables.Interactable;
 import FinalProject.Screens.GameScreen;
 import FinalProject.Systems.LockPickSystem;
+import FinalProject.Managers.InventoryManager;
 import FinalProject.Managers.SoundManager;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Rectangle;
+
+import FinalProject.Player.Inventory;
 import FinalProject.Player.Player;
 
 import java.awt.event.ActionEvent;
@@ -17,10 +20,11 @@ public class JapanDoor implements Interactable {
     private Rectangle rectangle;
     private GameScreen gameScreen;
     private boolean isLocked;
-
+    private Inventory inventory;
+    
     public JapanDoor(Rectangle rectangle){
         this.rectangle = rectangle;
-
+        
         this.isLocked = false;
     }
 
@@ -44,6 +48,7 @@ public class JapanDoor implements Interactable {
                 int number = MathUtils.random(1, 4);
                 this.gameScreen = new GameScreen(player.getGameScreen().getGame(),new TmxMapLoader().load("TiledMaps/japantown.tmx"));
                 player.getGameScreen().setGameScreen(this.gameScreen);
+                this.inventory = InventoryManager.getPlayerInventory(player.getStats());
             } else {
                 player.getGameScreen().setGameScreen(this.gameScreen);
             }
