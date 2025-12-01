@@ -97,6 +97,10 @@ public class Npc implements Interactable, Character {
         return hasShop;
     }
 
+    public InteractionBehavior getBehavior() {
+        return behavior;
+    }
+
     @Override
     public Rectangle getCollisionRectangle() {
         return this.collisionRectangle;
