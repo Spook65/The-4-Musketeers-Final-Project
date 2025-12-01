@@ -8,19 +8,21 @@ public class InventoryManager {
 
     public static Inventory getPlayerInventory(PlayerStats stats) {
         if (playerInventory == null) {
-            float baseWeight = 40;
-            float maxWeight = baseWeight + stats.getStrength() * 10f;
-            playerInventory = new Inventory(maxWeight);
+            playerInventory = new Inventory(calculateInventoryWeight(stats));
         } else {
-            float newMaxWeight = stats.getStrength() * 10f;
-            playerInventory.updateMaxWeight(newMaxWeight);
+            playerInventory.updateMaxWeight(calculateInventoryWeight(stats));
         }
         return playerInventory;
     }
 
+    public static float calculateInventoryWeight (PlayerStats stats) {
+        float baseWeight = 40;
+
+        return baseWeight + stats.getStrength() * 10f;
+    }
+
     public static void resetInventory(PlayerStats stats) {
-        float maxWeight = stats.getStrength() * 10f;
-        playerInventory = new Inventory(maxWeight);
+        playerInventory = new Inventory(calculateInventoryWeight(stats));
     }
 
     public static void dispose() {
