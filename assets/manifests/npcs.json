@@ -1,0 +1,12 @@
+[
+  {
+    "name": "Mr.Moncler",
+    "dialogue": "Hello, welcome to my shop!",
+    "hasShop": true
+  },
+  {
+    "name": "YN",
+    "dialogue": "Let's rob some houses!",
+    "hasShop": false
+  }
+]
