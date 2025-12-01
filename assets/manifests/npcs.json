@@ -63,5 +63,10 @@
     "name": "Sprinkly",
     "dialogue": "The walls talk to me! They whisper your name in bright colors and broken shapes. Something big is coming, and it’s painted in red.",
     "hasShop": false
+  },
+  {
+    "name": "Sum Ting Wong",
+    "dialogue": "You look intact… for now. This city breaks people in elegant ways. Don’t wait until you’re unfixable.",
+    "hasShop": false
   }
 ]
