@@ -25,7 +25,9 @@
     "hasShop": false
   },
   {
-
+    "name": "B Han",
+    "dialogue": "Names carry weight in this city. Yours is starting to echo in the wrong alleys. Tread lightly, people are listening.",
+    "hasShop": false
   },
   {
 
