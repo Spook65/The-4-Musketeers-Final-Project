@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.11.2" class="japantown" orientation="orthogonal" renderorder="right-down" width="27" height="20" tilewidth="48" tileheight="48" infinite="0" nextlayerid="11" nextobjectid="125">
+<map version="1.10" tiledversion="1.11.2" class="japantown" orientation="orthogonal" renderorder="right-down" width="27" height="20" tilewidth="48" tileheight="48" infinite="0" nextlayerid="11" nextobjectid="132">
  <properties>
   <property name="name" value="japantown"/>
  </properties>
@@ -159,6 +159,13 @@
  <objectgroup id="8" name="Characters">
   <object id="1" name="Sum Ting Wong" x="1103.88" y="572.75" width="48.375" height="51.5"/>
   <object id="119" name="Mr.Moncler" x="238.667" y="856" width="50.6667" height="49.3333"/>
+  <object id="125" name="Damian Wayne" x="651.091" y="80.5455" width="41.6364" height="35.2727"/>
+  <object id="126" name="Cop" x="766.667" y="865.333" width="53.3333" height="48"/>
+  <object id="127" name="Fardeen Yager" x="430.667" y="383.667" width="45.3333" height="43.3333"/>
+  <object id="128" name="B Han" x="1239" y="147" width="43" height="39"/>
+  <object id="129" name="Bill Kirkland" x="526.5" y="863.5" width="49" height="45"/>
+  <object id="130" name="Phun Winning" x="338.333" y="480.333" width="45" height="46"/>
+  <object id="131" name="Sprinkly" x="766.333" y="430.333" width="50" height="43"/>
  </objectgroup>
  <objectgroup color="#aa00ff" id="7" name="Doors">
   <object id="114" type="House_Door" x="1149" y="69" width="54" height="64.5"/>
