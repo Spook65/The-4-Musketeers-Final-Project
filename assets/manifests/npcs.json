@@ -43,5 +43,13 @@
     "name": "Colonel Chicken",
     "dialogue": "Welcome, welcome! Don’t mind the cameras, they’re for ‘customer safety’. Now tell me… what brings a troubled soul to my humble coop?",
     "hasShop": false
+  },
+  {
+    "name": "Damian Wayne",
+    "dialogue": "I’ve been watching you. One wrong step and you’ll cross a line you won’t return from. Decide who you are… before someone else decides for you.",
+    "hasShop": false
+  },
+  {
+
   }
 ]
