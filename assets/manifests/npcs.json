@@ -38,5 +38,10 @@
     "name": "Budah B Withu",
     "dialogue": "Chaos hums like a low drumbeat, my friend. Your rhythm’s off — your energy’s heavy. Careful chasing storms… you might just catch one.",
     "hasShop": false
+  },
+  {
+    "name": "Colonel Chicken",
+    "dialogue": "Welcome, welcome! Don’t mind the cameras, they’re for ‘customer safety’. Now tell me… what brings a troubled soul to my humble coop?",
+    "hasShop": false
   }
 ]
