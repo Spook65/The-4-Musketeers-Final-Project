@@ -11,8 +11,19 @@
   },
   {
     "name": "Cop",
-    "dialogue": "Relax, I’m not here to cuff you. If I wanted you behind bars, you wouldn’t have made it past breakfast. Just… don’t bleed the streets too dry. Makes my paperwork annoying.",
+    "dialogue": "I know where you’ve been. I know who you’re talking to. Just remember, the law ain’t what you should fear. It’s the people who think they’re above it.",
     "hasShop": false
+  },
+  {
+    "name": "Amanda",
+    "dialogue": "People talk when they think no one hears them. Lucky for you… I always listen. What truth do you need today, darling",
+    "hasShop": false
+  },
+  {
+
+  },
+  {
+
   },
   {
 
