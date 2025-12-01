@@ -1654,6 +1654,8 @@ Loading Bar.png
 Loading Fill.png
 Loading Screen BG.png
 MainScreenBG.png
+Manifests/npcs.json
+Manifests/textures.json
 SettingsIcon.png
 Sounds/Footsteps/Dirt/Steps_dirt-001.ogg
 Sounds/Footsteps/Dirt/Steps_dirt-002.ogg
@@ -2498,5 +2500,6 @@ TiledMaps/rural.tmx
 UI-23.png
 UI-72.png
 X.png
-manifests/textures.json
 particle_effects.png
+playerstats.json
+savegame.json
