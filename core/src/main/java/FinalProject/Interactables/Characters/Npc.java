@@ -85,20 +85,20 @@ public class Npc implements Interactable, Character {
         return this.name;
     }
 
+    public String getDialogue() {
+        return dialogue;
+    }
+
     public void setDialogue(String dialogue) {
         this.dialogue = dialogue;
     }
 
-    public String getDialogue() {
-        return this.dialogue;
+    public InteractionBehavior getBehavior() {
+        return behavior;
     }
 
     public boolean hasShop() {
         return hasShop;
-    }
-
-    public InteractionBehavior getBehavior() {
-        return behavior;
     }
 
     @Override
