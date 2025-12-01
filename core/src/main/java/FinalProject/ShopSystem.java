@@ -16,9 +16,7 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
-import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Rectangle;
-
 import com.badlogic.gdx.utils.Array;
 
 public final class ShopSystem {
@@ -26,16 +24,14 @@ public final class ShopSystem {
     private enum State {
         CLOSED,
         ROOT_MENU,
-        BUY,
         SELL,
         UPGRADE,
-        BUY_CONFIRM,
         SELL_CONFIRM,
         UPGRADE_CONFIRM
     }
 
     private enum UpgradeStat {
-        LEVEL,
+        STRENGTH,
         DEXTERITY,
         LUCK,
         CHARISMA
@@ -46,30 +42,24 @@ public final class ShopSystem {
     private static Player player;
     private static Npc npc;
 
-
     private static boolean initialized = false;
     private static Texture pixel;
     private static Texture xIcon;
     private static BitmapFont titleFont;
     private static BitmapFont font;
 
+
     private static Rectangle panelBounds;
 
-    private static Rectangle rootBuyBounds;
     private static Rectangle rootSellBounds;
     private static Rectangle rootUpgradeBounds;
 
     private static Rectangle backBounds;
-
     private static Rectangle closeBounds;
 
     private static Rectangle listBounds;
 
-    private static Array<Item> merchantItems;
-
-    private static final float SELL_RATE = 0.20f;      // selling gives 20% of item value
-    private static final float CHARISMA_DISCOUNT = 0.05f; // 5% cheaper per Charisma level (min 50%)
-
+    private static final float SELL_RATE = 0.20f; // selling gives 20% of item value
     private static final int MAX_STAT_LEVEL = 10;
 
     private static Item pendingItem;
@@ -79,6 +69,8 @@ public final class ShopSystem {
     private static String confirmLine2;
 
     private ShopSystem() { }
+
+
 
     public static void open(Npc npcParam, Player playerParam) {
         ensureInit();
@@ -151,18 +143,11 @@ public final class ShopSystem {
             case ROOT_MENU:
                 drawRootMenu(batch);
                 break;
-            case BUY:
-                drawBuyMenu(batch);
-                break;
             case SELL:
                 drawSellMenu(batch);
                 break;
             case UPGRADE:
                 drawUpgradeMenu(batch);
-                break;
-            case BUY_CONFIRM:
-                drawBuyMenu(batch);
-                drawConfirmDialog(batch);
                 break;
             case SELL_CONFIRM:
                 drawSellMenu(batch);
@@ -215,7 +200,6 @@ public final class ShopSystem {
         xIcon = TextureManager.get("Xicon");
 
         layout();
-        generateMerchantItems();
     }
 
     private static void layout() {
@@ -234,9 +218,8 @@ public final class ShopSystem {
         float centerY = panelY + panelH * 0.55f;
         float spacing = btnH + 20f;
 
-        rootBuyBounds     = new Rectangle(btnX, centerY + spacing, btnW, btnH);
-        rootSellBounds    = new Rectangle(btnX, centerY,           btnW, btnH);
-        rootUpgradeBounds = new Rectangle(btnX, centerY - spacing, btnW, btnH);
+        rootSellBounds    = new Rectangle(btnX, centerY + spacing * 0.5f, btnW, btnH);
+        rootUpgradeBounds = new Rectangle(btnX, centerY - spacing * 0.5f, btnW, btnH);
 
         float backW = 200f;
         float backH = 55f;
@@ -245,9 +228,11 @@ public final class ShopSystem {
         backBounds = new Rectangle(backX, backY, backW, backH);
 
         float xSize = 40f;
-        closeBounds = new Rectangle(panelX + 20f,
+        closeBounds = new Rectangle(
+            panelX + 20f,
             panelY + panelH - xSize - 20f,
-            xSize, xSize);
+            xSize, xSize
+        );
 
         float listW = panelW * 0.8f;
         float listH = panelH * 0.55f;
@@ -258,42 +243,12 @@ public final class ShopSystem {
 
 
 
-    private static void generateMerchantItems() {
-        merchantItems = new Array<Item>();
-
-        class RingTemplate {
-            String name;
-            int valuePerWeight;
-            RingTemplate(String n, int v) { name = n; valuePerWeight = v; }
-        }
-
-        RingTemplate[] templates = new RingTemplate[] {
-            new RingTemplate("Gold Ring",             10),
-            new RingTemplate("Diamond Silver Ring",   15),
-            new RingTemplate("Sapphire Gold Ring",    18),
-            new RingTemplate("Emerald Gold Ring",     18),
-            new RingTemplate("Ruby Gold Ring",        18),
-            new RingTemplate("Diamond Gold Ring",     25)
-        };
-
-        for (RingTemplate t : templates) {
-            int weight = MathUtils.random(1, 10); // 1–10
-            int basePrice = weight * t.valuePerWeight;
-            Item item = new Item(t.name, basePrice, weight, 1);
-            merchantItems.add(item);
-        }
-    }
-
-
-
     private static void drawRootMenu(SpriteBatch batch) {
-        drawMenuButton(batch, rootBuyBounds,  "Buy Items");
-        drawMenuButton(batch, rootSellBounds, "Sell Items");
+        drawMenuButton(batch, rootSellBounds,    "Sell Items");
         drawMenuButton(batch, rootUpgradeBounds, "Upgrade Stats");
     }
 
     private static void drawMenuButton(SpriteBatch batch, Rectangle bounds, String text) {
-
         batch.setColor(0.15f, 0.15f, 0.15f, 0.95f);
         batch.draw(pixel, bounds.x, bounds.y, bounds.width, bounds.height);
 
@@ -319,64 +274,6 @@ public final class ShopSystem {
 
     private static void drawBackButton(SpriteBatch batch) {
         drawMenuButton(batch, backBounds, "Back");
-    }
-
-
-
-    private static void drawBuyMenu(SpriteBatch batch) {
-        float headerY = listBounds.y + listBounds.height + 40f;
-        GlyphLayout header = new GlyphLayout(font, "Items for Sale");
-        float hx = listBounds.x + listBounds.width / 2f - header.width / 2f;
-        font.draw(batch, header, hx, headerY);
-
-        if (merchantItems == null) return;
-
-        float rowH = 90f;
-        float y = listBounds.y + listBounds.height - rowH;
-
-        for (int i = 0; i < merchantItems.size; i++) {
-            if (y < listBounds.y) break;
-            Item item = merchantItems.get(i);
-            drawBuyRow(batch, item, listBounds.x, y, listBounds.width, rowH);
-            y -= rowH + 10f;
-        }
-
-        drawBackButton(batch);
-    }
-
-    private static void drawBuyRow(SpriteBatch batch, Item item,
-                                   float x, float y, float w, float h) {
-        batch.setColor(0.12f, 0.12f, 0.12f, 0.9f);
-        batch.draw(pixel, x, y, w, h);
-        batch.setColor(1f, 1f, 1f, 1f);
-
-        float padding = 10f;
-
-        float imgSize = h - padding * 2f;
-        Texture tex = item.getTexture();
-        if (tex != null) {
-            batch.draw(tex, x + padding, y + padding, imgSize, imgSize);
-        } else {
-            batch.setColor(0.2f, 0.2f, 0.2f, 1f);
-            batch.draw(pixel, x + padding, y + padding, imgSize, imgSize);
-            batch.setColor(1f, 1f, 1f, 1f);
-        }
-
-        float textX = x + padding + imgSize + 10f;
-        float textY = y + h - padding;
-
-        String name = item.getName();
-        String weight = "Weight: " + item.getItemWeight();
-        int priceValue = getBuyPrice(item);
-        String price = "Price: " + priceValue + " coins";
-
-        GlyphLayout lName = new GlyphLayout(font, name);
-        GlyphLayout lWeight = new GlyphLayout(font, weight);
-        GlyphLayout lPrice = new GlyphLayout(font, price);
-
-        font.draw(batch, lName, textX, textY);
-        font.draw(batch, lWeight, textX, textY - 30f);
-        font.draw(batch, lPrice, textX, textY - 60f);
     }
 
 
@@ -437,6 +334,7 @@ public final class ShopSystem {
     }
 
 
+
     private static void drawUpgradeMenu(SpriteBatch batch) {
         if (player == null) return;
 
@@ -450,10 +348,10 @@ public final class ShopSystem {
         float rowH = 80f;
         float y = listBounds.y + listBounds.height - rowH;
 
-        drawUpgradeRow(batch, UpgradeStat.LEVEL,     "Level",
-            stats.getLevel(),
-            calcLevelCost(stats),
-            "Overall effectiveness", y, rowH);
+        drawUpgradeRow(batch, UpgradeStat.STRENGTH, "Strength",
+            stats.getStrength(),
+            calcStrengthCost(stats),
+            "Increases inventory capacity", y, rowH);
         y -= rowH + 10f;
 
         drawUpgradeRow(batch, UpgradeStat.DEXTERITY, "Dexterity",
@@ -462,16 +360,16 @@ public final class ShopSystem {
             "Increases player speed", y, rowH);
         y -= rowH + 10f;
 
-        drawUpgradeRow(batch, UpgradeStat.LUCK,      "Luck",
+        drawUpgradeRow(batch, UpgradeStat.LUCK, "Luck",
             stats.getLuck(),
             calcLuckCost(stats),
             "Better loot chances", y, rowH);
         y -= rowH + 10f;
 
-        drawUpgradeRow(batch, UpgradeStat.CHARISMA,  "Charisma",
+        drawUpgradeRow(batch, UpgradeStat.CHARISMA, "Charisma",
             stats.getCharisma(),
             calcCharCost(stats),
-            "Reduces shop prices", y, rowH);
+            "Improves shop interactions", y, rowH);
 
         drawBackButton(batch);
     }
@@ -493,7 +391,7 @@ public final class ShopSystem {
         batch.draw(pixel, x, y, w, h);
         batch.setColor(1f, 1f, 1f, 1f);
 
-        String label = name + " : " + (int)currentValue +
+        String label = name + " : " + (int) currentValue +
             (isMax ? " (MAX)" : "");
         String costText = isMax ? "Cost: --" : ("Cost: " + cost + " coins");
         GlyphLayout lLabel = new GlyphLayout(font, label);
@@ -505,9 +403,10 @@ public final class ShopSystem {
         float textY = y + h - padding;
 
         font.draw(batch, lLabel, textX, textY);
-        font.draw(batch, lCost, textX, textY - 30f);
-        font.draw(batch, lDesc, textX, textY - 60f);
+        font.draw(batch, lCost,  textX, textY - 30f);
+        font.draw(batch, lDesc,  textX, textY - 60f);
     }
+
 
 
     private static void drawConfirmDialog(SpriteBatch batch) {
@@ -550,7 +449,6 @@ public final class ShopSystem {
 
         drawConfirmButton(batch, yesBounds, "Yes");
         drawConfirmButton(batch, noBounds,  "No");
-
     }
 
     private static void drawConfirmButton(SpriteBatch batch, Rectangle bounds, String text) {
@@ -578,42 +476,24 @@ public final class ShopSystem {
 
 
 
-    private static int getBuyPrice(Item item) {
-        float base = item.getItemPrice();
-        float multiplier = 1f;
-
-        if (player != null) {
-            PlayerStats stats = player.getStats();
-            if (stats != null) {
-                float charisma = stats.getCharisma();
-                multiplier = 1f - CHARISMA_DISCOUNT * (charisma - 1f);
-                if (multiplier < 0.5f) multiplier = 0.5f; // cap at 50% of base price
-            }
-        }
-
-        return Math.round(base * multiplier);
-    }
-
     private static int getSellPrice(Item item) {
         return Math.round(item.getItemPrice() * SELL_RATE);
     }
 
-
-
-    private static int calcLevelCost(PlayerStats stats) {
-        return 50 * stats.getLevel();
+    private static int calcStrengthCost(PlayerStats stats) {
+        return 50 * (int) stats.getStrength();
     }
 
     private static int calcDexCost(PlayerStats stats) {
-        return 40 * (int)stats.getDexterity();
+        return 40 * (int) stats.getDexterity();
     }
 
     private static int calcLuckCost(PlayerStats stats) {
-        return 40 * (int)stats.getLuck();
+        return 40 * (int) stats.getLuck();
     }
 
     private static int calcCharCost(PlayerStats stats) {
-        return 80 * (int)stats.getCharisma(); // Charisma is expensive
+        return 80 * (int) stats.getCharisma(); // Charisma is expensive
     }
 
 
@@ -621,14 +501,10 @@ public final class ShopSystem {
     private static void handleInput() {
         if (state == State.CLOSED) return;
 
-        // ESC behaviour
         if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
             switch (state) {
                 case ROOT_MENU:
                     close();
-                    return;
-                case BUY_CONFIRM:
-                    state = State.BUY;
                     return;
                 case SELL_CONFIRM:
                     state = State.SELL;
@@ -656,17 +532,11 @@ public final class ShopSystem {
                 case ROOT_MENU:
                     handleRootClick(mx, my);
                     break;
-                case BUY:
-                    handleBuyClick(mx, my);
-                    break;
                 case SELL:
                     handleSellClick(mx, my);
                     break;
                 case UPGRADE:
                     handleUpgradeClick(mx, my);
-                    break;
-                case BUY_CONFIRM:
-                    handleBuyConfirmClick(mx, my);
                     break;
                 case SELL_CONFIRM:
                     handleSellConfirmClick(mx, my);
@@ -681,47 +551,10 @@ public final class ShopSystem {
     }
 
     private static void handleRootClick(float mx, float my) {
-        if (rootBuyBounds.contains(mx, my)) {
-            state = State.BUY;
-        } else if (rootSellBounds.contains(mx, my)) {
+        if (rootSellBounds.contains(mx, my)) {
             state = State.SELL;
         } else if (rootUpgradeBounds.contains(mx, my)) {
             state = State.UPGRADE;
-        }
-    }
-
-    private static void handleBuyClick(float mx, float my) {
-        if (player == null || merchantItems == null) return;
-
-        if (backBounds.contains(mx, my)) {
-            state = State.ROOT_MENU;
-            return;
-        }
-
-        Inventory inv = player.getInventory();
-
-        float rowH = 90f;
-        float y = listBounds.y + listBounds.height - rowH;
-
-        for (int i = 0; i < merchantItems.size; i++) {
-            if (y < listBounds.y) break;
-
-            Rectangle rowBounds = new Rectangle(listBounds.x, y, listBounds.width, rowH);
-            if (rowBounds.contains(mx, my)) {
-                Item shopItem = merchantItems.get(i);
-                int price = getBuyPrice(shopItem);
-
-                if (inv.getCoins() >= price && inv.canAddItem(shopItem)) {
-                    pendingItem = shopItem;
-                    pendingPrice = price;
-                    confirmLine1 = "Buy " + shopItem.getName() + " for " + price + " coins?";
-                    confirmLine2 = "Click Yes to purchase.";
-                    state = State.BUY_CONFIRM;
-                }
-                break;
-            }
-
-            y -= rowH + 10f;
         }
     }
 
@@ -771,12 +604,12 @@ public final class ShopSystem {
         float rowH = 80f;
         float y = listBounds.y + listBounds.height - rowH;
 
-        Rectangle levelRow = new Rectangle(listBounds.x, y, listBounds.width, rowH);
-        if (levelRow.contains(mx, my)) {
-            if (stats.getLevel() < MAX_STAT_LEVEL) {
-                pendingUpgradeStat = UpgradeStat.LEVEL;
-                pendingPrice = calcLevelCost(stats);
-                confirmLine1 = "Upgrade Level to " + (stats.getLevel() + 1) + "?";
+        Rectangle strengthRow = new Rectangle(listBounds.x, y, listBounds.width, rowH);
+        if (strengthRow.contains(mx, my)) {
+            if (stats.getStrength() < MAX_STAT_LEVEL) {
+                pendingUpgradeStat = UpgradeStat.STRENGTH;
+                pendingPrice = calcStrengthCost(stats);
+                confirmLine1 = "Upgrade Strength to " + (int) (stats.getStrength() + 1f) + "?";
                 confirmLine2 = "Cost: " + pendingPrice + " coins.";
                 state = State.UPGRADE_CONFIRM;
             }
@@ -822,36 +655,6 @@ public final class ShopSystem {
         }
     }
 
-
-    private static void handleBuyConfirmClick(float mx, float my) {
-        if (player == null || pendingItem == null) {
-            state = State.BUY;
-            return;
-        }
-
-        Rectangle[] yesNo = getConfirmYesNoBounds();
-        Rectangle yesBounds = yesNo[0];
-        Rectangle noBounds  = yesNo[1];
-
-        if (yesBounds.contains(mx, my)) {
-            Inventory inv = player.getInventory();
-            if (inv.getCoins() >= pendingPrice && inv.canAddItem(pendingItem)) {
-                if (inv.removeCoins(pendingPrice)) {
-                    Item itemCopy = new Item(
-                        pendingItem.getName(),
-                        pendingItem.getItemPrice(),
-                        pendingItem.getItemWeight(),
-                        pendingItem.getAmount()
-                    );
-                    inv.addItem(itemCopy);
-                }
-            }
-            state = State.BUY;
-        } else if (noBounds.contains(mx, my)) {
-            state = State.BUY;
-        }
-    }
-
     private static void handleSellConfirmClick(float mx, float my) {
         if (player == null || pendingItem == null) {
             state = State.SELL;
@@ -890,9 +693,12 @@ public final class ShopSystem {
                 inv.removeCoins(pendingPrice);
 
                 switch (pendingUpgradeStat) {
-                    case LEVEL:
-                        if (stats.getLevel() < MAX_STAT_LEVEL) {
-                            stats.setLevel(stats.getLevel() + 1);
+                    case STRENGTH:
+                        if (stats.getStrength() < MAX_STAT_LEVEL) {
+                            stats.setStrength(stats.getStrength() + 1f);
+                            // Apply new capacity: 25 + (strength - 1) * 15
+                            float newMaxWeight = 25f + (stats.getStrength() - 1f) * 15f;
+                            inv.updateMaxWeight(newMaxWeight);
                         }
                         break;
                     case DEXTERITY:
@@ -935,6 +741,7 @@ public final class ShopSystem {
 
         return new Rectangle[]{ yesBounds, noBounds };
     }
+
 
 
     public static void dispose() {
