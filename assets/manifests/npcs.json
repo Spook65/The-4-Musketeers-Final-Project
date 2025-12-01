@@ -68,5 +68,10 @@
     "name": "Sum Ting Wong",
     "dialogue": "You look intact… for now. This city breaks people in elegant ways. Don’t wait until you’re unfixable.",
     "hasShop": false
+  },
+  {
+    "name": "Majin Who",
+    "dialogue": "Majin Who? No, no… that’s what you call me. Names are cages — I slipped mine long ago. But you… you’re still chained to yours. Tell me, traveler… when the city finally remembers your name, will it be in fear… or in mourning?",
+    "hasShop": false
   }
 ]
