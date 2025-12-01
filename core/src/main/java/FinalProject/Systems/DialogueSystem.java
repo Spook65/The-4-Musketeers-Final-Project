@@ -9,6 +9,7 @@ public final class DialogueSystem {
     private static String visibleText = "";
     private static float timer = 0f;
     private static float charsPerSecond = 40f;
+    private static Runnable onClose = null;
 
     private DialogueSystem() {}
 
@@ -19,8 +20,16 @@ public final class DialogueSystem {
         open = true;
     }
 
+    public static void setOnClose(Runnable r) {
+        onClose = r;
+    }
+
     public static void close() {
         open = false;
+        if (onClose != null) {
+            onClose.run();
+            onClose = null; // reset after running so it doesn't repeat
+        }
     }
 
     public static boolean isOpen() {
