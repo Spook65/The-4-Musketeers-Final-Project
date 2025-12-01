@@ -100,24 +100,25 @@ public class GameScreen implements Screen {
     public void show() {
         SoundManager.stopAll();
         SoundManager.play("adventure_soundtrack");
-        
-        if (previousGameScreen != null) {
-            UIUtilities.init(spriteBatch);
-        }
-        
+
+        DialogueSystem.close();
+        DialogueSystem.setOnClose(null);
+
+        UIUtilities.init(spriteBatch);
+
         UIUtilities.setPlayerInventory(player.getInventory());
-        
+
         UIUtilities.setOnItemDroppedCallback((item, playerPosition) -> {
             Rectangle dropRect = new Rectangle(
-                playerPosition.x - 15, 
-                playerPosition.y - 15, 
-                30, 
+                playerPosition.x - 15,
+                playerPosition.y - 15,
+                30,
                 30
             );
-            
+
             LootNode droppedLoot = new LootNode(dropRect, item);
             interactableManager.addInteractable(droppedLoot);
-            
+
             System.out.println("Item dropped on ground: " + item.getName());
         });
 
@@ -204,7 +205,7 @@ public class GameScreen implements Screen {
         }
 
         if (UserInputs.isInteractPressed()) playerInteract.update(player);
-        
+
         if (player.getInventoryUI().isVisible()) {
             UIUtilities.handleInventorySelection(player.getPosition());
         }
@@ -229,7 +230,7 @@ public class GameScreen implements Screen {
             UIUtilities.drawInventoryUI(spriteBatch);
         }
     }
-    
+
     @Override
     public void dispose() {
         spriteBatch.dispose();
