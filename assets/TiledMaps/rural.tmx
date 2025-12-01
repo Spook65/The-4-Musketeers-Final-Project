@@ -225,10 +225,10 @@
   <object id="164" type="loot_node" x="645.333" y="522.667" width="42.6667" height="42.6667"/>
  </objectgroup>
  <objectgroup id="10" name="Characters">
-  <object id="76" name="Mr.Moncler" x="642.667" y="49.083" width="48" height="45.3333"/>
+  <object id="76" name="Mr.Moncler" x="636.667" y="79.083" width="48" height="45.3333"/>
   <object id="165" name="Colonel Chicken" x="503.667" y="240" width="52" height="48"/>
-  <object id="167" name="Majin Who" x="1108.67" y="897.334" width="52" height="48"/>
-  <object id="168" name="Budah B Withu" x="756" y="486" width="52" height="48"/>
+  <object id="167" name="Majin Who" x="1079.67" y="893.334" width="52" height="48"/>
+  <object id="168" name="Budah B Withu" x="734" y="486" width="52" height="48"/>
   <object id="169" name="YN" x="42.6667" y="510.666" width="46.6667" height="44"/>
   <object id="179" name="Heisenberg" x="1124" y="183" width="59" height="51"/>
   <object id="180" name="Amanda" x="48.25" y="864" width="47.75" height="48"/>
