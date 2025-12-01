@@ -33,5 +33,10 @@
     "name": "Bill Kirkland",
     "dialogue": "You think you’re the only one running out of time? This city squeezes everyone dry. Just hope it leaves you enough soul to sleep at night.",
     "hasShop": false
+  },
+  {
+    "name": "Budah B Withu",
+    "dialogue": "Chaos hums like a low drumbeat, my friend. Your rhythm’s off — your energy’s heavy. Careful chasing storms… you might just catch one.",
+    "hasShop": false
   }
 ]
