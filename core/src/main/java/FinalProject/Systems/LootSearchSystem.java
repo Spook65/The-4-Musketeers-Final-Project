@@ -31,7 +31,7 @@ public class LootSearchSystem {
 
         UIUtilities.passContainer(lootContainer.getItems());
     }
-
+    
     private LootSearchSystem(Player player, LootContainer lootContainer) {
         this.player = player;
         LootSearchSystem.lootContainer = lootContainer;
@@ -41,6 +41,23 @@ public class LootSearchSystem {
         LootSearchSystem.progressMultiplier = player.getStats().getDexterity() / 10 + 1;
         LootSearchSystem.revealed = lootContainer.getRevealedSpace();
         LootSearchSystem.allItemsRevealed = false;
+    }
+    
+    public static void onItemRemoved(int removedIndex) {
+        if (instance == null) return;
+        
+        // If we removed an item that was already revealed, decrease the revealed count
+        if (removedIndex < revealed) {
+            revealed--;
+            lootContainer.setRevealedSpace(revealed);
+            
+            // If we were in the middle of revealing the next item, reset progress
+            if (revealed >= items.size) {
+                allItemsRevealed = true;
+                progress = 0;
+                progressPercentage = 0;
+            }
+        }
     }
 
     public static void close(){
@@ -59,9 +76,7 @@ public class LootSearchSystem {
     public static void update(float delta) {
         if (instance == null) return;
 
-        if (allItemsRevealed) {
-            UIUtilities.handleLootSelection();
-        }
+        UIUtilities.handleLootSelection();
 
         if (revealed >= items.size) {
             allItemsRevealed = true;

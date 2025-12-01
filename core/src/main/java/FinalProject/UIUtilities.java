@@ -403,10 +403,6 @@ public final class UIUtilities {
     }
 
     public static void handleLootSelection() {
-        if (!LootSearchSystem.areAllItemsRevealed()) {
-            return;
-        }
-
         if (items == null || items.size == 0) return;
 
         int mouseX = Gdx.input.getX();
@@ -441,11 +437,18 @@ public final class UIUtilities {
                         System.out.println("Added to inventory: " + selectedItem.getName());
 
                         int removedIndex = selectedItemIndex;
+                        
+                        // Remove from items array
+                        items.removeIndex(selectedItemIndex);
+                        
+                        // Notify LootSearchSystem to adjust revealed count
+                        LootSearchSystem.onItemRemoved(removedIndex);
+                        
+                        // Call the existing callback if needed
                         if (itemRemovedCallback != null) {
                             itemRemovedCallback.onItemRemoved(removedIndex);
                         }
 
-                        items.removeIndex(selectedItemIndex);
                         selectedItem = null;
                         selectedItemIndex = -1;
                         showAddButton = false;
