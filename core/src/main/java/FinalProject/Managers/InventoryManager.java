@@ -8,7 +8,8 @@ public class InventoryManager {
 
     public static Inventory getPlayerInventory(PlayerStats stats) {
         if (playerInventory == null) {
-            float maxWeight = stats.getStrength() * 10f;
+            float baseWeight = 40;
+            float maxWeight = baseWeight + stats.getStrength() * 10f;
             playerInventory = new Inventory(maxWeight);
         } else {
             float newMaxWeight = stats.getStrength() * 10f;

@@ -51,13 +51,13 @@ public class LootNode implements Interactable {
                 break;
         }
     }
-    
+
     public LootNode(Rectangle bounds, Item item) {
         this.rectangle = bounds;
         this.item = item;
         this.taken = false;
         this.containerType = null;
-        this.lootTable = null; 
+        this.lootTable = null;
     }
 
     @Override
@@ -66,10 +66,10 @@ public class LootNode implements Interactable {
         Rectangle expanded = new Rectangle(player.getBounds());
         int expandAmount = 23;
         expanded.setSize(expanded.width + expandAmount, expanded.height + expandAmount); // Grow by expanded amount px each way
-        expanded.setCenter(player.getBounds().x + player.getBounds().width / 2,
-                            player.getBounds().y + player.getBounds().height / 2);  // Account for rectangle growing not from the center.
+        expanded.setCenter(player.getCollisionRectangle().x + player.getCollisionRectangle().width / 2,
+                            player.getCollisionRectangle().y + player.getCollisionRectangle().height / 2);  // Account for rectangle growing not from the center.
 
-        return expanded.overlaps(this.rectangle) && !taken;
+        return player.getCollisionRectangle().overlaps(this.rectangle) && !taken;
     }
 
     @Override
