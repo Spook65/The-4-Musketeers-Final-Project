@@ -36,10 +36,15 @@ public final class DialogueSystem {
         return open;
     }
 
-    /** True if dialogue is fully visible and waiting for player input. */
     public static boolean isDialogueActive() {
+        return open;
+    }
+
+    /** True if dialogue is still typing (not fully visible yet) */
+    public static boolean isTyping() {
         return open && visibleText.length() < fullText.length();
     }
+
     public static void update(float delta) {
         if (!open) return;
 
