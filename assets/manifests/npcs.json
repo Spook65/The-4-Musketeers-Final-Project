@@ -58,5 +58,10 @@
     "name": "Phun Winning",
     "dialogue": "Life’s a game of odds, kid. Some stack the deck. Some pray for luck. But you? You look like someone who bets everything… because you’ve got nothing left to lose.",
     "hasShop": false
+  },
+  {
+    "name": "Sprinkly",
+    "dialogue": "The walls talk to me! They whisper your name in bright colors and broken shapes. Something big is coming, and it’s painted in red.",
+    "hasShop": false
   }
 ]
