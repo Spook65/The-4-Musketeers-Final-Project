@@ -9,7 +9,7 @@ import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Array;
 
 public class LootSearchSystem {
-    private Player __player__;
+    private Player player;
     private static LootContainer lootContainer;
     private static Array<Item> items;
     private static int revealed;
@@ -17,28 +17,30 @@ public class LootSearchSystem {
     private static float progressPercentage;
     private static float progressMultiplier;
     private float timer;
+    private static boolean allItemsRevealed = false;
 
     private static LootSearchSystem instance;
 
     public static void start(Player player, LootContainer lootContainer) {
         instance = new LootSearchSystem(player, lootContainer);
         UIUtilities.setPlayerInventory(player.getInventory());
-        
+
         if (player.getInventoryUI() != null && !player.getInventoryUI().isVisible()) {
             player.getInventoryUI().toggle();
         }
-        
+
         UIUtilities.passContainer(lootContainer.getItems());
     }
 
     private LootSearchSystem(Player player, LootContainer lootContainer) {
-    	this.__player__ = player; 
+        this.player = player;
         LootSearchSystem.lootContainer = lootContainer;
         LootSearchSystem.items = lootContainer.getItems();
         LootSearchSystem.progress = 0.0f;
         LootSearchSystem.progressPercentage = 0.0f;
         LootSearchSystem.progressMultiplier = player.getStats().getDexterity() / 10 + 1;
         LootSearchSystem.revealed = lootContainer.getRevealedSpace();
+        LootSearchSystem.allItemsRevealed = false;
     }
 
     public static void close(){
@@ -56,10 +58,15 @@ public class LootSearchSystem {
 
     public static void update(float delta) {
         if (instance == null) return;
-        
-        UIUtilities.handleLootSelection();
 
-        if (revealed >= items.size) return;
+        if (allItemsRevealed) {
+            UIUtilities.handleLootSelection();
+        }
+
+        if (revealed >= items.size) {
+            allItemsRevealed = true;
+            return;
+        }
 
         instance.timer += delta;
         // Example: every 1 second, increase progress a bit
@@ -81,12 +88,18 @@ public class LootSearchSystem {
 
                 if (revealed >= items.size){
                     lootContainer.setSearched(true);
+                    allItemsRevealed = true;
                 }
             }
         }
     }
 
+    public static boolean areAllItemsRevealed() {
+        return allItemsRevealed;
+    }
+
     public static void dispose(){
         instance = null;
+        allItemsRevealed = false;
     }
 }

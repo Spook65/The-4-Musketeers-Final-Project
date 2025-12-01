@@ -3,6 +3,7 @@ package FinalProject;
 import FinalProject.Loot.Item;
 import FinalProject.Managers.TextureManager;
 import FinalProject.Player.Inventory;
+import FinalProject.Systems.LootSearchSystem;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Color;
@@ -155,8 +156,7 @@ public final class UIUtilities {
 
             spriteBatch.draw(items.get(i).getTexture(), slotX, slotY, emptySlotWidth, emptySlotHeight);
 
-            //draw weight info
-            font.getData().setScale(0.8f);
+            font.getData().setScale(0.6f);
             font.setColor(Color.YELLOW);
             String weightText = String.format("%.1fg", items.get(i).getItemWeight());
             font.draw(spriteBatch, weightText, slotX + 5, slotY + emptySlotHeight - 5);
@@ -206,17 +206,16 @@ public final class UIUtilities {
         }
 
         if (selectedItem != null && showAddButton) {
-            float buttonWidth = 200;
-            float buttonHeight = 60;
+            float buttonWidth = 220;
+            float buttonHeight = 50;
             float buttonX = boxPosition.x + (searchBoxWidth - buttonWidth) / 2;
-            float buttonY = boxPosition.y + 30;
+            float buttonY = boxPosition.y + 20;
 
             addButtonBounds.set(buttonX, buttonY, buttonWidth, buttonHeight);
 
             // Check if item can be added
             boolean canAdd = playerInventory != null && playerInventory.canAddItem(selectedItem);
 
-            // Draw button background
             if (canAdd) {
                 spriteBatch.setColor(0.2f, 0.8f, 0.2f, 0.9f);
             } else {
@@ -225,13 +224,11 @@ public final class UIUtilities {
             spriteBatch.draw(buttonBase, buttonX, buttonY, buttonWidth, buttonHeight);
             spriteBatch.setColor(1f, 1f, 1f, 1f);
 
-            // Draw button border
             spriteBatch.setColor(1f, 1f, 1f, 1f);
             spriteBatch.draw(emptySlot, buttonX - 2, buttonY - 2, buttonWidth + 4, buttonHeight + 4);
             spriteBatch.setColor(1f, 1f, 1f, 1f);
 
-            // Draw button text
-            font.getData().setScale(1.2f);
+            font.getData().setScale(0.8f);
             font.setColor(Color.WHITE);
             String buttonText = canAdd ? "Add to Inventory" : "Too Heavy!";
             GlyphLayout layout = new GlyphLayout(font, buttonText);
@@ -239,13 +236,16 @@ public final class UIUtilities {
             float textY = buttonY + (buttonHeight + layout.height) / 2;
             font.draw(spriteBatch, buttonText, textX, textY);
 
-            // Draw item info below button
-            font.getData().setScale(1.0f);
+            font.getData().setScale(0.65f);
             font.setColor(Color.YELLOW);
-            String itemInfo = String.format("%s (%.1fg)", selectedItem.getName(), selectedItem.getItemWeight());
+            String itemName = selectedItem.getName();
+            if (itemName.length() > 20) {
+                itemName = itemName.substring(0, 20) + "...";
+            }
+            String itemInfo = String.format("%s (%.1fg)", itemName, selectedItem.getItemWeight());
             GlyphLayout infoLayout = new GlyphLayout(font, itemInfo);
             float infoX = buttonX + (buttonWidth - infoLayout.width) / 2;
-            float infoY = buttonY - 10;
+            float infoY = buttonY - 8;
             font.draw(spriteBatch, itemInfo, infoX, infoY);
 
             font.getData().setScale(1.0f);
@@ -280,15 +280,15 @@ public final class UIUtilities {
         font.draw(spriteBatch, "Inventory", titleX, titleY);
         font.getData().setScale(1.0f);
 
-        //weight info
-        font.getData().setScale(1.0f);
+        font.getData().setScale(0.8f);
         font.setColor(Color.CYAN);
         String weightInfo = String.format("Weight: %.1f / %.1f g",
             playerInventory.getCurrentWeight(), playerInventory.getMaxWeight());
         GlyphLayout weightLayout = new GlyphLayout(font, weightInfo);
         float weightX = boxX + (inventoryBoxWidth - weightLayout.width) / 2;
-        float weightY = boxY + 80;
+        float weightY = boxY + 75;
         font.draw(spriteBatch, weightInfo, weightX, weightY);
+        font.getData().setScale(1.0f);
 
         int paddingX = 65;
         int paddingY = 187;
@@ -324,7 +324,7 @@ public final class UIUtilities {
                 Item item = inventoryItems.get(index);
                 spriteBatch.draw(item.getTexture(), slotX, slotY, emptySlotWidth, emptySlotHeight);
 
-                font.getData().setScale(0.8f);
+                font.getData().setScale(0.6f);
                 font.setColor(Color.YELLOW);
                 String weightText = String.format("%.1fg", item.getItemWeight());
                 font.draw(spriteBatch, weightText, slotX + 5, slotY + emptySlotHeight - 5);
@@ -344,10 +344,10 @@ public final class UIUtilities {
 
         //draw drop button if selected
         if (selectedInventoryItem != null && showDropButton) {
-            float buttonWidth = 200;
-            float buttonHeight = 60;
+        	float buttonWidth = 220;
+            float buttonHeight = 50;
             float buttonX = boxX + (inventoryBoxWidth - buttonWidth) / 2;
-            float buttonY = boxY + 30;
+            float buttonY = boxY + 110;
 
             dropButtonBounds.set(buttonX, buttonY, buttonWidth, buttonHeight);
 
@@ -357,21 +357,24 @@ public final class UIUtilities {
 
             spriteBatch.draw(emptySlot, buttonX - 2, buttonY - 2, buttonWidth + 4, buttonHeight + 4);
 
-            font.getData().setScale(1.2f);
+            font.getData().setScale(0.8f);
             font.setColor(Color.WHITE);
             String buttonText = "Drop Item";
             GlyphLayout layout = new GlyphLayout(font, buttonText);
-            float textX = buttonX + (buttonWidth - layout.width) / 2;
+            float textX = buttonX + (buttonWidth - layout.width) / 2 - 40;
             float textY = buttonY + (buttonHeight + layout.height) / 2;
             font.draw(spriteBatch, buttonText, textX, textY);
 
-            font.getData().setScale(1.0f);
+            font.getData().setScale(0.65f);
             font.setColor(Color.YELLOW);
-            String itemInfo = String.format("%s (%.1fg)",
-                selectedInventoryItem.getName(), selectedInventoryItem.getItemWeight());
+            String itemName = selectedInventoryItem.getName();
+            if (itemName.length() > 20) {
+                itemName = itemName.substring(0, 20) + "...";
+            }
+            String itemInfo = String.format("%s (%.1fg)", itemName, selectedInventoryItem.getItemWeight());
             GlyphLayout infoLayout = new GlyphLayout(font, itemInfo);
             float infoX = buttonX + (buttonWidth - infoLayout.width) / 2;
-            float infoY = buttonY - 10;
+            float infoY = buttonY - 8;
             font.draw(spriteBatch, itemInfo, infoX, infoY);
 
             font.getData().setScale(1.0f);
@@ -400,6 +403,10 @@ public final class UIUtilities {
     }
 
     public static void handleLootSelection() {
+        if (!LootSearchSystem.areAllItemsRevealed()) {
+            return;
+        }
+
         if (items == null || items.size == 0) return;
 
         int mouseX = Gdx.input.getX();
