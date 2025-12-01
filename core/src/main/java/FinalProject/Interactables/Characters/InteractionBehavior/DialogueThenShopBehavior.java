@@ -10,14 +10,15 @@ public class DialogueThenShopBehavior implements InteractionBehavior {
     @Override
     public void interact(Npc npc, Player player) {
         // Step 1: Start dialogue if it's not already active
-        if (!DialogueSystem.isOpen()) {
+        if (!DialogueSystem.isDialogueActive()) {
             DialogueSystem.start(npc.getDialogue());
-            return;
-        }
 
-        // Step 2: If dialogue finished and player presses E, open shop
-        if (!DialogueSystem.isOpen() && npc.hasShop() && player.isEPressed()) {
-            ShopSystem.open(npc, player);
+            // When dialogue closes, open the shop automatically
+            DialogueSystem.setOnClose(() -> {
+                if (npc.hasShop()) {
+                    ShopSystem.open(npc, player);
+                }
+            });
         }
     }
 }
