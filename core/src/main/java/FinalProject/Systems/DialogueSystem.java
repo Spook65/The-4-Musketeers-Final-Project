@@ -56,6 +56,6 @@ public final class DialogueSystem {
     public static void draw(SpriteBatch sb) {
         if (!open) return;
         // Assumes your UIUtilities draws the box and text with the *already begun* batch.
-        UIUtilities.drawDialogueBox(visibleText);
+        UIUtilities.drawDialogueBox(visibleText, sb);
     }
 }
