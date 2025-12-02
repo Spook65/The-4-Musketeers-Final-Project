@@ -1,12 +1,12 @@
 {
-"playerX": 6.3253255,
-"playerY": 644.47064,
+"playerX": 527.675,
+"playerY": 673.3191,
 "coins": 0,
 "items": [
 	{
-		"name": "Emerald Gold Ring",
-		"price": 310.72797,
-		"weight": 2.5893998,
+		"name": "Gold Ring",
+		"price": 421.18652,
+		"weight": 3.5098877,
 		"amount": 1
 	}
 ]
