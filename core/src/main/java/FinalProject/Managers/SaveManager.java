@@ -9,6 +9,7 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.Json;
 import com.badlogic.gdx.utils.JsonWriter;
+import com.badlogic.gdx.maps.tiled.TiledMap;
 
 public class SaveManager {
 
@@ -17,18 +18,12 @@ public class SaveManager {
     private SaveManager() {}
 
     public static boolean hasSave() {
-        FileHandle file = Gdx.files.local(SAVE_PATH);
-        return file.exists();
+        return Gdx.files.local(SAVE_PATH).exists();
     }
 
     public static void deleteSave() {
-        FileHandle file = Gdx.files.local(SAVE_PATH);
-        if (file.exists()) {
-            file.delete();
-            Gdx.app.log("SaveManager", "Save file deleted.");
-        } else {
-            Gdx.app.log("SaveManager", "No save file to delete.");
-        }
+        FileHandle f = Gdx.files.local(SAVE_PATH);
+        if (f.exists()) f.delete();
     }
 
     public static void save(Player player) {
@@ -50,56 +45,70 @@ public class SaveManager {
             si.weight = item.getItemWeight();
             si.amount = item.getAmount();
             data.items.add(si);
-        } 
+        }
+
+        try {
+            if (player.getGameScreen() != null) {
+                TiledMap map = player.getGameScreen().getMap();
+                if (map != null) {
+                    data.mapName = map.getProperties().get("name", String.class);
+                }
+            }
+        } catch (Exception ignored) {}
 
         Json json = new Json();
         json.setUsePrototypes(false);
         json.setOutputType(JsonWriter.OutputType.json);
 
-        FileHandle file = Gdx.files.local(SAVE_PATH);
-        String text = json.prettyPrint(json.toJson(data));
-        file.writeString(text, false);
-
-        Gdx.app.log("SaveManager", "Game saved to: " + file.file().getAbsolutePath());
+        Gdx.files.local(SAVE_PATH).writeString(json.prettyPrint(json.toJson(data)), false);
     }
 
     private static SaveData loadInternal() {
-        FileHandle file = Gdx.files.local(SAVE_PATH);
-        if (!file.exists()) return null;
+        FileHandle f = Gdx.files.local(SAVE_PATH);
+        if (!f.exists()) return null;
 
         try {
             Json json = new Json();
             json.setUsePrototypes(false);
-            json.setOutputType(JsonWriter.OutputType.json);
-            String text = file.readString();
-            return json.fromJson(SaveData.class, text);
+            String txt = f.readString();
+            return json.fromJson(SaveData.class, txt);
         } catch (Exception e) {
-            Gdx.app.error("SaveManager", "Failed to load save file", e);
             return null;
         }
     }
 
     public static void applyToPlayer(Player player) {
         SaveData data = loadInternal();
-        if (data == null || player == null) {
-            Gdx.app.log("SaveManager", "No save data found or player is null.");
-            return;
-        }
+        if (data == null) return;
 
-        // Position
         player.setPosition(new Vector2(data.playerX, data.playerY));
 
-        // Inventory
         Inventory inv = player.getInventory();
         inv.clear();
         inv.setCoins(data.coins);
 
         for (SaveItem si : data.items) {
-            Item item = new Item(si.name, si.price, si.weight, si.amount);
-            inv.addItem(item);
+            inv.addItem(new Item(si.name, si.price, si.weight, si.amount));
         }
+    }
 
-        Gdx.app.log("SaveManager", "Save data applied to player.");
+    public static String getSavedMapName() {
+        SaveData data = loadInternal();
+        return (data != null ? data.mapName : null);
+    }
+
+    public static String getSavedWorldNameOrDefault() {
+        SaveData data = loadInternal();
+        if (data == null || data.mapName == null) return "rural";
+
+        String map = data.mapName;
+
+        if (map.equals("rural")) return "rural";
+        if (map.equals("japantown")) return "japantown";
+
+        if (map.startsWith("japan_room")) return "japantown";
+
+        return "rural";
     }
 
     public static class SaveData {
@@ -107,6 +116,7 @@ public class SaveManager {
         public float playerY;
         public int coins;
         public Array<SaveItem> items = new Array<>();
+        public String mapName;
     }
 
     public static class SaveItem {
