@@ -147,6 +147,8 @@ public class SettingsScreen implements Screen {
         addKeybindEntry(KeybindManager.INTERACT, "Interact", startX, startY-rowHeight*4, colWidth, rowHeight);
         addKeybindEntry(KeybindManager.INVENTORY, "Inventory", startX, startY-rowHeight*5, colWidth, rowHeight);
         addKeybindEntry(KeybindManager.PAUSE, "Pause", startX, startY-rowHeight*6, colWidth, rowHeight);
+        addKeybindEntry(KeybindManager.STATS, "Stats", startX, startY-rowHeight*7, colWidth, rowHeight);
+
 
         float sliderWidth = w * 0.4f;
         float sliderHeight = 20f;
@@ -328,8 +330,9 @@ public class SettingsScreen implements Screen {
             "Interact:",
             "   - E : Talk, Pickup, Search, Open Doors",
             "",
-            "Inventory:",
+            "Inventory/Stats:",
             "   - I : Open/Close Inventory",
+            "   - C : View Stats",
             ""
         };
 
