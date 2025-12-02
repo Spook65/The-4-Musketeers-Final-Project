@@ -4,6 +4,7 @@ import FinalProject.Main;
 import FinalProject.Managers.SaveManager;
 import FinalProject.Managers.SoundManager;
 import FinalProject.Managers.TextureManager;
+import FinalProject.Managers.InventoryManager;
 import FinalProject.Player.PlayerStatsIO;
 
 import com.badlogic.gdx.Gdx;
@@ -195,7 +196,7 @@ public class MainScreen implements Screen {
         buttonFont.draw(batch, layout, textX, textY);
         buttonFont.getData().setScale(1f);
     }
-    
+
     private void drawNewGameConfirmOverlay() {
         float w = Gdx.graphics.getWidth();
         float h = Gdx.graphics.getHeight();
@@ -259,6 +260,8 @@ public class MainScreen implements Screen {
                 if (overYes) {
                     SaveManager.deleteSave();
                     PlayerStatsIO.resetStats();
+                    InventoryManager.resetInventory();
+
 
                     game.startNewGame();
                     showNewGameConfirm = false;

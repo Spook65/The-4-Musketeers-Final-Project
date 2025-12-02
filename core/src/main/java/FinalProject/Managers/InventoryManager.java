@@ -21,8 +21,8 @@ public class InventoryManager {
         return baseWeight + stats.getStrength() * 10f;
     }
 
-    public static void resetInventory(PlayerStats stats) {
-        playerInventory = new Inventory(calculateInventoryWeight(stats));
+    public static void resetInventory() {
+        playerInventory = new Inventory(50);
     }
 
     public static void dispose() {
