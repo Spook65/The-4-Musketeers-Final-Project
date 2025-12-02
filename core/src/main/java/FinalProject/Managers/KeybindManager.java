@@ -17,6 +17,7 @@ public class KeybindManager {
     public static final String INTERACT     = "INTERACT";
     public static final String INVENTORY    = "INVENTORY";
     public static final String PAUSE        = "PAUSE";
+    public static final String STATS        = "STATS";
 
     private static final String PREFS_NAME = "keybinds";
     private static Preferences prefs;
@@ -37,6 +38,7 @@ public class KeybindManager {
         loadOrDefault(INTERACT,   Input.Keys.E);
         loadOrDefault(INVENTORY,  Input.Keys.I);
         loadOrDefault(PAUSE,      Input.Keys.ESCAPE);
+        loadOrDefault(STATS,      Input.Keys.C);
     }
 
     private static void loadOrDefault(String action, int defaultKey) {

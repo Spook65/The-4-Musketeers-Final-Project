@@ -6,6 +6,10 @@ import com.badlogic.gdx.Input;
 
 public class UserInputs {
 
+    public static boolean isStatsPressed() {
+        return Gdx.input.isKeyJustPressed(KeybindManager.getKey(KeybindManager.STATS));
+    }
+
     public static boolean isUpPressed() {
         return Gdx.input.isKeyPressed(KeybindManager.getKey(KeybindManager.MOVE_UP));
     }
