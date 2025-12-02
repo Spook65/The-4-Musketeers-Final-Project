@@ -1,26 +1,7 @@
 {
-"playerX": 756.8457,
-"playerY": 102.99228,
+"playerX": 786.0135,
+"playerY": 107.1713,
 "coins": 0,
-"items": [
-	{
-		"name": "Gold Ring",
-		"price": 367.32007,
-		"weight": 3.0610006,
-		"amount": 1
-	},
-	{
-		"name": "Emerald Gold Ring",
-		"price": 1104.8802,
-		"weight": 9.207335,
-		"amount": 1
-	},
-	{
-		"name": "Diamond Gold Ring",
-		"price": 1224.169,
-		"weight": 10.201408,
-		"amount": 1
-	}
-],
+"items": [],
 "mapName": "rural"
 }

@@ -37,6 +37,10 @@ public final class UIUtilities {
     private static Rectangle dropButtonBounds = new Rectangle();
     private static boolean showDropButton = false;
 
+    private static String notificationText = "";
+    private static float notificationTime = 0f;   // seconds left to show
+    private static float NOTIFICATION_DURATION = 3f; // show for 3 seconds
+
     private static float interactPulseTime = 0f;
 
 
@@ -440,6 +444,22 @@ public final class UIUtilities {
         } else {
             interactPulseTime = 0f;
         }
+    }
+
+    public static void drawTextNotification(SpriteBatch spriteBatch) {
+        if (notificationTime > 0 && !notificationText.isEmpty()){
+            float x = Gdx.graphics.getWidth() / 2f - font.getRegion().getRegionWidth() / 2f;
+            float y = Gdx.graphics.getHeight() - 50f; // 50 px from top
+            font.draw(spriteBatch, notificationText, x, y);
+            System.out.println("Drawing notification");
+        }
+        if (notificationTime < 0){
+            notificationText = "";
+        }
+    }
+
+    public static void setTextNotification(String text) {
+        notificationText = text;
     }
 
     public interface OnItemRemovedCallback {
