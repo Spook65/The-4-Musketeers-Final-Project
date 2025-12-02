@@ -164,7 +164,7 @@
   <object id="119" name="Mr.Moncler" x="238.667" y="856" width="50.6667" height="49.3333"/>
   <object id="126" name="Cop" x="575.917" y="816.583" width="48.0833" height="48"/>
   <object id="130" name="Phun Winning" x="624.416" y="95.9997" width="47.3636" height="47.9091"/>
-  <object id="131" name="Sprinkly" x="720.458" y="480.083" width="47.625" height="48.125"/>
+  <object id="131" name="Sprinkly" x="432.125" y="480.083" width="47.625" height="48.125"/>
  </objectgroup>
  <objectgroup color="#aa00ff" id="7" name="Doors">
   <object id="114" type="House_Door" x="1149" y="69" width="54" height="64.5"/>
