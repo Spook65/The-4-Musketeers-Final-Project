@@ -179,7 +179,7 @@ public final class ShopSystem {
 
         FreeTypeFontGenerator.FreeTypeFontParameter titleParam =
             new FreeTypeFontGenerator.FreeTypeFontParameter();
-        titleParam.size = 48;
+        titleParam.size = 40;
         titleParam.color = Color.WHITE;
         titleParam.shadowColor = new Color(0, 0, 0, 0.8f);
         titleParam.shadowOffsetX = 2;
@@ -187,7 +187,7 @@ public final class ShopSystem {
 
         FreeTypeFontGenerator.FreeTypeFontParameter fontParam =
             new FreeTypeFontGenerator.FreeTypeFontParameter();
-        fontParam.size = 28;
+        fontParam.size = 20;
         fontParam.color = Color.WHITE;
         fontParam.shadowColor = new Color(0, 0, 0, 0.8f);
         fontParam.shadowOffsetX = 2;
@@ -224,7 +224,7 @@ public final class ShopSystem {
         float backW = 200f;
         float backH = 55f;
         float backX = panelX + 30f;
-        float backY = panelY + 30f;
+        float backY = panelY + 15f;
         backBounds = new Rectangle(backX, backY, backW, backH);
 
         float xSize = 40f;
@@ -374,37 +374,34 @@ public final class ShopSystem {
         drawBackButton(batch);
     }
 
-    private static void drawUpgradeRow(SpriteBatch batch,
-                                       UpgradeStat statId,
-                                       String name,
-                                       float currentValue,
-                                       int cost,
-                                       String description,
-                                       float y, float h) {
+    private static void drawUpgradeRow(SpriteBatch batch,UpgradeStat statId, String name, float currentValue, int cost, String description, float y, float h) {
 
-        float x = listBounds.x;
-        float w = listBounds.width;
+    	float x = listBounds.x;
+    	float w = listBounds.width;
 
-        boolean isMax = currentValue >= MAX_STAT_LEVEL;
-
-        batch.setColor(0.12f, 0.12f, 0.12f, 0.9f);
-        batch.draw(pixel, x, y, w, h);
-        batch.setColor(1f, 1f, 1f, 1f);
-
-        String label = name + " : " + (int) currentValue +
-            (isMax ? " (MAX)" : "");
-        String costText = isMax ? "Cost: --" : ("Cost: " + cost + " coins");
-        GlyphLayout lLabel = new GlyphLayout(font, label);
-        GlyphLayout lCost  = new GlyphLayout(font, costText);
-        GlyphLayout lDesc  = new GlyphLayout(font, description);
-
-        float padding = 15f;
-        float textX = x + padding;
-        float textY = y + h - padding;
-
-        font.draw(batch, lLabel, textX, textY);
-        font.draw(batch, lCost,  textX, textY - 30f);
-        font.draw(batch, lDesc,  textX, textY - 60f);
+		boolean isMax = currentValue >= MAX_STAT_LEVEL;
+		
+		batch.setColor(0.12f, 0.12f, 0.12f, 0.9f);
+		batch.draw(pixel, x, y, w, h);
+		batch.setColor(1f, 1f, 1f, 1f);
+		
+		String label = name + " : " + (int) currentValue + (isMax ? " (MAX)" : "");
+		String costText = isMax ? "--" : (cost + " coins");
+		
+		GlyphLayout lLabel = new GlyphLayout(titleFont, label);
+		GlyphLayout lCost  = new GlyphLayout(font, costText);
+		GlyphLayout lDesc  = new GlyphLayout(font, description);
+		
+		float padding = 15f;
+		float textX = x + padding;
+		float textY = y + h / 2f + lLabel.height / 2f;
+		
+		titleFont.draw(batch, lLabel, textX, textY);
+		
+		font.draw(batch, lDesc, textX, textY - lLabel.height - 5f);
+		
+		float costX = x + w - lCost.width - padding;
+		font.draw(batch, lCost, costX, textY);
     }
 
 

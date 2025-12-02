@@ -1,13 +1,6 @@
 {
-"playerX": 527.675,
-"playerY": 673.3191,
+"playerX": 532.12775,
+"playerY": 673.36926,
 "coins": 0,
-"items": [
-	{
-		"name": "Gold Ring",
-		"price": 421.18652,
-		"weight": 3.5098877,
-		"amount": 1
-	}
-]
+"items": []
 }
