@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="27" height="20" tilewidth="48" tileheight="48" infinite="0" nextlayerid="10" nextobjectid="94">
+<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="27" height="20" tilewidth="48" tileheight="48" infinite="0" nextlayerid="11" nextobjectid="95">
  <tileset firstgid="1" name="1_Generic_48x48" tilewidth="48" tileheight="48" tilecount="1248" columns="16">
   <image source="1_Generic_48x48.png" trans="ff00ff" width="768" height="3744"/>
  </tileset>
@@ -241,5 +241,8 @@
   <object id="91" name="loot_box" type="common" x="1011.5" y="189" width="88" height="17.7273"/>
   <object id="92" name="loot_box" type="common" x="672.545" y="815.818" width="46.5455" height="45.0909"/>
   <object id="93" name="loot_box" type="common" x="771.182" y="278.727" width="44.8182" height="37.1818"/>
+ </objectgroup>
+ <objectgroup id="10" name="Characters">
+  <object id="94" name="Fardeen Yager" x="768.063" y="432.063" width="47.875" height="48"/>
  </objectgroup>
 </map>
