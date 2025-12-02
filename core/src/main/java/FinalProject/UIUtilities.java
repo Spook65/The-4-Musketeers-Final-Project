@@ -73,7 +73,7 @@ public final class UIUtilities {
             (int)fillBarHeight);
     }
 
-    public static void drawDialogueBox(String dialogue){
+    public static void drawDialogueBox(String dialogue, SpriteBatch spriteBatch){
         Texture dialogueBox = TextureManager.get("UI-526");
         float dialoguePositionX = WINDOW_WIDTH / 9;
         float dialoguePositionY = -5;
