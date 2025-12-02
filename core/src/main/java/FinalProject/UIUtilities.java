@@ -447,9 +447,12 @@ public final class UIUtilities {
     }
 
     public static void drawTextNotification(SpriteBatch spriteBatch) {
+        notificationTime -= Gdx.graphics.getDeltaTime();
+
         if (notificationTime > 0 && !notificationText.isEmpty()){
             float x = Gdx.graphics.getWidth() / 2f - font.getRegion().getRegionWidth() / 2f;
             float y = Gdx.graphics.getHeight() - 50f; // 50 px from top
+            font.setColor(Color.WHITE);
             font.draw(spriteBatch, notificationText, x, y);
             System.out.println("Drawing notification");
         }
@@ -458,8 +461,9 @@ public final class UIUtilities {
         }
     }
 
-    public static void setTextNotification(String text) {
+    public static void setTextNotification(String text, float _notificationTime) {
         notificationText = text;
+        notificationTime = _notificationTime;
     }
 
     public interface OnItemRemovedCallback {

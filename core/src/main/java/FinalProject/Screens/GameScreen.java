@@ -49,7 +49,7 @@ public class GameScreen implements Screen {
 
     private String notificationText = "";
     private float notificationTime = 0f;   // seconds left to show
-    private final float NOTIFICATION_DURATION = 3f; // show for 3 seconds
+    private final float NOTIFICATION_DURATION = 10f; // show for 3 seconds
     private BitmapFont font; // create in constructor
 
     private boolean isRobberyActive = false;
@@ -298,7 +298,7 @@ public class GameScreen implements Screen {
     public void onRobberyTimeExpired(){
         notificationText = "Time's up! Your inventory has been cleared!";
         notificationTime = NOTIFICATION_DURATION;
-        UIUtilities.setTextNotification(notificationText);
+        UIUtilities.setTextNotification(notificationText, notificationTime);
 
         // Clear inventory
         player.getInventory().clear();
