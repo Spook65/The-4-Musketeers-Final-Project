@@ -47,7 +47,8 @@ public class Player implements Character {
 
     private CharacterState currentState;
     private boolean isMoving;
-    private float speed;
+    private static final float BASE_SPEED=75f;
+    private float speed=BASE_SPEED;
     private float stateTime = 0;
 
     public Player(Vector2 vector2, GameScreen gameScreen, CollisionManager collisionManager) {
