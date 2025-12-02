@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.11.2" class="rural" orientation="orthogonal" renderorder="right-down" width="27" height="20" tilewidth="48" tileheight="48" infinite="0" nextlayerid="21" nextobjectid="183">
+<map version="1.10" tiledversion="1.11.2" class="rural" orientation="orthogonal" renderorder="right-down" width="27" height="20" tilewidth="48" tileheight="48" infinite="0" nextlayerid="21" nextobjectid="184">
  <properties>
   <property name="name" value="rural"/>
  </properties>
@@ -26,6 +26,9 @@
  </tileset>
  <tileset firstgid="37185" name="Room_Builder_Floor_Shadows_48x48" tilewidth="48" tileheight="48" tilecount="80" columns="16">
   <image source="Room_Builder_Floor_Shadows_48x48.png" trans="ff00ff" width="768" height="240"/>
+ </tileset>
+ <tileset firstgid="37265" name="UI_48x48" tilewidth="48" tileheight="48" tilecount="288" columns="18">
+  <image source="UI_48x48.png" trans="ff00ff" width="864" height="768"/>
  </tileset>
  <layer id="3" name="Terrain" width="27" height="20">
   <data encoding="csv">
@@ -202,8 +205,8 @@
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2741,2742,2743,2744,
 0,0,0,0,0,0,0,0,0,0,27896,27897,0,0,0,0,0,0,0,0,3035,0,3040,2773,2774,2775,2776,
 37252,0,0,0,0,0,0,0,0,0,27928,27929,0,0,0,0,0,0,0,0,3067,0,3072,0,0,2147517588,2147517587,
-3221262716,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2147517630,2147517629,
-3221262716,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2642,2147517662,2147517661,
+3221262716,2684392031,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2147517630,2147517629,
+3221262716,2684392031,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2642,2147517662,2147517661,
 37252,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2674,0,0,
 0,0,0,4094,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
@@ -252,7 +255,6 @@
   <object id="87" x="575.333" y="96" width="49" height="144"/>
   <object id="88" x="430" y="146.333" width="145.667" height="93.75"/>
   <object id="89" x="241" y="94.1667" width="189" height="145.939"/>
-  <object id="92" x="99.5" y="336" width="40.5" height="46"/>
   <object id="93" x="0" y="385.5" width="25" height="134.5"/>
   <object id="94" x="26.5" y="401" width="16.5" height="108.5"/>
   <object id="95" x="44" y="414.5" width="16.5" height="86.5"/>
@@ -324,12 +326,5 @@
   <object id="176" x="-0.5" y="-1.5" width="1298" height="6"/>
   <object id="178" x="535" y="921" width="323.667" height="35.3333"/>
  </objectgroup>
- <objectgroup id="19" name="Label">
-  <object id="181" x="55.6641" y="348.225" width="128" height="19" rotation="268.513">
-   <text fontfamily="Segoe UI" pixelsize="19" wrap="1" color="#55ffff" bold="1">JAPANTOWN</text>
-  </object>
-  <object id="182" x="486.833" y="179.167" width="86.6667" height="19">
-   <text fontfamily="Segoe UI" pixelsize="15" wrap="1" bold="1">Mr. Moncler</text>
-  </object>
- </objectgroup>
+ <objectgroup id="19" name="Label" tintcolor="#ffffff"/>
 </map>
