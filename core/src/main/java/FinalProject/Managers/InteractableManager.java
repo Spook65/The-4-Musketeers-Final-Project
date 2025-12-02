@@ -24,7 +24,7 @@ public class InteractableManager {
             for (MapObject object : layer.getObjects()){
                 // Roll random chance and spawn in loot at our loot_spawn's
                 if ("loot_node".equals(object.getProperties().get("type",String.class))) {
-                    float chanceToSpawn = 0.3f;
+                    float chanceToSpawn = 0.2f;
                     if (MathUtils.random(0f, 1f) < chanceToSpawn){
                         Rectangle rectangle = ((RectangleMapObject) object).getRectangle();
                         interactables.add(new LootNode(rectangle, "common"));
