@@ -1,6 +1,7 @@
 package FinalProject.Screens;
 
 import FinalProject.Bullet;
+import FinalProject.FontGenerator;
 import FinalProject.Interactables.Characters.Npc;
 import FinalProject.Systems.DialogueSystem;
 import FinalProject.Systems.LockPickSystem;
@@ -19,6 +20,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.maps.tiled.TiledMap;
@@ -45,6 +47,11 @@ public class GameScreen implements Screen {
     private final PlayerSpawnManager playerSpawnManager;
     private final InteractableManager interactableManager;
 
+    private String notificationText = "";
+    private float notificationTime = 0f;   // seconds left to show
+    private final float NOTIFICATION_DURATION = 10f; // show for 3 seconds
+    private BitmapFont font; // create in constructor
+
     private boolean isRobberyActive = false;
     private float robberyTimeTotal = 0f;
     private float robberyTimeLeft = 0f;
@@ -68,6 +75,9 @@ public class GameScreen implements Screen {
         this.game = game;
         this.tiledMap = tiledMap;
         this.loadFromSave = loadFromSave;
+        this.font = FontGenerator.getFont();
+        font.getData().setScale(1.5f);
+        font.setColor(Color.RED);
 
         this.spriteBatch = new SpriteBatch();
         this.renderer = new OrthogonalTiledMapRenderer(tiledMap);
@@ -224,6 +234,12 @@ public class GameScreen implements Screen {
                 onRobberyTimeExpired();
             }
         }
+
+        // Update notification
+        if (notificationTime > 0) {
+            notificationTime -= delta;
+            if (notificationTime < 0) notificationTime = 0;
+        }
     }
 
     public void draw() {
@@ -235,6 +251,7 @@ public class GameScreen implements Screen {
         LockPickSystem.draw(spriteBatch);
         DialogueSystem.draw(spriteBatch);
         LootSearchSystem.draw(spriteBatch);
+        UIUtilities.drawTextNotification(spriteBatch);
 
         ShopSystem.draw(spriteBatch);
 
@@ -248,6 +265,8 @@ public class GameScreen implements Screen {
         if (isRobberyActive()){
             UIUtilities.drawRobberyTimeBar(spriteBatch, calculateRobberyTimeProgress());
         }
+
+        UIUtilities.drawTextNotification(spriteBatch);
     }
 
     @Override
@@ -277,6 +296,16 @@ public class GameScreen implements Screen {
     }
 
     public void onRobberyTimeExpired(){
+        notificationText =
+            "Time's up! Your inventory has been cleared! \n" +
+            "You failed to leave the house before the\n" +
+                " timer ran out.";
+        notificationTime = NOTIFICATION_DURATION;
+        UIUtilities.setTextNotification(notificationText, notificationTime);
+
+        // Clear inventory
+        player.getInventory().clear();
+
         backToWorld();
     }
 
@@ -310,7 +339,15 @@ public class GameScreen implements Screen {
         if (previousGameScreen != null) {
             game.setScreen(previousGameScreen);
         } else {
-            System.out.println("No previous game screen found.");
+            System.out.println("No previous game screen found. Going to the main main");
+        }
+    }
+
+    public void backToWorld(String notificationText, float notificationTime) {
+        if (previousGameScreen != null) {
+            game.setScreen(previousGameScreen);
+        } else {
+            System.out.println("No previous game screen found. Going to the main main");
         }
     }
 

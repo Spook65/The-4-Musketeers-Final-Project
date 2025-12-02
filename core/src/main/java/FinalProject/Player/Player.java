@@ -63,7 +63,7 @@ public class Player implements Character {
         this.inventory = InventoryManager.getPlayerInventory(this.stats);
         this.inventoryUI = new InventoryUI();
 
-        String characterModel = "Heisenberg";
+        String characterModel = "YN";
         this.idleAnimationUp = AnimationManager.get(characterModel + ".standing.up");
         this.idleAnimationRight = AnimationManager.get(characterModel + ".standing.right");
         this.idleAnimationLeft = AnimationManager.get(characterModel + ".standing.left");

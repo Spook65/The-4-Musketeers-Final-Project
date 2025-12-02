@@ -12,6 +12,7 @@ import FinalProject.UIUtilities;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 
@@ -39,7 +40,7 @@ public class LootContainer implements Interactable, Pickable {
             case "common":
                 this.containerType = ContainerType.COMMON;
                 this.lootTable = LootTableManager.get("commonLootTable");
-                this.searchableSpace = 4;
+                this.searchableSpace = MathUtils.random(1, 6); // random int between 1 and 6 inclusive
                 break;
 
             case "rare":

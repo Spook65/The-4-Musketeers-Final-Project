@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="27" height="20" tilewidth="48" tileheight="48" infinite="0" nextlayerid="13" nextobjectid="74">
+<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="27" height="20" tilewidth="48" tileheight="48" infinite="0" nextlayerid="14" nextobjectid="75">
  <tileset firstgid="1" name="1_Generic_48x48" tilewidth="48" tileheight="48" tilecount="1248" columns="16">
   <image source="1_Generic_48x48.png" trans="ff00ff" width="768" height="3744"/>
  </tileset>
@@ -245,5 +245,8 @@
   <object id="63" name="loot_box" type="common" x="678" y="152" width="177.667" height="34"/>
   <object id="64" name="loot_box" type="common" x="487.068" y="819.818" width="31.9659" height="29.25"/>
   <object id="65" name="loot_box" type="common" x="239.545" y="777.455" width="47.1515" height="73.0303"/>
+ </objectgroup>
+ <objectgroup id="13" name="Characters">
+  <object id="74" name="Bill Kirkland" x="432.091" y="192.091" width="47.8182" height="48.0909"/>
  </objectgroup>
 </map>

@@ -26,12 +26,12 @@
   },
   {
     "name": "B Han",
-    "dialogue": "Names carry weight in this city. Yours is starting to echo in the wrong alleys. Tread lightly, people are listening.",
+    "dialogue": "W-Wait- what are you doing in here?! The neighbors already heard something, man- the cops are probably on their way! Just take whatever and get out before they pin this one me!",
     "hasShop": false
   },
   {
     "name": "Bill Kirkland",
-    "dialogue": "You think you're the only one running out of time? This city squeezes everyone dry. Just hope it leaves you enough soul to sleep at night.",
+    "dialogue": "Listen, kid... I don't want any heat tonight. The cops scan this block every hour. If they swing by now, we're both in cuffs. Take what you came for and go before this gets worse.",
     "hasShop": false
   },
   {
@@ -46,12 +46,12 @@
   },
   {
     "name": "Damian Wayne",
-    "dialogue": "I've been watching you. One wrong step and you'll cross a line you won't return from. Decide who you are... before someone else decides for you.",
+    "dialogue": "Breaking into my place? Bold move. But the patrol cars loop this street constantly. If they spot you, we're both screwed. Get what you need and leave - now isn't the time for heroics.",
     "hasShop": false
   },
   {
     "name": "Fardeen Yager",
-    "dialogue": "I'm not here for you, not yet. But people with your... habits tend to end up on my list. Let's hope you stay an exception.",
+    "dialogue": "Easy... easy. Don't drag me into this. The cops respond fast in this neighborhood, and I can't afford that kind of attention. Take what you want, just don't linger.",
     "hasShop": false
   },
   {

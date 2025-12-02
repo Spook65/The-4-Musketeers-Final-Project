@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="27" height="20" tilewidth="48" tileheight="48" infinite="0" nextlayerid="18" nextobjectid="143">
+<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="27" height="20" tilewidth="48" tileheight="48" infinite="0" nextlayerid="19" nextobjectid="144">
  <tileset firstgid="1" name="Generic_Home_1_preview_48x48" tilewidth="48" tileheight="48" tilecount="182" columns="14">
   <image source="Generic_Home_1_preview_48x48.png" trans="ff00ff" width="672" height="642"/>
  </tileset>

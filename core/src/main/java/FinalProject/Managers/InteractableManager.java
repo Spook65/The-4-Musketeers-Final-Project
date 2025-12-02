@@ -4,6 +4,7 @@ import FinalProject.Interactables.JapanDoor;
 import FinalProject.Interactables.Pickable.HouseDoor;
 import FinalProject.Interactables.Pickable.Exit;
 import FinalProject.Interactables.Pickable.RoomDoor;
+import FinalProject.Interactables.RuralDoor;
 import com.badlogic.gdx.maps.MapLayer;
 import com.badlogic.gdx.maps.MapObject;
 import com.badlogic.gdx.maps.objects.RectangleMapObject;
@@ -24,7 +25,7 @@ public class InteractableManager {
             for (MapObject object : layer.getObjects()){
                 // Roll random chance and spawn in loot at our loot_spawn's
                 if ("loot_node".equals(object.getProperties().get("type",String.class))) {
-                    float chanceToSpawn = 0.3f;
+                    float chanceToSpawn = 0.2f;
                     if (MathUtils.random(0f, 1f) < chanceToSpawn){
                         Rectangle rectangle = ((RectangleMapObject) object).getRectangle();
                         interactables.add(new LootNode(rectangle, "common"));
@@ -71,6 +72,12 @@ public class InteractableManager {
                     if (object instanceof RectangleMapObject) {
                         Rectangle rect = ((RectangleMapObject) object).getRectangle();
                         interactables.add(new JapanDoor(rect));
+                    }
+                }
+                if ("Rural_Door".equals(objClass)) {
+                    if (object instanceof RectangleMapObject) {
+                        Rectangle rect = ((RectangleMapObject) object).getRectangle();
+                        interactables.add(new RuralDoor(rect));
                     }
                 }
             }

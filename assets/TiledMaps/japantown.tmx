@@ -162,20 +162,16 @@
  <objectgroup id="8" name="Characters">
   <object id="1" name="Sum Ting Wong" x="1103.88" y="572.75" width="48.375" height="51.5"/>
   <object id="119" name="Mr.Moncler" x="238.667" y="856" width="50.6667" height="49.3333"/>
-  <object id="125" name="Damian Wayne" x="638.091" y="113.545" width="41.6364" height="35.2727"/>
-  <object id="126" name="Cop" x="784.667" y="888.333" width="53.3333" height="48"/>
-  <object id="127" name="Fardeen Yager" x="430.667" y="384.667" width="45.3333" height="43.3333"/>
-  <object id="128" name="B Han" x="1207" y="134" width="43" height="39"/>
-  <object id="129" name="Bill Kirkland" x="508.5" y="859.5" width="49" height="45"/>
-  <object id="130" name="Phun Winning" x="341.333" y="476.333" width="45" height="46"/>
-  <object id="131" name="Sprinkly" x="746.333" y="434.333" width="50" height="43"/>
+  <object id="126" name="Cop" x="575.917" y="816.583" width="48.0833" height="48"/>
+  <object id="130" name="Phun Winning" x="624.416" y="95.9997" width="47.3636" height="47.9091"/>
+  <object id="131" name="Sprinkly" x="432.125" y="480.083" width="47.625" height="48.125"/>
  </objectgroup>
  <objectgroup color="#aa00ff" id="7" name="Doors">
   <object id="114" type="House_Door" x="1149" y="69" width="54" height="64.5"/>
   <object id="115" type="House_Door" x="1110" y="384.5" width="84.5" height="86.25"/>
   <object id="116" type="House_Door" x="135" y="525.25" width="66" height="69"/>
   <object id="117" type="House_Door" x="39.5" y="151.25" width="70" height="50.75"/>
-  <object id="124" type="Exit_Door" x="1257.33" y="719.667" width="38.6667" height="144.333"/>
+  <object id="124" type="Rural_Door" x="1257.33" y="719.667" width="38.6667" height="144.333"/>
  </objectgroup>
  <objectgroup color="#00ffff" id="5" name="Collisions">
   <object id="2" x="-0.333333" y="288.667" width="336.333" height="304.667"/>

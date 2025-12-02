@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="27" height="20" tilewidth="48" tileheight="48" infinite="0" nextlayerid="11" nextobjectid="75">
+<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="27" height="20" tilewidth="48" tileheight="48" infinite="0" nextlayerid="12" nextobjectid="77">
  <tileset firstgid="1" name="1_Generic_48x48" tilewidth="48" tileheight="48" tilecount="1248" columns="16">
   <image source="1_Generic_48x48.png" trans="ff00ff" width="768" height="3744"/>
  </tileset>
@@ -258,5 +258,8 @@
   <object id="72" name="loot_box" type="common" x="1209.5" y="279.75" width="29.5" height="22.25"/>
   <object id="73" name="loot_box" type="common" x="723.75" y="185.75" width="38" height="21.25"/>
   <object id="74" name="loot_box" type="common" x="579" y="184.75" width="39.75" height="21.25"/>
+ </objectgroup>
+ <objectgroup id="11" name="Characters">
+  <object id="75" name="Damian Wayne" x="528" y="480.125" width="45.0625" height="44.8125"/>
  </objectgroup>
 </map>

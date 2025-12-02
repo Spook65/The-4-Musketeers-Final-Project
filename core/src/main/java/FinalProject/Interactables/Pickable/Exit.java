@@ -46,6 +46,7 @@ public class Exit implements Interactable, Pickable, ActionListener {
             SoundManager.get("unlocked_door").play(1, 2, 1);
             UIUtilities.changeSpriteBatch(null);
             player.getGameScreen().backToWorld();
+            player.getGameScreen().cancelRobbery();
         }
     }
     @Override

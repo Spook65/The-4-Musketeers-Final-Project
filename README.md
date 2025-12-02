@@ -44,3 +44,4 @@ How To Build
 - FinalProject-lwjgl3
 
 The game must be launched using the lwjgl3launcher.java file
+Path to java file: java/FinalProject/lwjgl3/Lwjgl3Launcher.java
