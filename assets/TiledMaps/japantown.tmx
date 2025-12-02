@@ -175,7 +175,7 @@
   <object id="115" type="House_Door" x="1110" y="384.5" width="84.5" height="86.25"/>
   <object id="116" type="House_Door" x="135" y="525.25" width="66" height="69"/>
   <object id="117" type="House_Door" x="39.5" y="151.25" width="70" height="50.75"/>
-  <object id="124" type="Exit_Door" x="1257.33" y="719.667" width="38.6667" height="144.333"/>
+  <object id="124" type="Rural_Door" x="1257.33" y="719.667" width="38.6667" height="144.333"/>
  </objectgroup>
  <objectgroup color="#00ffff" id="5" name="Collisions">
   <object id="2" x="-0.333333" y="288.667" width="336.333" height="304.667"/>
