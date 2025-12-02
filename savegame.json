@@ -1,6 +1,43 @@
 {
-"playerX": 527.6586,
-"playerY": 673.93005,
+"playerX": 547.9906,
+"playerY": 381.4867,
 "coins": 0,
-"items": []
+"items": [
+	{
+		"name": "Diamond Gold Ring",
+		"price": 944.4617,
+		"weight": 7.870514,
+		"amount": 1
+	},
+	{
+		"name": "Gold Ring",
+		"price": 641.0283,
+		"weight": 5.3419027,
+		"amount": 1
+	},
+	{
+		"name": "Emerald Gold Ring",
+		"price": 821.6827,
+		"weight": 6.847356,
+		"amount": 1
+	},
+	{
+		"name": "Emerald Gold Ring",
+		"price": 1298.1171,
+		"weight": 10.817642,
+		"amount": 1
+	},
+	{
+		"name": "Gold Ring",
+		"price": 1045.147,
+		"weight": 8.7095585,
+		"amount": 1
+	},
+	{
+		"name": "Diamond Gold Ring",
+		"price": 1036.3203,
+		"weight": 8.636003,
+		"amount": 1
+	}
+]
 }

@@ -3,6 +3,7 @@ package FinalProject;
 import FinalProject.Loot.Item;
 import FinalProject.Managers.TextureManager;
 import FinalProject.Player.Inventory;
+import FinalProject.Player.Player;
 import FinalProject.Systems.LootSearchSystem;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
@@ -35,6 +36,9 @@ public final class UIUtilities {
     private static Array<Rectangle> inventorySlotBounds = new Array<>();
     private static Rectangle dropButtonBounds = new Rectangle();
     private static boolean showDropButton = false;
+
+    private static float interactPulseTime = 0f;
+
 
     private UIUtilities(){}  // Prevents instantiation.
 
@@ -417,6 +421,25 @@ public final class UIUtilities {
         }
 
         font.setColor(Color.WHITE);
+    }
+
+    public static void drawInteractUI(SpriteBatch spriteBatch, Player player) {
+        Vector2 position = new Vector2(player.getPosition().x + 29, player.getPosition().y + 4);
+        Texture interactIcon1 = TextureManager.get("UI-26");
+        Texture interactIcon2 = TextureManager.get("UI-27");
+        float offsetX = -12;
+        float offsetY = 65;
+
+        interactPulseTime += Gdx.graphics.getDeltaTime();
+
+        // Draw UI Icon
+        if (interactPulseTime < 0.4f) {
+            spriteBatch.draw(interactIcon1, position.x + offsetX, position.y + offsetY);
+        } else if (interactPulseTime < 0.8f) {
+            spriteBatch.draw(interactIcon2, position.x + offsetX - 4, position.y + offsetY);
+        } else {
+            interactPulseTime = 0f;
+        }
     }
 
     public interface OnItemRemovedCallback {
