@@ -27,7 +27,8 @@ public final class ShopSystem {
         SELL,
         UPGRADE,
         SELL_CONFIRM,
-        UPGRADE_CONFIRM
+        UPGRADE_CONFIRM,
+        UPGRADE_ERROR
     }
 
     private enum UpgradeStat {
@@ -48,7 +49,6 @@ public final class ShopSystem {
     private static BitmapFont titleFont;
     private static BitmapFont font;
 
-
     private static Rectangle panelBounds;
 
     private static Rectangle rootSellBounds;
@@ -68,9 +68,10 @@ public final class ShopSystem {
     private static String confirmLine1;
     private static String confirmLine2;
 
+    private static String errorLine1;
+    private static String errorLine2;
+
     private ShopSystem() { }
-
-
 
     public static void open(Npc npcParam, Player playerParam) {
         ensureInit();
@@ -87,6 +88,10 @@ public final class ShopSystem {
         npc = null;
         pendingItem = null;
         pendingUpgradeStat = null;
+        confirmLine1 = null;
+        confirmLine2 = null;
+        errorLine1 = null;
+        errorLine2 = null;
     }
 
     public static boolean isOpen() {
@@ -157,12 +162,14 @@ public final class ShopSystem {
                 drawUpgradeMenu(batch);
                 drawConfirmDialog(batch);
                 break;
+            case UPGRADE_ERROR:
+                drawUpgradeMenu(batch);
+                drawErrorDialog(batch);
+                break;
             default:
                 break;
         }
     }
-
-
 
     private static void ensureInit() {
         if (initialized) return;
@@ -241,11 +248,43 @@ public final class ShopSystem {
         listBounds = new Rectangle(listX, listY, listW, listH);
     }
 
-
-
     private static void drawRootMenu(SpriteBatch batch) {
         drawMenuButton(batch, rootSellBounds,    "Sell Items");
         drawMenuButton(batch, rootUpgradeBounds, "Upgrade Stats");
+    }
+
+    private static void drawErrorDialog(SpriteBatch batch) {
+        float boxW = panelBounds.width * 0.5f;
+        float boxH = panelBounds.height * 0.3f;
+        float boxX = panelBounds.x + panelBounds.width / 2f - boxW / 2f;
+        float boxY = panelBounds.y + panelBounds.height / 2f - boxH / 2f;
+
+        batch.setColor(0.4f, 0f, 0f, 1f);
+        batch.draw(pixel, boxX, boxY, boxW, boxH);
+        batch.setColor(1f, 1f, 1f, 1f);
+
+        String line1 = (errorLine1 != null) ? errorLine1 : "Not enough coins!";
+        String line2 = (errorLine2 != null) ? errorLine2 : "";
+
+        GlyphLayout l1 = new GlyphLayout(font, line1);
+        GlyphLayout l2 = new GlyphLayout(font, line2);
+
+        float centerX = boxX + boxW / 2f;
+        float textY = boxY + boxH - 40f;
+        font.draw(batch, l1, centerX - l1.width / 2f, textY);
+        if (!line2.isEmpty()) {
+            font.draw(batch, l2, centerX - l2.width / 2f, textY - 30f);
+        }
+
+        Rectangle okBounds = getErrorOkBounds();
+        batch.setColor(0.15f, 0.15f, 0.15f, 0.95f);
+        batch.draw(pixel, okBounds.x, okBounds.y, okBounds.width, okBounds.height);
+        batch.setColor(1f, 1f, 1f, 1f);
+
+        GlyphLayout okLayout = new GlyphLayout(font, "OK");
+        float okTx = okBounds.x + okBounds.width / 2f - okLayout.width / 2f;
+        float okTy = okBounds.y + okBounds.height / 2f + okLayout.height / 2f;
+        font.draw(batch, okLayout, okTx, okTy);
     }
 
     private static void drawMenuButton(SpriteBatch batch, Rectangle bounds, String text) {
@@ -275,7 +314,6 @@ public final class ShopSystem {
     private static void drawBackButton(SpriteBatch batch) {
         drawMenuButton(batch, backBounds, "Back");
     }
-
 
     private static void drawSellMenu(SpriteBatch batch) {
         if (player == null) return;
@@ -333,20 +371,18 @@ public final class ShopSystem {
         font.draw(batch, lPrice, textX, textY - 30f);
     }
 
-
-
     private static void drawUpgradeMenu(SpriteBatch batch) {
         if (player == null) return;
 
         PlayerStats stats = player.getStats();
 
-        float headerY = listBounds.y + listBounds.height + 40f;
+        float headerY = listBounds.y + listBounds.height + 60f; // was 40f
         GlyphLayout header = new GlyphLayout(font, "Stat Upgrades");
         float hx = listBounds.x + listBounds.width / 2f - header.width / 2f;
         font.draw(batch, header, hx, headerY);
 
         float rowH = 80f;
-        float y = listBounds.y + listBounds.height - rowH;
+        float y = listBounds.y + listBounds.height - rowH + 20f;
 
         drawUpgradeRow(batch, UpgradeStat.STRENGTH, "Strength",
             stats.getStrength(),
@@ -374,36 +410,38 @@ public final class ShopSystem {
         drawBackButton(batch);
     }
 
-    private static void drawUpgradeRow(SpriteBatch batch, UpgradeStat statId, String name, float currentValue, int cost, String description, float y, float h) {
+    private static void drawUpgradeRow(SpriteBatch batch, UpgradeStat statId, String name,
+                                       float currentValue, int cost, String description,
+                                       float y, float h) {
 
         float x = listBounds.x;
         float w = listBounds.width;
 
         boolean isMax = currentValue >= MAX_STAT_LEVEL;
-        
+
         batch.setColor(0.12f, 0.12f, 0.12f, 0.9f);
         batch.draw(pixel, x, y, w, h);
         batch.setColor(1f, 1f, 1f, 1f);
-        
+
         String label = name + " : " + (int) currentValue + (isMax ? " (MAX)" : "");
         String costText = isMax ? "--" : (cost + " coins");
-        
+
         GlyphLayout lLabel = new GlyphLayout(titleFont, label);
         GlyphLayout lCost  = new GlyphLayout(font, costText);
         GlyphLayout lDesc  = new GlyphLayout(font, description);
-        
+
         float padding = 15f;
         float textX = x + padding;
         float textY = y + h / 2f + lLabel.height / 2f;
-        
+
         titleFont.draw(batch, lLabel, textX, textY);
-        
+
         font.draw(batch, lDesc, textX, textY - lLabel.height - 5f);
-        
+
         float squareSize = 20f;
         float squareX = x + w - lCost.width - padding - squareSize - 10f;
         float squareY = textY - squareSize / 2f - lLabel.height / 2f;
-        
+
         if (!isMax) {
             boolean canAfford = player != null && player.getInventory().getCoins() >= cost;
             if (canAfford) {
@@ -414,14 +452,10 @@ public final class ShopSystem {
             batch.draw(pixel, squareX, squareY, squareSize, squareSize);
             batch.setColor(1f, 1f, 1f, 1f);
         }
-        
+
         float costX = x + w - lCost.width - padding;
         font.draw(batch, lCost, costX, textY);
     }
-    
-    
-
-
 
     private static void drawConfirmDialog(SpriteBatch batch) {
         float boxW = panelBounds.width * 0.55f;
@@ -488,8 +522,6 @@ public final class ShopSystem {
         font.draw(batch, layout, tx, ty);
     }
 
-
-
     private static int getSellPrice(Item item) {
         return Math.round(item.getItemPrice() * SELL_RATE);
     }
@@ -510,8 +542,6 @@ public final class ShopSystem {
         return 80 * (int) stats.getCharisma(); // Charisma is expensive
     }
 
-
-
     private static void handleInput() {
         if (state == State.CLOSED) return;
 
@@ -524,6 +554,7 @@ public final class ShopSystem {
                     state = State.SELL;
                     return;
                 case UPGRADE_CONFIRM:
+                case UPGRADE_ERROR:
                     state = State.UPGRADE;
                     return;
                 default:
@@ -557,6 +588,9 @@ public final class ShopSystem {
                     break;
                 case UPGRADE_CONFIRM:
                     handleUpgradeConfirmClick(mx, my);
+                    break;
+                case UPGRADE_ERROR:
+                    handleUpgradeErrorClick(mx, my);
                     break;
                 default:
                     break;
@@ -617,7 +651,7 @@ public final class ShopSystem {
         PlayerStats stats = player.getStats();
         Inventory inv = player.getInventory();
         float rowH = 80f;
-        float y = listBounds.y + listBounds.height - rowH;
+        float y = listBounds.y + listBounds.height - rowH + 20f;
 
         Rectangle strengthRow = new Rectangle(listBounds.x, y, listBounds.width, rowH);
         if (strengthRow.contains(mx, my)) {
@@ -629,6 +663,8 @@ public final class ShopSystem {
                     confirmLine1 = "Upgrade Strength to " + (int) (stats.getStrength() + 1f) + "?";
                     confirmLine2 = "Cost: " + pendingPrice + " coins.";
                     state = State.UPGRADE_CONFIRM;
+                } else {
+                    showNotEnoughCoins(cost, inv.getCoins());
                 }
             }
             return;
@@ -645,6 +681,8 @@ public final class ShopSystem {
                     confirmLine1 = "Upgrade Dexterity to " + (int)(stats.getDexterity() + 1) + "?";
                     confirmLine2 = "Cost: " + pendingPrice + " coins.";
                     state = State.UPGRADE_CONFIRM;
+                } else {
+                    showNotEnoughCoins(cost, inv.getCoins());
                 }
             }
             return;
@@ -661,6 +699,8 @@ public final class ShopSystem {
                     confirmLine1 = "Upgrade Luck to " + (int)(stats.getLuck() + 1) + "?";
                     confirmLine2 = "Cost: " + pendingPrice + " coins.";
                     state = State.UPGRADE_CONFIRM;
+                } else {
+                    showNotEnoughCoins(cost, inv.getCoins());
                 }
             }
             return;
@@ -677,6 +717,8 @@ public final class ShopSystem {
                     confirmLine1 = "Upgrade Charisma to " + (int)(stats.getCharisma() + 1) + "?";
                     confirmLine2 = "Cost: " + pendingPrice + " coins.";
                     state = State.UPGRADE_CONFIRM;
+                } else {
+                    showNotEnoughCoins(cost, inv.getCoins());
                 }
             }
         }
@@ -751,6 +793,14 @@ public final class ShopSystem {
         }
     }
 
+    // NEW: click handling for error dialog
+    private static void handleUpgradeErrorClick(float mx, float my) {
+        Rectangle okBounds = getErrorOkBounds();
+        if (okBounds.contains(mx, my)) {
+            state = State.UPGRADE;
+        }
+    }
+
     private static Rectangle[] getConfirmYesNoBounds() {
         float boxW = panelBounds.width * 0.55f;
         float boxH = panelBounds.height * 0.35f;
@@ -769,7 +819,27 @@ public final class ShopSystem {
         return new Rectangle[]{ yesBounds, noBounds };
     }
 
+    // NEW: shared bounds for the OK button in the error dialog
+    private static Rectangle getErrorOkBounds() {
+        float boxW = panelBounds.width * 0.5f;
+        float boxH = panelBounds.height * 0.3f;
+        float boxX = panelBounds.x + panelBounds.width / 2f - boxW / 2f;
+        float boxY = panelBounds.y + panelBounds.height / 2f - boxH / 2f;
 
+        float btnW = 150f;
+        float btnH = 60f;
+        float btnX = boxX + boxW / 2f - btnW / 2f;
+        float btnY = boxY + 25f;
+
+        return new Rectangle(btnX, btnY, btnW, btnH);
+    }
+
+    // NEW: helper to set error text and state
+    private static void showNotEnoughCoins(int costNeeded, int coinsHave) {
+        errorLine1 = "Not enough coins!";
+        errorLine2 = "Need " + costNeeded + ", have " + coinsHave + ".";
+        state = State.UPGRADE_ERROR;
+    }
 
     public static void dispose() {
         if (pixel != null) pixel.dispose();
