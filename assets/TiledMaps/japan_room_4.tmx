@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="27" height="20" tilewidth="48" tileheight="48" infinite="0" nextlayerid="11" nextobjectid="80">
+<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="27" height="20" tilewidth="48" tileheight="48" infinite="0" nextlayerid="12" nextobjectid="81">
  <tileset firstgid="1" name="4_Bedroom_48x48" tilewidth="48" tileheight="48" tilecount="1712" columns="16">
   <image source="4_Bedroom_48x48.png" trans="ff00ff" width="768" height="5136"/>
  </tileset>
@@ -256,5 +256,8 @@
   <object id="77" name="loot_box" type="common" x="104.5" y="366.25" width="31" height="17.875"/>
   <object id="78" name="loot_box" type="common" x="674.909" y="481.818" width="90.1818" height="28.3636"/>
   <object id="79" name="loot_box" type="common" x="99.4545" y="505.273" width="41.8182" height="45.0909"/>
+ </objectgroup>
+ <objectgroup id="11" name="Characters">
+  <object id="80" name="B Han" x="816.091" y="480.091" width="47.9091" height="47.9091"/>
  </objectgroup>
 </map>
