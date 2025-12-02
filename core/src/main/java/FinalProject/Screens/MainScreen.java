@@ -195,7 +195,7 @@ public class MainScreen implements Screen {
         buttonFont.draw(batch, layout, textX, textY);
         buttonFont.getData().setScale(1f);
     }
-
+    
     private void drawNewGameConfirmOverlay() {
         float w = Gdx.graphics.getWidth();
         float h = Gdx.graphics.getHeight();
@@ -221,17 +221,20 @@ public class MainScreen implements Screen {
         float titleY = confirmBoxBounds.y + confirmBoxBounds.height - 40f;
         buttonFont.draw(batch, titleLayout, titleX, titleY);
 
-        buttonFont.getData().setScale(0.7f);
-        String line1 = "Starting a new game will erase your current save.";
-        String line2 = "Are you sure you want to continue?";
+        buttonFont.getData().setScale(0.55f);
+        String line1 = "Starting a new game will";
+        String line2 = "erase your current save.";
+        String line3 = "Are you sure you want to continue?";
         GlyphLayout l1 = new GlyphLayout(buttonFont, line1);
         GlyphLayout l2 = new GlyphLayout(buttonFont, line2);
+        GlyphLayout l3 = new GlyphLayout(buttonFont, line3);
 
         float textCenterX = confirmBoxBounds.x + confirmBoxBounds.width / 2f;
-        float midY = confirmBoxBounds.y + confirmBoxBounds.height / 2f + 20f;
+        float midY = confirmBoxBounds.y + confirmBoxBounds.height / 2f + 30f;
 
-        buttonFont.draw(batch, l1, textCenterX - l1.width / 2f, midY);
-        buttonFont.draw(batch, l2, textCenterX - l2.width / 2f, midY - 40f);
+        buttonFont.draw(batch, l1, textCenterX - l1.width / 2f, midY + 30f);
+        buttonFont.draw(batch, l2, textCenterX - l2.width / 2f, midY);
+        buttonFont.draw(batch, l3, textCenterX - l3.width / 2f, midY - 30f);
         buttonFont.getData().setScale(1f);
 
         drawButton("YES", yesBounds, yesScale);
