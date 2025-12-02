@@ -374,35 +374,52 @@ public final class ShopSystem {
         drawBackButton(batch);
     }
 
-    private static void drawUpgradeRow(SpriteBatch batch,UpgradeStat statId, String name, float currentValue, int cost, String description, float y, float h) {
+    private static void drawUpgradeRow(SpriteBatch batch, UpgradeStat statId, String name, float currentValue, int cost, String description, float y, float h) {
 
-    	float x = listBounds.x;
-    	float w = listBounds.width;
+        float x = listBounds.x;
+        float w = listBounds.width;
 
-		boolean isMax = currentValue >= MAX_STAT_LEVEL;
-		
-		batch.setColor(0.12f, 0.12f, 0.12f, 0.9f);
-		batch.draw(pixel, x, y, w, h);
-		batch.setColor(1f, 1f, 1f, 1f);
-		
-		String label = name + " : " + (int) currentValue + (isMax ? " (MAX)" : "");
-		String costText = isMax ? "--" : (cost + " coins");
-		
-		GlyphLayout lLabel = new GlyphLayout(titleFont, label);
-		GlyphLayout lCost  = new GlyphLayout(font, costText);
-		GlyphLayout lDesc  = new GlyphLayout(font, description);
-		
-		float padding = 15f;
-		float textX = x + padding;
-		float textY = y + h / 2f + lLabel.height / 2f;
-		
-		titleFont.draw(batch, lLabel, textX, textY);
-		
-		font.draw(batch, lDesc, textX, textY - lLabel.height - 5f);
-		
-		float costX = x + w - lCost.width - padding;
-		font.draw(batch, lCost, costX, textY);
+        boolean isMax = currentValue >= MAX_STAT_LEVEL;
+        
+        batch.setColor(0.12f, 0.12f, 0.12f, 0.9f);
+        batch.draw(pixel, x, y, w, h);
+        batch.setColor(1f, 1f, 1f, 1f);
+        
+        String label = name + " : " + (int) currentValue + (isMax ? " (MAX)" : "");
+        String costText = isMax ? "--" : (cost + " coins");
+        
+        GlyphLayout lLabel = new GlyphLayout(titleFont, label);
+        GlyphLayout lCost  = new GlyphLayout(font, costText);
+        GlyphLayout lDesc  = new GlyphLayout(font, description);
+        
+        float padding = 15f;
+        float textX = x + padding;
+        float textY = y + h / 2f + lLabel.height / 2f;
+        
+        titleFont.draw(batch, lLabel, textX, textY);
+        
+        font.draw(batch, lDesc, textX, textY - lLabel.height - 5f);
+        
+        float squareSize = 20f;
+        float squareX = x + w - lCost.width - padding - squareSize - 10f;
+        float squareY = textY - squareSize / 2f - lLabel.height / 2f;
+        
+        if (!isMax) {
+            boolean canAfford = player != null && player.getInventory().getCoins() >= cost;
+            if (canAfford) {
+                batch.setColor(0.2f, 0.8f, 0.2f, 1f);
+            } else {
+                batch.setColor(0.8f, 0.2f, 0.2f, 1f);
+            }
+            batch.draw(pixel, squareX, squareY, squareSize, squareSize);
+            batch.setColor(1f, 1f, 1f, 1f);
+        }
+        
+        float costX = x + w - lCost.width - padding;
+        font.draw(batch, lCost, costX, textY);
     }
+    
+    
 
 
 
@@ -598,17 +615,21 @@ public final class ShopSystem {
         }
 
         PlayerStats stats = player.getStats();
+        Inventory inv = player.getInventory();
         float rowH = 80f;
         float y = listBounds.y + listBounds.height - rowH;
 
         Rectangle strengthRow = new Rectangle(listBounds.x, y, listBounds.width, rowH);
         if (strengthRow.contains(mx, my)) {
             if (stats.getStrength() < MAX_STAT_LEVEL) {
-                pendingUpgradeStat = UpgradeStat.STRENGTH;
-                pendingPrice = calcStrengthCost(stats);
-                confirmLine1 = "Upgrade Strength to " + (int) (stats.getStrength() + 1f) + "?";
-                confirmLine2 = "Cost: " + pendingPrice + " coins.";
-                state = State.UPGRADE_CONFIRM;
+                int cost = calcStrengthCost(stats);
+                if (inv.getCoins() >= cost) {
+                    pendingUpgradeStat = UpgradeStat.STRENGTH;
+                    pendingPrice = cost;
+                    confirmLine1 = "Upgrade Strength to " + (int) (stats.getStrength() + 1f) + "?";
+                    confirmLine2 = "Cost: " + pendingPrice + " coins.";
+                    state = State.UPGRADE_CONFIRM;
+                }
             }
             return;
         }
@@ -617,11 +638,14 @@ public final class ShopSystem {
         Rectangle dexRow = new Rectangle(listBounds.x, y, listBounds.width, rowH);
         if (dexRow.contains(mx, my)) {
             if (stats.getDexterity() < MAX_STAT_LEVEL) {
-                pendingUpgradeStat = UpgradeStat.DEXTERITY;
-                pendingPrice = calcDexCost(stats);
-                confirmLine1 = "Upgrade Dexterity to " + (int)(stats.getDexterity() + 1) + "?";
-                confirmLine2 = "Cost: " + pendingPrice + " coins.";
-                state = State.UPGRADE_CONFIRM;
+                int cost = calcDexCost(stats);
+                if (inv.getCoins() >= cost) {
+                    pendingUpgradeStat = UpgradeStat.DEXTERITY;
+                    pendingPrice = cost;
+                    confirmLine1 = "Upgrade Dexterity to " + (int)(stats.getDexterity() + 1) + "?";
+                    confirmLine2 = "Cost: " + pendingPrice + " coins.";
+                    state = State.UPGRADE_CONFIRM;
+                }
             }
             return;
         }
@@ -630,11 +654,14 @@ public final class ShopSystem {
         Rectangle luckRow = new Rectangle(listBounds.x, y, listBounds.width, rowH);
         if (luckRow.contains(mx, my)) {
             if (stats.getLuck() < MAX_STAT_LEVEL) {
-                pendingUpgradeStat = UpgradeStat.LUCK;
-                pendingPrice = calcLuckCost(stats);
-                confirmLine1 = "Upgrade Luck to " + (int)(stats.getLuck() + 1) + "?";
-                confirmLine2 = "Cost: " + pendingPrice + " coins.";
-                state = State.UPGRADE_CONFIRM;
+                int cost = calcLuckCost(stats);
+                if (inv.getCoins() >= cost) {
+                    pendingUpgradeStat = UpgradeStat.LUCK;
+                    pendingPrice = cost;
+                    confirmLine1 = "Upgrade Luck to " + (int)(stats.getLuck() + 1) + "?";
+                    confirmLine2 = "Cost: " + pendingPrice + " coins.";
+                    state = State.UPGRADE_CONFIRM;
+                }
             }
             return;
         }
@@ -643,11 +670,14 @@ public final class ShopSystem {
         Rectangle charRow = new Rectangle(listBounds.x, y, listBounds.width, rowH);
         if (charRow.contains(mx, my)) {
             if (stats.getCharisma() < MAX_STAT_LEVEL) {
-                pendingUpgradeStat = UpgradeStat.CHARISMA;
-                pendingPrice = calcCharCost(stats);
-                confirmLine1 = "Upgrade Charisma to " + (int)(stats.getCharisma() + 1) + "?";
-                confirmLine2 = "Cost: " + pendingPrice + " coins.";
-                state = State.UPGRADE_CONFIRM;
+                int cost = calcCharCost(stats);
+                if (inv.getCoins() >= cost) {
+                    pendingUpgradeStat = UpgradeStat.CHARISMA;
+                    pendingPrice = cost;
+                    confirmLine1 = "Upgrade Charisma to " + (int)(stats.getCharisma() + 1) + "?";
+                    confirmLine2 = "Cost: " + pendingPrice + " coins.";
+                    state = State.UPGRADE_CONFIRM;
+                }
             }
         }
     }
