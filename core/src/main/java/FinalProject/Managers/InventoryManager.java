@@ -16,7 +16,7 @@ public class InventoryManager {
     }
 
     public static float calculateInventoryWeight (PlayerStats stats) {
-        float baseWeight = 40;
+        float baseWeight = 50;
 
         return baseWeight + stats.getStrength() * 10f;
     }
