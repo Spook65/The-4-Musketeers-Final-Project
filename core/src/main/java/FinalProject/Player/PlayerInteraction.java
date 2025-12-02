@@ -1,25 +1,45 @@
 package FinalProject.Player;
 
-import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.Input;
+import FinalProject.UIUtilities;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.Array;
 import FinalProject.Interactables.Interactable;
 import FinalProject.Interactables.Characters.Npc;
 import FinalProject.Systems.DialogueSystem;
 import FinalProject.ShopSystem;
 
-public class PlayerInteract {
+public class PlayerInteraction {
     private final Array<Interactable> interactables;
+    private Player player;
+    private boolean canInteract;
 
-    public PlayerInteract(Array<Interactable> interactables) {
+    public PlayerInteraction(Array<Interactable> interactables) {
         this.interactables = interactables;
     }
 
     public void update(Player player) {
-        boolean ePressed = Gdx.input.isKeyJustPressed(Input.Keys.E);
+        this.canInteract = false;
 
+        if (this.player != player) {
+            this.player = player;
+        }
+
+        for (Interactable interactable : interactables){
+            if (interactable.canInteract(player)){
+                this.canInteract = true;
+            }
+        }
+    }
+
+    public void draw(SpriteBatch spriteBatch) {
+        if (canInteract){
+            UIUtilities.drawInteractUI(spriteBatch, this.player);
+        }
+    }
+
+    public void interact(Player player) {
         // If dialogue is open, let E close it
-        if (DialogueSystem.isOpen() && ePressed) {
+        if (DialogueSystem.isOpen()) {
             DialogueSystem.close();
             return;
         }
@@ -30,7 +50,7 @@ public class PlayerInteract {
         for (Interactable interactable : interactables) {
             if (!interactable.canInteract(player)) continue;
 
-            if (ePressed) {
+            if (true) {
                 try {
                     if (interactable instanceof Npc npc) {
                         String dialogue = npc.getDialogue();

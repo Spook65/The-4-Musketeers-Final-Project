@@ -7,7 +7,7 @@ import FinalProject.Systems.LockPickSystem;
 import FinalProject.Interactables.LootNode;
 import FinalProject.Managers.*;
 import FinalProject.Player.Player;
-import FinalProject.Player.PlayerInteract;
+import FinalProject.Player.PlayerInteraction;
 import FinalProject.Player.PlayerStatsIO;
 import FinalProject.Systems.LootSearchSystem;
 import FinalProject.ShopSystem;
@@ -38,7 +38,7 @@ public class GameScreen implements Screen {
     private final TiledMap tiledMap;
     private final OrthogonalTiledMapRenderer renderer;
     private final Player player;
-    private final PlayerInteract playerInteract;
+    private final PlayerInteraction playerInteraction;
     private final OrthographicCamera camera;
     private final CollisionManager collisionManager;
     private final NpcManager npcManager;
@@ -76,7 +76,7 @@ public class GameScreen implements Screen {
         this.npcManager = new NpcManager(tiledMap);
         this.playerSpawnManager = new PlayerSpawnManager(tiledMap);
         this.collisionManager = new CollisionManager(tiledMap);
-        this.playerInteract = new PlayerInteract(interactableManager.getInteractables());
+        this.playerInteraction = new PlayerInteraction(interactableManager.getInteractables());
 
         this.bullets = new Array<>();
         UIUtilities.changeSpriteBatch(spriteBatch);
@@ -191,8 +191,10 @@ public class GameScreen implements Screen {
         DialogueSystem.update(delta);
         LockPickSystem.update(delta);
         LootSearchSystem.update(delta);
-
         ShopSystem.update(delta);
+
+        // Update player interaction to prompt interact if possible.
+        playerInteraction.update(player);
 
         for (Bullet bullet : bullets) bullet.update(delta);
 
@@ -208,7 +210,7 @@ public class GameScreen implements Screen {
             player.getInventoryUI().close();
         }
 
-        if (UserInputs.isInteractPressed()) playerInteract.update(player);
+        if (UserInputs.isInteractPressed()) playerInteraction.interact(player);
 
         if (player.getInventoryUI().isVisible()) {
             UIUtilities.handleInventorySelection(player.getPosition());
@@ -226,10 +228,10 @@ public class GameScreen implements Screen {
 
     public void draw() {
         for (Interactable interactable : interactableManager.getInteractables())
-            interactable.draw(spriteBatch);
-
+        interactable.draw(spriteBatch);
         npcManager.draw(spriteBatch);
         player.draw(spriteBatch);
+        playerInteraction.draw(spriteBatch);
         LockPickSystem.draw(spriteBatch);
         DialogueSystem.draw(spriteBatch);
         LootSearchSystem.draw(spriteBatch);
