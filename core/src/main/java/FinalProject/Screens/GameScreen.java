@@ -296,7 +296,10 @@ public class GameScreen implements Screen {
     }
 
     public void onRobberyTimeExpired(){
-        notificationText = "Time's up! Your inventory has been cleared!";
+        notificationText =
+            "Time's up! Your inventory has been cleared! \n" +
+            "You failed to leave the house before the\n" +
+                " timer ran out.";
         notificationTime = NOTIFICATION_DURATION;
         UIUtilities.setTextNotification(notificationText, notificationTime);
 
