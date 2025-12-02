@@ -4,6 +4,7 @@ import FinalProject.Interactables.JapanDoor;
 import FinalProject.Interactables.Pickable.HouseDoor;
 import FinalProject.Interactables.Pickable.Exit;
 import FinalProject.Interactables.Pickable.RoomDoor;
+import FinalProject.Interactables.RuralDoor;
 import com.badlogic.gdx.maps.MapLayer;
 import com.badlogic.gdx.maps.MapObject;
 import com.badlogic.gdx.maps.objects.RectangleMapObject;
@@ -71,6 +72,12 @@ public class InteractableManager {
                     if (object instanceof RectangleMapObject) {
                         Rectangle rect = ((RectangleMapObject) object).getRectangle();
                         interactables.add(new JapanDoor(rect));
+                    }
+                }
+                if ("Rural_Door".equals(objClass)) {
+                    if (object instanceof RectangleMapObject) {
+                        Rectangle rect = ((RectangleMapObject) object).getRectangle();
+                        interactables.add(new RuralDoor(rect));
                     }
                 }
             }
