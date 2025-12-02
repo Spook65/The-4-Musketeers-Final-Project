@@ -35,13 +35,14 @@ public class SaveManager {
         data.playerX = pos.x;
         data.playerY = pos.y;
 
+        // Save inventory
         Inventory inv = player.getInventory();
         data.coins = inv.getCoins();
 
         for (Item item : inv.getItems()) {
             SaveItem si = new SaveItem();
-            si.name = item.getName();
-            si.price = item.getItemPrice();
+            si.name   = item.getName();
+            si.price  = item.getItemPrice();
             si.weight = item.getItemWeight();
             si.amount = item.getAmount();
             data.items.add(si);
@@ -77,11 +78,17 @@ public class SaveManager {
         }
     }
 
+
     public static void applyToPlayer(Player player) {
         SaveData data = loadInternal();
         if (data == null) return;
 
-        player.setPosition(new Vector2(data.playerX, data.playerY));
+        String mapName = data.mapName;
+        if (mapName == null) {
+            mapName = "";
+        } else if (mapName.endsWith(".tmx")) {
+            mapName = mapName.substring(0, mapName.length() - 4);
+        }
 
         Inventory inv = player.getInventory();
         inv.clear();
@@ -90,12 +97,19 @@ public class SaveManager {
         for (SaveItem si : data.items) {
             inv.addItem(new Item(si.name, si.price, si.weight, si.amount));
         }
+
+
+        if (mapName.equals("rural") || mapName.equals("japantown")) {
+            player.setPosition(new Vector2(data.playerX, data.playerY));
+        }
     }
+
 
     public static String getSavedMapName() {
         SaveData data = loadInternal();
         return (data != null ? data.mapName : null);
     }
+
 
     public static String getSavedWorldNameOrDefault() {
         SaveData data = loadInternal();
@@ -103,10 +117,16 @@ public class SaveManager {
 
         String map = data.mapName;
 
-        if (map.equals("rural")) return "rural";
-        if (map.equals("japantown")) return "japantown";
+        if (map.endsWith(".tmx")) {
+            map = map.substring(0, map.length() - 4);
+        }
 
-        if (map.startsWith("japan_room")) return "japantown";
+        if (map.equals("rural"))      return "rural";
+        if (map.equals("japantown"))  return "japantown";
+
+        if (map.startsWith("common_room")) return "rural";
+
+        if (map.startsWith("japan_room"))  return "japantown";
 
         return "rural";
     }

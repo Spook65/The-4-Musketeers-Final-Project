@@ -244,7 +244,7 @@ public class GameScreen implements Screen {
 
     public void draw() {
         for (Interactable interactable : interactableManager.getInteractables())
-        interactable.draw(spriteBatch);
+            interactable.draw(spriteBatch);
         npcManager.draw(spriteBatch);
         player.draw(spriteBatch);
         playerInteraction.draw(spriteBatch);
@@ -298,7 +298,7 @@ public class GameScreen implements Screen {
     public void onRobberyTimeExpired(){
         notificationText =
             "Time's up! Your inventory has been cleared! \n" +
-            "You failed to leave the house before the\n" +
+                "You failed to leave the house before the\n" +
                 " timer ran out.";
         notificationTime = NOTIFICATION_DURATION;
         UIUtilities.setTextNotification(notificationText, notificationTime);
