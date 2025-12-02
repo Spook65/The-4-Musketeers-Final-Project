@@ -6,6 +6,9 @@ import FinalProject.Managers.TextureManager;
 import FinalProject.Player.Inventory;
 import FinalProject.Player.Player;
 import FinalProject.Player.PlayerStats;
+import FinalProject.Player.PlayerStatsIO;
+
+
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
@@ -663,6 +666,8 @@ public final class ShopSystem {
                     confirmLine1 = "Upgrade Strength to " + (int) (stats.getStrength() + 1f) + "?";
                     confirmLine2 = "Cost: " + pendingPrice + " coins.";
                     state = State.UPGRADE_CONFIRM;
+                    PlayerStatsIO.save(player.getStats());
+
                 } else {
                     showNotEnoughCoins(cost, inv.getCoins());
                 }
@@ -681,6 +686,8 @@ public final class ShopSystem {
                     confirmLine1 = "Upgrade Dexterity to " + (int)(stats.getDexterity() + 1) + "?";
                     confirmLine2 = "Cost: " + pendingPrice + " coins.";
                     state = State.UPGRADE_CONFIRM;
+                    PlayerStatsIO.save(player.getStats());
+
                 } else {
                     showNotEnoughCoins(cost, inv.getCoins());
                 }
@@ -699,6 +706,8 @@ public final class ShopSystem {
                     confirmLine1 = "Upgrade Luck to " + (int)(stats.getLuck() + 1) + "?";
                     confirmLine2 = "Cost: " + pendingPrice + " coins.";
                     state = State.UPGRADE_CONFIRM;
+                    PlayerStatsIO.save(player.getStats());
+
                 } else {
                     showNotEnoughCoins(cost, inv.getCoins());
                 }
@@ -717,6 +726,8 @@ public final class ShopSystem {
                     confirmLine1 = "Upgrade Charisma to " + (int)(stats.getCharisma() + 1) + "?";
                     confirmLine2 = "Cost: " + pendingPrice + " coins.";
                     state = State.UPGRADE_CONFIRM;
+                    PlayerStatsIO.save(player.getStats());
+
                 } else {
                     showNotEnoughCoins(cost, inv.getCoins());
                 }
