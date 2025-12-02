@@ -26,12 +26,12 @@
   },
   {
     "name": "B Han",
-    "dialogue": "H-Hey... take it easy! I'm not part of that life anymore, alright? Just don't hurt me and take whatever you want.",
+    "dialogue": "W-Wait- what are you doing in here?! The neighbors already heard something, man- the cops are probably on their way! Just take whatever and get out before they pin this one me!",
     "hasShop": false
   },
   {
     "name": "Bill Kirkland",
-    "dialogue": "Easy now... I'm not looking for trouble. You want something? Just say it. No need to make a mess.",
+    "dialogue": "Listen, kid... I don't want any heat tonight. The cops scan this block every hour. If they swing by now, we're both in cuffs. Take what you came for and go before this gets worse.",
     "hasShop": false
   },
   {
@@ -46,12 +46,12 @@
   },
   {
     "name": "Damian Wayne",
-    "dialogue": "You really think breaking into my home makes you brave? ...Fine. Just don't do anything reckless.",
+    "dialogue": "Breaking into my place? Bold move. But the patrol cars loop this street constantly. If they spot you, we're both screwed. Get what you need and leave - now isn't the time for heroics.",
     "hasShop": false
   },
   {
     "name": "Fardeen Yager",
-    "dialogue": "Woah- slow down. I don't want trouble in my own house. Whatever you're after... take it and leave quietly.",
+    "dialogue": "Easy... easy. Don't drag me into this. The cops respond fast in this neighborhood, and I can't afford that kind of attention. Take what you want, just don't linger.",
     "hasShop": false
   },
   {
