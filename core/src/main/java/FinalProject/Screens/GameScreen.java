@@ -10,6 +10,8 @@ import FinalProject.Managers.*;
 import FinalProject.Player.Player;
 import FinalProject.Player.PlayerInteraction;
 import FinalProject.Player.PlayerStatsIO;
+import FinalProject.Player.PlayerStats;
+import FinalProject.Screens.StatsUI;
 import FinalProject.Systems.LootSearchSystem;
 import FinalProject.ShopSystem;
 import FinalProject.UIUtilities;
@@ -46,6 +48,8 @@ public class GameScreen implements Screen {
     private final NpcManager npcManager;
     private final PlayerSpawnManager playerSpawnManager;
     private final InteractableManager interactableManager;
+    private StatsUI statsUI;
+
 
     private String notificationText = "";
     private float notificationTime = 0f;   // seconds left to show
@@ -79,6 +83,7 @@ public class GameScreen implements Screen {
         font.getData().setScale(1.5f);
         font.setColor(Color.RED);
 
+
         this.spriteBatch = new SpriteBatch();
         this.renderer = new OrthogonalTiledMapRenderer(tiledMap);
 
@@ -99,9 +104,12 @@ public class GameScreen implements Screen {
 
         this.player = new Player(playerSpawnManager.getPlayerSpawnPosition(), this, collisionManager);
         collisionManager.addDynamicCollidable(player);
+        this.statsUI = new StatsUI(camera, player.getStats());
 
         if (loadFromSave && SaveManager.hasSave()) {
             SaveManager.applyToPlayer(this.player);
+            player.updateStats();
+
         }
 
         for (Npc npc : npcManager.getNpcs().values()) {
@@ -152,6 +160,8 @@ public class GameScreen implements Screen {
             update(delta);
         }
 
+
+
         ScreenUtils.clear(Color.BLACK);
         camera.update();
         renderer.setView(camera);
@@ -195,6 +205,10 @@ public class GameScreen implements Screen {
     public void update(float delta) {
 
         stateTime += delta;
+        if (Gdx.input.isKeyJustPressed(Input.Keys.C)) {
+            statsUI.toggle();
+        }
+
 
         player.update(delta);
         npcManager.update(delta);
@@ -252,6 +266,9 @@ public class GameScreen implements Screen {
         DialogueSystem.draw(spriteBatch);
         LootSearchSystem.draw(spriteBatch);
         UIUtilities.drawTextNotification(spriteBatch);
+        statsUI.draw(spriteBatch);
+
+
 
         ShopSystem.draw(spriteBatch);
 
@@ -275,6 +292,7 @@ public class GameScreen implements Screen {
         player.getInventoryUI().dispose();
         LootSearchSystem.dispose();
         UIUtilities.dispose();
+
 
         PlayerStatsIO.save(this.player.getStats());
         SaveManager.save(this.player);
