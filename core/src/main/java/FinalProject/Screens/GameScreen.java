@@ -310,7 +310,7 @@ public class GameScreen implements Screen {
         if (previousGameScreen != null) {
             game.setScreen(previousGameScreen);
         } else {
-            System.out.println("No previous game screen found.");
+            System.out.println("No previous game screen found. Going to the main main");
         }
     }
 
