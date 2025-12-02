@@ -1,26 +1,8 @@
 {
-"playerX": 547.9906,
-"playerY": 381.4867,
-"coins": 0,
+"playerX": 469.5662,
+"playerY": 144.49121,
+"coins": 41,
 "items": [
-	{
-		"name": "Diamond Gold Ring",
-		"price": 944.4617,
-		"weight": 7.870514,
-		"amount": 1
-	},
-	{
-		"name": "Gold Ring",
-		"price": 641.0283,
-		"weight": 5.3419027,
-		"amount": 1
-	},
-	{
-		"name": "Emerald Gold Ring",
-		"price": 821.6827,
-		"weight": 6.847356,
-		"amount": 1
-	},
 	{
 		"name": "Emerald Gold Ring",
 		"price": 1298.1171,
@@ -39,5 +21,6 @@
 		"weight": 8.636003,
 		"amount": 1
 	}
-]
+],
+"mapName": "japantown"
 }
