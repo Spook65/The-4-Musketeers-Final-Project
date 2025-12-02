@@ -178,7 +178,7 @@ public class Player implements Character {
     }
 
     public void move(Vector2 direction, float speed, float delta) {
-        float maxMoveSpeed = 200f; // units per second
+        float maxMoveSpeed = 500f; // units per second
 
         Vector2 movement = new Vector2(direction).scl(speed).scl(delta);
 

@@ -73,6 +73,42 @@ public final class UIUtilities {
             (int)fillBarHeight);
     }
 
+    public static void drawRobberyTimeBar(SpriteBatch spriteBatch, float progress) {
+        Texture barBackground = TextureManager.get("UI-561");
+        Texture progressBar = TextureManager.get("UI-575");
+//
+        float scaleX = 5f;
+        float scaleY = 2f;
+
+        float scaledBgWidth = barBackground.getWidth() * scaleX;
+        float scaledBgHeight = barBackground.getHeight() * scaleY;
+        float scaledFillWidth = progressBar.getWidth() * scaleX + 40;
+        float scaledFillHeight = progressBar.getHeight() * scaleY + 5;
+
+        float barX = WINDOW_WIDTH / 2 - scaledBgWidth / 2;
+        float barY = WINDOW_HEIGHT - 100;
+
+        float fillOffsetX = 34;
+        float fillOffsetY = 22;
+
+        // Draw background
+        spriteBatch.draw(barBackground,
+            barX,
+            barY,
+            scaledBgWidth,
+            scaledBgHeight
+        );
+
+        // Draw fill (clipped)
+        spriteBatch.draw(progressBar,
+            barX + fillOffsetX,
+            barY + fillOffsetY,
+            (scaledFillWidth * progress),
+            scaledFillHeight
+        );
+    }
+
+
     public static void drawDialogueBox(String dialogue, SpriteBatch spriteBatch){
         Texture dialogueBox = TextureManager.get("UI-526");
         float dialoguePositionX = WINDOW_WIDTH / 9;
@@ -437,13 +473,13 @@ public final class UIUtilities {
                         System.out.println("Added to inventory: " + selectedItem.getName());
 
                         int removedIndex = selectedItemIndex;
-                        
+
                         // Remove from items array
                         items.removeIndex(selectedItemIndex);
-                        
+
                         // Notify LootSearchSystem to adjust revealed count
                         LootSearchSystem.onItemRemoved(removedIndex);
-                        
+
                         // Call the existing callback if needed
                         if (itemRemovedCallback != null) {
                             itemRemovedCallback.onItemRemoved(removedIndex);

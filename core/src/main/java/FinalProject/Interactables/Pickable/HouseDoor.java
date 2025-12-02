@@ -70,6 +70,9 @@ public class HouseDoor implements Interactable, Pickable, ActionListener {
             } else {
                 player.getGameScreen().setGameScreen(this.gameScreen);
             }
+
+            //Screen changed.
+            this.gameScreen.startRobberyTimer(60);
         }
     }
     @Override

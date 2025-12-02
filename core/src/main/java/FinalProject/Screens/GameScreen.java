@@ -32,7 +32,6 @@ import FinalProject.Interactables.Interactable;
 public class GameScreen implements Screen {
 
     private final Game game;
-    private GameScreen previousGameScreen;
 
     private final Viewport viewport;
     private final SpriteBatch spriteBatch;
@@ -45,6 +44,11 @@ public class GameScreen implements Screen {
     private final NpcManager npcManager;
     private final PlayerSpawnManager playerSpawnManager;
     private final InteractableManager interactableManager;
+
+    private boolean isRobberyActive = false;
+    private float robberyTimeTotal = 0f;
+    private float robberyTimeLeft = 0f;
+    private GameScreen previousGameScreen;
 
     private boolean inventoryOpen = false;
     private float stateTime = 0f;
@@ -209,6 +213,15 @@ public class GameScreen implements Screen {
         if (player.getInventoryUI().isVisible()) {
             UIUtilities.handleInventorySelection(player.getPosition());
         }
+
+        if (isRobberyActive){
+            robberyTimeLeft -= delta;
+            if (robberyTimeLeft <= 0) {
+                robberyTimeLeft = 0;
+                isRobberyActive = false;
+                onRobberyTimeExpired();
+            }
+        }
     }
 
     public void draw() {
@@ -229,6 +242,10 @@ public class GameScreen implements Screen {
         if (player.getInventoryUI().isVisible()) {
             UIUtilities.drawInventoryUI(spriteBatch);
         }
+
+        if (isRobberyActive()){
+            UIUtilities.drawRobberyTimeBar(spriteBatch, calculateRobberyTimeProgress());
+        }
     }
 
     @Override
@@ -242,8 +259,35 @@ public class GameScreen implements Screen {
         SaveManager.save(this.player);
     }
 
+    public void startRobberyTimer(float seconds){
+        this.robberyTimeTotal = seconds;
+        this.robberyTimeLeft = seconds;
+        this.isRobberyActive = true;
+    }
+
+    public float calculateRobberyTimeProgress(){
+        return this.robberyTimeLeft/this.robberyTimeTotal;
+    }
+
+    public void cancelRobbery(){
+        this.isRobberyActive = false;
+        this.robberyTimeLeft = 0;
+    }
+
+    public void onRobberyTimeExpired(){
+        backToWorld();
+    }
+
     public TiledMap getMap() {
         return this.tiledMap;
+    }
+
+    public boolean isRobberyActive() {
+        return this.isRobberyActive;
+    }
+
+    public float getRobberyTimeLeft() {
+        return this.robberyTimeLeft;
     }
 
     public SpriteBatch getSpriteBatch() {
