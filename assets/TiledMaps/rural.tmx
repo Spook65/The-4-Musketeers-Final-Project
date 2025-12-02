@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.11.2" class="rural" orientation="orthogonal" renderorder="right-down" width="27" height="20" tilewidth="48" tileheight="48" infinite="0" nextlayerid="19" nextobjectid="181">
+<map version="1.10" tiledversion="1.11.2" class="rural" orientation="orthogonal" renderorder="right-down" width="27" height="20" tilewidth="48" tileheight="48" infinite="0" nextlayerid="21" nextobjectid="183">
  <properties>
   <property name="name" value="rural"/>
  </properties>
@@ -204,7 +204,7 @@
 37252,0,0,0,0,0,0,0,0,0,27928,27929,0,0,0,0,0,0,0,0,3067,0,3072,0,0,2147517588,2147517587,
 3221262716,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2147517630,2147517629,
 3221262716,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2642,2147517662,2147517661,
-37252,0,2675,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2674,0,0,
+37252,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2674,0,0,
 0,0,0,4094,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,4063,0,0,0,0,0,0,0,0,28747,28748,28749,0,0,0,0,0,
@@ -323,5 +323,13 @@
   <object id="175" x="1289.5" y="0" width="7.5" height="958.5"/>
   <object id="176" x="-0.5" y="-1.5" width="1298" height="6"/>
   <object id="178" x="535" y="921" width="323.667" height="35.3333"/>
+ </objectgroup>
+ <objectgroup id="19" name="Label">
+  <object id="181" x="55.6641" y="348.225" width="128" height="19" rotation="268.513">
+   <text fontfamily="Segoe UI" pixelsize="19" wrap="1" color="#55ffff" bold="1">JAPANTOWN</text>
+  </object>
+  <object id="182" x="486.833" y="179.167" width="86.6667" height="19">
+   <text fontfamily="Segoe UI" pixelsize="15" wrap="1" bold="1">Mr. Moncler</text>
+  </object>
  </objectgroup>
 </map>
