@@ -72,7 +72,7 @@ public class HouseDoor implements Interactable, Pickable, ActionListener {
             }
 
             //Screen changed.
-            this.gameScreen.startRobberyTimer(30);
+            this.gameScreen.startRobberyTimer(calculateRobberyTimer(player));
         }
     }
     @Override
@@ -93,5 +93,13 @@ public class HouseDoor implements Interactable, Pickable, ActionListener {
     public void unlock(){
         this.isLocked = false;
         SoundManager.get("unlocked_door").play(1, 5, 1);
+    }
+
+    public float calculateRobberyTimer(Player player){
+        float baseDuration = 45f; // In seconds.
+        float durationIncrement = 10f;
+        float duration = baseDuration  + (player.getStats().getLuck() * durationIncrement);
+
+        return duration;
     }
 }

@@ -45,7 +45,7 @@ public class PlayerInteraction {
         }
 
         // Don't process interactions while dialogue is active
-        if (DialogueSystem.isDialogueActive()) return;
+        if (DialogueSystem.isDialogueActive() || ShopSystem.isOpen()) return;
 
         for (Interactable interactable : interactables) {
             if (!interactable.canInteract(player)) continue;

@@ -390,25 +390,25 @@ public final class ShopSystem {
         drawUpgradeRow(batch, UpgradeStat.STRENGTH, "Strength",
             stats.getStrength(),
             calcStrengthCost(stats),
-            "Increases inventory capacity", y, rowH);
+            "Each level increases inventory capacity by 10 grams", y, rowH);
         y -= rowH + 10f;
 
         drawUpgradeRow(batch, UpgradeStat.DEXTERITY, "Dexterity",
             stats.getDexterity(),
             calcDexCost(stats),
-            "Increases player speed", y, rowH);
+            "Each level increases player speed by 10%", y, rowH);
         y -= rowH + 10f;
 
         drawUpgradeRow(batch, UpgradeStat.LUCK, "Luck",
             stats.getLuck(),
             calcLuckCost(stats),
-            "Better loot chances", y, rowH);
+            "Each level increases home robbery duration by 10 seconds", y, rowH);
         y -= rowH + 10f;
 
         drawUpgradeRow(batch, UpgradeStat.CHARISMA, "Charisma",
             stats.getCharisma(),
             calcCharCost(stats),
-            "Improves shop interactions", y, rowH);
+            "Each level increases selling price of items by 10%", y, rowH);
 
         drawBackButton(batch);
     }
@@ -526,7 +526,8 @@ public final class ShopSystem {
     }
 
     private static int getSellPrice(Item item) {
-        return Math.round(item.getItemPrice() * SELL_RATE);
+        double finalPrice = item.getItemPrice() * Math.pow(1.1, player.getStats().getCharisma() * SELL_RATE);
+        return Math.toIntExact(Math.round(finalPrice));
     }
 
     private static int calcStrengthCost(PlayerStats stats) {

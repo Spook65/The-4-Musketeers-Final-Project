@@ -47,7 +47,7 @@ public class Player implements Character {
 
     private CharacterState currentState;
     private boolean isMoving;
-    private static final float BASE_SPEED=75f;
+    private static final float BASE_SPEED=115f;
     private float speed=BASE_SPEED;
     private float stateTime = 0;
 
@@ -55,8 +55,6 @@ public class Player implements Character {
         this.gameScreen = gameScreen;
         this.collisionManager = collisionManager;
         this.collisionRectangle = new Rectangle(vector2.x+2, vector2.y, 44, 22);
-
-        this.speed = 115f;
 
         this.stats = PlayerStatsIO.load();
         updateStats();
@@ -103,6 +101,7 @@ public class Player implements Character {
 
 
     public void update(float delta){
+        this.updateStats();
         this.stateTime += delta;
         this.velocity.x = 0;
         this.velocity.y = 0;
@@ -283,7 +282,7 @@ public class Player implements Character {
     }
 
     public void updateStats(){
-        this.speed = this.speed * (stats.getDexterity() / 10f + 1);
+        this.speed = this.BASE_SPEED * (stats.getDexterity() * 0.1f + 1);
     }
 
     public boolean isEPressed() {
