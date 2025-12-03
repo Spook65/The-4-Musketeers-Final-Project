@@ -531,15 +531,15 @@ public final class ShopSystem {
     }
 
     private static int calcStrengthCost(PlayerStats stats) {
-        return 50 * (int) stats.getStrength();
+        return 50 * (int) stats.getStrength() * 2;
     }
 
     private static int calcDexCost(PlayerStats stats) {
-        return 40 * (int) stats.getDexterity();
+        return 40 * (int) stats.getDexterity() * 2;
     }
 
     private static int calcLuckCost(PlayerStats stats) {
-        return 40 * (int) stats.getLuck();
+        return 40 * (int) stats.getLuck() * 2;
     }
 
     private static int calcCharCost(PlayerStats stats) {
