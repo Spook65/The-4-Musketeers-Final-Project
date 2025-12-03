@@ -53,7 +53,7 @@ public class GameScreen implements Screen {
 
     private String notificationText = "";
     private float notificationTime = 0f;   // seconds left to show
-    private final float NOTIFICATION_DURATION = 10f; // show for 3 seconds
+    private final float NOTIFICATION_DURATION = 15f; // show for x seconds
     private BitmapFont font; // create in constructor
 
     private boolean isRobberyActive = false;
@@ -323,6 +323,7 @@ public class GameScreen implements Screen {
 
         // Clear inventory
         player.getInventory().clear();
+        resetPlayerSpawn();
 
         backToWorld();
     }
@@ -367,6 +368,10 @@ public class GameScreen implements Screen {
         } else {
             System.out.println("No previous game screen found. Going to the main main");
         }
+    }
+
+    public void resetPlayerSpawn(){
+        this.player.setPosition(player.getPosition());
     }
 
     public void setGameScreen(GameScreen gameScreen) {

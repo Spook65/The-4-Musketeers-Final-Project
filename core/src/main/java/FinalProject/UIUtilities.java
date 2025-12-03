@@ -451,8 +451,8 @@ public final class UIUtilities {
 
         if (notificationTime > 0 && !notificationText.isEmpty()){
             float x = Gdx.graphics.getWidth() / 2f - font.getRegion().getRegionWidth() / 2f;
-            float y = Gdx.graphics.getHeight() - 50f; // 50 px from top
-            font.setColor(Color.WHITE);
+            float y = Gdx.graphics.getHeight() / 2f;
+            font.setColor(Color.CYAN);
             font.draw(spriteBatch, notificationText, x, y);
             System.out.println("Drawing notification");
         }

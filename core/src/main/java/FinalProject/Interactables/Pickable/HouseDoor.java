@@ -96,7 +96,7 @@ public class HouseDoor implements Interactable, Pickable, ActionListener {
     }
 
     public float calculateRobberyTimer(Player player){
-        float baseDuration = 45f; // In seconds.
+        float baseDuration = 25f; // In seconds.
         float durationIncrement = 10f;
         float duration = baseDuration  + (player.getStats().getLuck() * durationIncrement);
 

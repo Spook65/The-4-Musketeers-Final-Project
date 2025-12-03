@@ -57,11 +57,11 @@ public class PlayerInteraction {
                         if (!dialogue.isEmpty()) {
                             // Set what happens after dialogue closes
                             if (npc.hasShop()) {
-                                DialogueSystem.setOnClose(() -> {
                                     ShopSystem.open(npc, player);
-                                });
+                            }else {
+                                DialogueSystem.start(dialogue);
+
                             }
-                            DialogueSystem.start(dialogue);
                         }
                     } else {
                         interactable.interact(player);
