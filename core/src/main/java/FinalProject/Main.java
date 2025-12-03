@@ -11,6 +11,9 @@ public class Main extends Game {
     private LoadingScreen loadingScreen;
     private GameScreen gameScreen;
     private MainScreen mainMenuScreen;
+    public boolean showTutorialOnStart = false;
+
+
 
     @Override
     public void create() {
@@ -51,6 +54,8 @@ public class Main extends Game {
 
 
     public void startNewGame() {
+        showTutorialOnStart = true;
+
         this.gameScreen = new GameScreen(
             this,
             (new TmxMapLoader()).load("TiledMaps/rural.tmx")

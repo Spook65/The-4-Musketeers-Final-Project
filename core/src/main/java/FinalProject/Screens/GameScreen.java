@@ -147,6 +147,18 @@ public class GameScreen implements Screen {
 
         pauseMenu = new PauseMenu((FinalProject.Main) game, camera);
         paused = false;
+        FinalProject.Main main = (FinalProject.Main) game;
+
+        if (main.showTutorialOnStart) {
+            main.showTutorialOnStart = false;
+
+            SettingsScreen settings = new SettingsScreen(main, this);
+            settings.forceHowToPlayTab();
+
+            game.setScreen(settings);
+            return;
+        }
+
         System.out.println("GameScreen shown");
     }
 
