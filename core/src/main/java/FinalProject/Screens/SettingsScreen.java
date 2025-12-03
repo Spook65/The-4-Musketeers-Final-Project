@@ -381,6 +381,11 @@ public class SettingsScreen implements Screen {
             r.y + r.height/2 + gl.height/2);
     }
 
+    public void forceHowToPlayTab() {
+        currentTab = Tab.HOW_TO_PLAY;
+    }
+
+
 
     private void handleInput() {
 
