@@ -4,6 +4,7 @@ import FinalProject.Interactables.Interactable;
 import FinalProject.Screens.GameScreen;
 import FinalProject.Systems.LockPickSystem;
 import FinalProject.Managers.SoundManager;
+import FinalProject.UIUtilities;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.math.MathUtils;
@@ -58,10 +59,10 @@ public class HouseDoor implements Interactable, Pickable, ActionListener {
 
                 String roomName = null;
                 if  (mapName.equals("rural")){
-                    int number = MathUtils.random(1, 4);
+                    int number = Math.min(UIUtilities.grabANumber("rural"), 4);
                     roomName = "TiledMaps/common_room_" + number + ".tmx";
                 } else if (mapName.equals("japantown")){
-                    int number = MathUtils.random(1, 3);
+                    int number = Math.min(UIUtilities.grabANumber("japantown"), 4);
                     roomName = "TiledMaps/japan_room_" + number + ".tmx";
                 }
 

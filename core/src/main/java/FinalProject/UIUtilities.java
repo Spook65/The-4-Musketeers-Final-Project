@@ -43,6 +43,9 @@ public final class UIUtilities {
 
     private static float interactPulseTime = 0f;
 
+    private static int ruralHouseNumber =  0;
+    private static int japanHouseNumber =  0;
+
 
     private UIUtilities(){}  // Prevents instantiation.
 
@@ -588,6 +591,17 @@ public final class UIUtilities {
                 showDropButton = false;
             }
         }
+    }
+
+    public static int grabANumber(String string){
+        if (string.equals("rural")){
+            ruralHouseNumber++;
+            return ruralHouseNumber;
+        } else if (string.equals("japantown")){
+            japanHouseNumber++;
+            return japanHouseNumber;
+        }
+        return 0;
     }
 
     public static void passContainer(Array<Item> items){
