@@ -1,14 +1,7 @@
 {
-"playerX": 925.4645,
-"playerY": 171.60883,
+"playerX": 397.6552,
+"playerY": 153.84206,
 "coins": 0,
-"items": [
-	{
-		"name": "Gold Ring",
-		"price": 206.77446,
-		"weight": 1.7231205,
-		"amount": 1
-	}
-],
-"mapName": "rural"
+"items": [],
+"mapName": null
 }

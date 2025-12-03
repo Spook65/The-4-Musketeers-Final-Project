@@ -27,6 +27,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
+import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
@@ -102,7 +103,7 @@ public class GameScreen implements Screen {
         this.camera.zoom = 1f;
         camera.update();
 
-        this.player = new Player(playerSpawnManager.getPlayerSpawnPosition(), this, collisionManager);
+        this.player = new Player(new Vector2(playerSpawnManager.getPlayerSpawnPosition()), this, collisionManager);
         collisionManager.addDynamicCollidable(player);
         this.statsUI = new StatsUI(camera, player.getStats());
 
@@ -374,7 +375,6 @@ public class GameScreen implements Screen {
 
     public void resetPlayerSpawn(){
         this.player.setPosition(playerSpawnManager.getPlayerSpawnPosition());
-        System.out.println("Player Spawn Position: " + playerSpawnManager.getPlayerSpawnPosition());
     }
 
     public void setGameScreen(GameScreen gameScreen) {
