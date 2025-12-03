@@ -63,7 +63,7 @@ public final class ShopSystem {
     private static Rectangle listBounds;
 
     private static final float SELL_RATE = 0.20f; // selling gives 20% of item value
-    private static final int MAX_STAT_LEVEL = 10;
+    private static final int MAX_STAT_LEVEL = 50;
 
     private static Item pendingItem;
     private static int pendingPrice;

@@ -1654,8 +1654,6 @@ Loading Bar.png
 Loading Fill.png
 Loading Screen BG.png
 MainScreenBG.png
-Manifests/npcs.json
-Manifests/textures.json
 Media/insidehome.png
 Media/lootcontainer.png
 Media/sellingItem.png
@@ -2505,6 +2503,6 @@ TiledMaps/rural.tmx
 UI-23.png
 UI-72.png
 X.png
+manifests/npcs.json
+manifests/textures.json
 particle_effects.png
-playerstats.json
-savegame.json
