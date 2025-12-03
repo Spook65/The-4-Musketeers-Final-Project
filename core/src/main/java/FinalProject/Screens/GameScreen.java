@@ -268,6 +268,8 @@ public class GameScreen implements Screen {
         UIUtilities.drawTextNotification(spriteBatch);
         statsUI.draw(spriteBatch);
 
+        //collisionManager.draw(spriteBatch); // Testing purposes only
+
 
 
         ShopSystem.draw(spriteBatch);
@@ -371,7 +373,8 @@ public class GameScreen implements Screen {
     }
 
     public void resetPlayerSpawn(){
-        this.player.setPosition(player.getPosition());
+        this.player.setPosition(playerSpawnManager.getPlayerSpawnPosition());
+        System.out.println("Player Spawn Position: " + playerSpawnManager.getPlayerSpawnPosition());
     }
 
     public void setGameScreen(GameScreen gameScreen) {

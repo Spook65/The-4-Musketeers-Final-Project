@@ -62,16 +62,21 @@ public class LootNode implements Interactable {
 
     @Override
     public boolean canInteract(Player player) {
-        // Expand player rectangle to account for knockback knocking player out of reach.
-        Rectangle expanded = new Rectangle(player.getBounds());
-        int expandAmount = 23;
-        expanded.setSize(expanded.width + expandAmount, expanded.height + expandAmount); // Grow by expanded amount px each way
-        expanded.setCenter(player.getCollisionRectangle().x + player.getCollisionRectangle().width / 2,
-                            player.getCollisionRectangle().y + player.getCollisionRectangle().height / 2);  // Account for rectangle growing not from the center.
+        Rectangle original = player.getCollisionRectangle();
+        Rectangle expanded = new Rectangle(original);
 
-        return player.getCollisionRectangle().overlaps(this.rectangle) && !taken;
+        float expandWidth  = 10f; // total extra width
+        float expandHeight = 20f; // total extra height
+        float biasDown     = 10f; // how many pixels to shift downward
+
+        expanded.setSize(expanded.width + expandWidth, expanded.height + expandHeight);
+
+        float centerX = original.x + original.width  / 2f;
+        float centerY = original.y + original.height / 2f - biasDown; // shift center down
+        expanded.setCenter(centerX, centerY);
+
+        return expanded.overlaps(this.rectangle) && !taken;
     }
-
     @Override
     public void interact(Player player){
         if (!taken && item != null){
